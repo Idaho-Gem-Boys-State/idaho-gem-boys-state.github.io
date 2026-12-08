@@ -67,7 +67,7 @@ session:
   refund_deadline: ""         # A delegate who drops out BEFORE this date gets a refund
 
   # The most delegates who can attend. After this, a stand-by list is used.
-  capacity: 120
+  capacity: 100
 
   # Change to true once every spot is taken. The home page will then tell
   # families to ask their Post about the stand-by list.
