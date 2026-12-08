@@ -58,7 +58,7 @@ Three meals a day, except lunch on the two days at the Idaho State Capitol. Brin
 {% endfaq %}
 
 {% faq "What if a delegate can't attend after all?" %}
-Tell your sponsoring Post right away. {{ site.session.refund_sentence }}
+Email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) right away, and let your Post know. {{ site.session.refund_sentence }}
 {% endfaq %}
 
 {% faq "How can parents reach their son during the week?" %}

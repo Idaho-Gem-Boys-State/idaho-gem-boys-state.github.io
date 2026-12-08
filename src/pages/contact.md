@@ -7,17 +7,17 @@ description: "Contact Gem Boys State by email or mail."
 
 {% contactList %}
 
-To protect students' privacy, this site has no contact forms. Please email us instead.
+For general questions, please email us. To apply, use the [online application](/apply/). Businesses and organizations interested in sponsoring can use the [sponsor inquiry form](/sponsor/#become-a-program-sponsor).
 
 ## Mail
 
-Posts send applications and checks to the Department office:
+Posts mail delegate fee checks to the Department office:
 
 {% mailingAddress %}
 
 ## Want to attend?
 
-Delegates are selected and sponsored by local American Legion Posts. See [How to Attend](/how-to-attend/) for the steps.
+Apply online, then interview with your local American Legion Post. See [How to Attend](/how-to-attend/) for the steps.
 
 ## Follow us
 

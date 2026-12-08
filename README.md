@@ -19,6 +19,7 @@ You don't need to know how to code to keep it up to date. Everything happens on 
 7. [Special situations](#7-special-situations)
 8. [If something goes wrong](#8-if-something-goes-wrong)
 9. [What's still missing](#9-whats-still-missing)
+10. [The online application and sponsors](#10-the-online-application-and-sponsors)
 
 ---
 
@@ -80,17 +81,21 @@ Then check the other sections:
 - [ ] **Section 5 (Cost):** still the right amount? Who checks are payable to?
 - [ ] **Section 7 (Contacts):** still the right people and phone numbers?
 - [ ] **Section 9 (Documents):** upload the new application packet and Post Commander letter (see [Uploading documents](#4-uploading-documents)) and update the list.
+- [ ] **Section 15 (Application):** check the questions and the closed message. When applications should open, set `open: true`. The application closes by itself after the `application_deadline`.
+- [ ] **Section 16 (Sponsors):** set every level's `sold_out` back to `false`, and update the `thank_you` list.
 
 ### During the application season
 
-- [ ] When every spot is taken, set `capacity_reached: true`. The home page will tell families to contact their Post about the stand-by list.
+- [ ] When every spot is taken, set `capacity_reached: true`. The home page will tell families to email about the stand-by list.
+- [ ] When a program sponsor level's spots are all taken, set its `sold_out: true` (section 16).
 
-You don't need to do anything when the deadline passes or the session starts. The home page changes its message automatically.
+You don't need to do anything when the deadline passes or the session starts. The home page and the Apply page change by themselves.
 
 ### After the session
 
 - [ ] Add the two new **Boys Nation senators** to `src/pages/boys-nation.md`, newest year at the top.
-- [ ] When you're ready to start the next year, change `year` and `number`, set `dates_announced: false`, and update `coming_soon_message` (for example, "Dates for the 2028 session will be announced in early 2028."). The home page will show "Dates coming soon" until the new dates are set.
+- [ ] Make a copy of the Google Sheet for your records, then clear out last year's rows (`SETUP.md`, "Starting a new year").
+- [ ] When you're ready to start the next year, change `year` and `number`, set `dates_announced: false`, and update `coming_soon_message` (for example, "Dates for the 2028 session will be announced in early 2028."). The home page will show "Dates coming soon" until the new dates are set. Applicant IDs start over at 0001 with the new year (GBS28-0001) by themselves.
 
 ---
 
@@ -139,7 +144,8 @@ Each page's words are in a file in the folder `src/pages`:
 | Boys Nation & Alumni | `src/pages/boys-nation.md` |
 | Staff & Volunteers | `src/pages/staff.md` |
 | Documents | `src/pages/documents.md` |
-| Partners & Supporters | `src/pages/partners.md` |
+| Apply | `src/pages/apply.md` (the questions and messages are in `site-details.yaml`, section 15) |
+| Sponsor | `src/pages/sponsor.md` (prices, levels, and "Sold out" are in `site-details.yaml`, section 16) |
 | Contact | `src/pages/contact.md` |
 | Privacy | `src/pages/privacy.md` |
 
@@ -234,6 +240,20 @@ Fix the file the same way you edited it, and the site rebuilds.
 ## 9. What's still missing
 
 `docs/TODO.md` lists every piece of missing information, both the notes in `site-details.yaml` and the yellow `[TODO]` placeholders on each page.
+
+---
+
+## 10. The online application and sponsors
+
+Students apply on the **Apply** page, and businesses can send a note from the **Sponsor** page. Both forms save into a private **Google Sheet**, through a Google Apps Script. Online gifts go through **Zeffy**.
+
+- **Setting it up the first time:** follow `SETUP.md`, then check everything with `TESTING.md`.
+- **Opening and closing the application:** `open: true` or `open: false` in section 15 of `site-details.yaml`. It also closes by itself after the deadline in section 3.
+- **Changing a question:** edit section 15. The Sheet picks up the change by itself; there's nothing to redeploy. Don't change a question's `id` once applications have come in.
+- **Sponsor levels and "Sold out":** section 16.
+- **The Sheet itself** (statuses, the Boys State menu, matching sponsors to delegates): see "Using the Sheet" in `SETUP.md`.
+
+Applicants are minors. Keep the Sheet shared only with the staff who need it, and never with "Anyone with the link".
 
 ---
 

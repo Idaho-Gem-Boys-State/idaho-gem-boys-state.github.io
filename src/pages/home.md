@@ -11,7 +11,7 @@
 #  asterisks** to make them bold.
 # =====================================================================
 title: "Home"
-description: "Gem Boys State is Idaho's week-long civics program for rising high school seniors. Delegates are selected and sponsored by local American Legion Posts."
+description: "Gem Boys State is Idaho's week-long civics program for rising high school seniors. Students apply online; delegates never pay."
 layout: layouts/home.njk
 
 # ----- Top of the page -----
@@ -59,7 +59,7 @@ paths_heading: "Start here"
 paths:
   - who: "Students"
     title: "How to attend"
-    text: "Who's eligible, how Posts select delegates, and how to get started."
+    text: "Who's eligible, how to apply, and what happens next."
     url: "/how-to-attend/"
   - who: "Parents"
     title: "What families should know"
@@ -71,7 +71,7 @@ paths:
     url: "/getting-ready/"
   - who: "Legion Posts"
     title: "Register delegates"
-    text: "Cost, deadlines, forms, and where to send them."
+    text: "Interviews, paying the fee, and where to send checks."
     url: "/for-posts/"
   - who: "School counselors"
     title: "Help a junior get there"
@@ -80,7 +80,7 @@ paths:
   - who: "Sponsors & hosts"
     title: "Partner with us"
     text: "Sponsor a delegate from your community, or talk with us about hosting."
-    url: "/partners/"
+    url: "/sponsor/"
 
 # ----- Quotes -----
 # Add quotes from alumni or parents ONLY with their written permission.

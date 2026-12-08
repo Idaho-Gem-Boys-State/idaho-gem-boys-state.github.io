@@ -15,6 +15,8 @@ There's no server, database, or paid service. The only cost is the domain name, 
 | GitHub organization | https://github.com/Idaho-Gem-Boys-State (owner: `dmfenter`) |
 | Repository | https://github.com/Idaho-Gem-Boys-State/idaho-gem-boys-state.github.io |
 | Old address | https://idaho-gem-boys-state.github.io forwards automatically to the domain |
+| Forms (Apply, sponsor inquiry) | A Google Apps Script inside the Gem Boys State Google Sheet, in the program's Google Workspace account. It's set up and redeployed by hand, separately from GitHub: see `SETUP.md`. |
+| Online giving | Zeffy (free for nonprofits), embedded on the Sponsor page: see `SETUP.md`, step 7. |
 
 The repository is named `idaho-gem-boys-state.github.io` on purpose. A repository named `<organization>.github.io` is published at the root of `https://<organization>.github.io`, with no extra folder in the address.
 
@@ -100,5 +102,7 @@ Before telling anyone the site is official:
 - [x] `website_address` set to the final domain (`https://gemboysstate.org`)
 - [ ] Every item in `docs/TODO.md` resolved or deliberately left out
 - [ ] Placeholder phone number replaced or removed
+- [ ] The Apps Script and Zeffy are connected (`SETUP.md`) and `TESTING.md` is done
+- [ ] Real staff email in `online: staff_email`; EIN, check address, and payable-to filled in
 - [ ] Test on a phone: home page, How to Attend, the Find a Post button, the menu
 - [ ] Share the link in a text message to check the preview image and title

@@ -4,18 +4,24 @@
   <div class="wrap cta__inner">
     <div class="cta__copy">
       <p class="eyebrow">{% icon "star" %}How to attend</p>
-      <h2 id="cta-title">It starts with your local Post.</h2>
-      <p>Students don't apply on their own. A local American Legion Post selects and sponsors each delegate. The {{ site.cost.text }} cost is usually covered by the Post, a local business, or a community group.</p>
+      <h2 id="cta-title">Apply online. We'll take it from there.</h2>
+      <p>If you're accepted, we'll refer you to your local American Legion Post for an interview. Your Post or a sponsor covers the {{ site.cost.text }} fee, so delegates never pay.</p>
       <ol class="cta__steps" role="list">
-        <li><span><strong>Find a Post</strong> near you.</span></li>
-        <li><span><strong>Ask</strong> about Gem Boys State {{ site.session.year }}.</span></li>
-        <li><span><strong>Get selected</strong>, and the Post registers you.</span></li>
+        <li><span><strong>Apply</strong> online.</span></li>
+        <li><span><strong>Interview</strong> with your local Post.</span></li>
+        <li><span><strong>Get confirmed</strong>, with your fee covered.</span></li>
       </ol>
     </div>
     <div class="cta__actions">
-      <a class="btn btn--gold btn--lg" href="{{ site.links.find_a_post }}">Find a Post near you{% icon "external" %}<span class="visually-hidden"> (opens the American Legion website)</span></a>
-      <a class="btn btn--ghost-light" href="/how-to-attend/">Step-by-step guide{% icon "arrow-right" %}</a>
+      {%- if site.application.accepting %}
+      <a class="btn btn--gold btn--lg" href="/apply/">Apply now{% icon "arrow-right" %}</a>
+      <a class="btn btn--ghost-light" href="/how-to-attend/">How it works{% icon "arrow-right" %}</a>
       <p class="cta__note">{{ site.session.deadline_sentence }}</p>
+      {%- else %}
+      <a class="btn btn--gold btn--lg" href="/how-to-attend/">How to attend{% icon "arrow-right" %}</a>
+      <a class="btn btn--ghost-light" href="/apply/">Preview the application{% icon "arrow-right" %}</a>
+      <p class="cta__note">{{ site.application.closed_message }}</p>
+      {%- endif %}
     </div>
   </div>
 </section>

@@ -116,16 +116,13 @@ cost:
 # 6. HOW POSTS REGISTER DELEGATES
 # ---------------------------------------------------------------------
 registration:
-  # Where Posts mail the signed application pages, a copy of each
-  # delegate's birth certificate, and the check. One line per line of the
-  # envelope.
+  # Where Posts mail their $500 checks. One line per line of the envelope.
   mailing_address:
     - "Department of Idaho"
     - "901 W Warren Street"
     - "Boise, ID 83706-3825"
 
-  # Where Posts email each delegate's contact details (see the For Legion
-  # Posts page for the list of details).
+  # Where Posts send questions about interviews and payment.
   email: "idahoalboysstate@gmail.com"
 
 
@@ -239,8 +236,8 @@ documents:
 # ---------------------------------------------------------------------
 # The home page shows one of these automatically, depending on the date.
 messages:
-  deadline_passed: "The application deadline has passed. Contact your local American Legion Post about the stand-by list."
-  capacity_reached: "Every spot for this year's session is filled. Contact your local American Legion Post about the stand-by list."
+  deadline_passed: "The application deadline has passed. Email us to ask about the stand-by list."
+  capacity_reached: "Every spot for this year's session is filled. Email us to ask about the stand-by list."
   in_session: "This year's session is underway. Thank you to every Post and sponsor who made it possible."
   session_over: "That's a wrap on this year's session. Dates for next year will be announced soon."
 
@@ -271,3 +268,325 @@ photo_consent_note: "Photos of delegates are posted only with consent."
 # It uses no cookies and collects no personal information. Setup steps
 # are in docs/DEPLOYMENT.md. Leave "" to turn visitor counting off.
 analytics_token: ""
+
+
+# ---------------------------------------------------------------------
+# 14. ONLINE FORMS AND GIVING (fill these in by following SETUP.md)
+# ---------------------------------------------------------------------
+# Until these are filled in, the forms show a "not connected yet" notice
+# and the online giving box says giving is coming soon.
+online:
+  # The Google Apps Script web app address that saves the forms to the
+  # Google Sheet. It starts with https://script.google.com/macros/s/
+  # and ends with /exec. (SETUP.md, step 4.)
+  apps_script_url: ""
+
+  # The Zeffy form's embed address, from Zeffy's "Share → Embed" option.
+  # (SETUP.md, step 7.)
+  zeffy_url: ""
+
+  # Where sponsor inquiry alerts are sent. Replies to confirmation emails
+  # also go here.
+  # TODO: Placeholder address. Replace it once Google Workspace email is set up.
+  staff_email: "info@gemboysstate.org"
+
+
+# ---------------------------------------------------------------------
+# 15. DELEGATE APPLICATION (the Apply page)
+# ---------------------------------------------------------------------
+application:
+  # true = the online application is open. false = the Apply page shows
+  # closed_message and a list of the questions, so students can prepare.
+  # It also closes by itself after the application deadline in section 3.
+  open: false
+
+  # What the Apply page says while the application is closed.
+  closed_message: "The online application for the 2027 session isn't open yet. Check back in early 2027."
+
+  # Shown above the form, as a bulleted list.
+  before_you_start:
+    - "You'll need contact information for a parent or guardian."
+    - "Two short-answer questions ask why you want to attend and about your activities. You can draft your answers first."
+    - "Have a parent or guardian review your application before you submit it."
+
+  # Applicant IDs look like GBS27-0001: these letters, then the last two
+  # digits of the session year (section 3), then a number.
+  id_prefix: "GBS"
+
+  # Shown after someone applies. {first_name} and {applicant_id} fill in
+  # automatically.
+  success_message: "Thank you, {first_name}! We received your application. Your Applicant ID is {applicant_id}. We emailed a confirmation to you and your parent or guardian."
+
+  # The confirmation email sent to the student, with the parent or guardian
+  # copied. {first_name}, {applicant_id}, {year}, and {fee} fill in
+  # automatically.
+  email_subject: "We received your Gem Boys State application ({applicant_id})"
+  email_body: |
+    Hi {first_name},
+
+    Thank you for applying to Gem Boys State {year}! Your Applicant ID is {applicant_id}. Please keep it for your records.
+
+    What happens next:
+    1. Our staff will review your application.
+    2. If you're accepted, we'll refer you to your local American Legion Post for an interview.
+    3. Your Post or a sponsor covers the {fee} fee. Delegates never pay.
+    4. Once your interview is complete and your fee is covered, you're confirmed.
+
+    Questions? Just reply to this email.
+
+    Gem Boys State
+    https://gemboysstate.org
+
+  # THE QUESTIONS, grouped into sections. For each question:
+  #   id:       a short name in lowercase_with_underscores. It connects the
+  #             answers to the right column in the Google Sheet, so don't
+  #             change an id once applications have started coming in.
+  #   label:    the question people see.
+  #   column:   (optional) a shorter title for the Sheet column.
+  #   type:     text, email, phone, date, zip, number, county, select,
+  #             textarea, or checkbox. (county is a list of all 44 Idaho
+  #             counties.)
+  #   required: true or false.
+  #   help:     (optional) a hint shown under the question.
+  #   options:  (select only) the choices, one per line.
+  #   max:      (optional) the most characters allowed.
+  #   autocomplete: (optional) lets phones fill in the answer. Leave as is.
+  # To add a question, copy one (starting at "- id") and paste it where you
+  # want it, keeping the spaces. Don't ask for medical, insurance, Social
+  # Security, or financial information.
+  sections:
+    - title: "About you"
+      questions:
+        - id: first_name
+          label: "First name"
+          type: text
+          required: true
+          autocomplete: "given-name"
+        - id: last_name
+          label: "Last name"
+          type: text
+          required: true
+          autocomplete: "family-name"
+        - id: email
+          label: "Email"
+          type: email
+          required: true
+          help: "We'll send your confirmation here."
+          autocomplete: "email"
+        - id: phone
+          label: "Cell phone"
+          type: phone
+          required: true
+          autocomplete: "tel"
+        - id: birth_date
+          label: "Date of birth"
+          column: "Birth date"
+          type: date
+          required: true
+          autocomplete: "bday"
+        - id: street_address
+          label: "Street address"
+          type: text
+          required: true
+          autocomplete: "street-address"
+        - id: city
+          label: "City"
+          type: text
+          required: true
+          autocomplete: "address-level2"
+        - id: zip
+          label: "ZIP code"
+          column: "ZIP"
+          type: zip
+          required: true
+          autocomplete: "postal-code"
+        - id: county
+          label: "County"
+          type: county
+          required: true
+        - id: high_school
+          label: "High school"
+          type: text
+          required: true
+          help: "Home-schooled? Write \"Home school\"."
+        - id: graduation_year
+          label: "Graduation year"
+          column: "Grad year"
+          type: number
+          required: true
+          help: "Rising seniors in {year} graduate in {next_year}."
+
+    - title: "Parent or guardian"
+      questions:
+        - id: parent_name
+          label: "Parent or guardian's name"
+          column: "Parent name"
+          type: text
+          required: true
+          autocomplete: "section-parent name"
+        - id: parent_email
+          label: "Parent or guardian's email"
+          column: "Parent email"
+          type: email
+          required: true
+          help: "We'll send them a copy of your confirmation."
+          autocomplete: "section-parent email"
+        - id: parent_phone
+          label: "Parent or guardian's phone"
+          column: "Parent phone"
+          type: phone
+          required: true
+          autocomplete: "section-parent tel"
+
+    # TODO: Confirm the final wording of the two eligibility statements.
+    - title: "Eligibility"
+      questions:
+        - id: eligible_junior
+          label: "I will have completed my junior year of high school, with at least one semester of high school remaining."
+          column: "Junior year complete"
+          type: checkbox
+          required: true
+        - id: first_time
+          label: "I have not attended Boys State before."
+          column: "First time"
+          type: checkbox
+          required: true
+
+    # TODO: Confirm the wording of the two short-answer questions.
+    - title: "Tell us about yourself"
+      questions:
+        - id: why_attend
+          label: "Why do you want to attend Gem Boys State?"
+          column: "Why attend"
+          type: textarea
+          required: true
+          max: 1500
+          help: "A few sentences is plenty."
+        - id: activities
+          label: "Tell us about your leadership, activities, and involvement in school or your community."
+          column: "Leadership & activities"
+          type: textarea
+          required: true
+          max: 1500
+          help: "Clubs, sports, jobs, church, volunteering, anything counts."
+
+    - title: "A few last things"
+      questions:
+        - id: preferred_post
+          label: "Preferred American Legion Post"
+          column: "Preferred post"
+          type: text
+          required: false
+          help: "If you know your local Post, enter its number or town. Not sure? Leave it blank and we'll find one near you."
+        - id: heard_about
+          label: "How did you hear about Gem Boys State?"
+          column: "Heard about us"
+          type: select
+          required: false
+          options:
+            - "School counselor or teacher"
+            - "American Legion Post"
+            - "A former delegate"
+            - "Friend or family"
+            - "Social media"
+            - "This website"
+            - "Other"
+        - id: parent_reviewed
+          label: "A parent or guardian has reviewed this application."
+          column: "Parent reviewed"
+          type: checkbox
+          required: true
+
+
+# ---------------------------------------------------------------------
+# 16. SPONSORS (the Sponsor page)
+# ---------------------------------------------------------------------
+sponsors:
+  # Gem Boys State is a 501(c)(3) nonprofit. Its EIN (tax ID number) is
+  # shown on the Sponsor page.
+  # TODO: Add the EIN.
+  ein: ""
+
+  # Where sponsors mail checks, one line per line of the envelope.
+  # Who checks are payable to comes from section 5 (cost: check_payable_to).
+  # TODO: Confirm the mailing address for sponsor checks.
+  check_mailing_address: []
+
+  # Sponsor a Delegate costs the same as the delegate fee (section 5).
+  # Sponsorship IDs in the Google Sheet look like SP27-001.
+  sponsorship_id_prefix: "SP"
+
+  # Program sponsor levels. For each level:
+  #   spots:    how many are available. 0 means unlimited.
+  #   sold_out: change to true to show "Sold out" on the Sponsor page.
+  levels:
+    - id: presenting
+      name: "Presenting Sponsor"
+      amount: 5000
+      spots: 2
+      sold_out: false
+      benefits:
+        - "Your logo on the delegate shirt"
+    - id: gold
+      name: "Gold Sponsor"
+      amount: 2500
+      spots: 2
+      sold_out: false
+      benefits:
+        - "Your logo on the General Assembly banner"
+        - "Recognition at graduation"
+    - id: supporter
+      name: "Supporter"
+      amount: 1000
+      spots: 0
+      sold_out: false
+      benefits:
+        - "Your name in the program"
+        - "Your name on this website"
+
+  # Sponsors thanked on the Sponsor page. Only add a name with the
+  # sponsor's permission. Example:
+  #   thank_you:
+  #     - name: "Example Company"
+  #       level: gold
+  thank_you: []
+
+  # The program sponsor inquiry form (same field rules as section 15).
+  # "level" lists the sponsor levels that aren't sold out.
+  inquiry_success_message: "Thank you, {name}! We received your message and will be in touch soon."
+  inquiry_email_subject: "New program sponsor inquiry from {name}"
+  inquiry_questions:
+    - id: name
+      label: "Your name"
+      type: text
+      required: true
+      autocomplete: "name"
+    - id: company
+      label: "Company or organization"
+      type: text
+      required: false
+      autocomplete: "organization"
+    - id: email
+      label: "Email"
+      type: email
+      required: true
+      autocomplete: "email"
+    - id: phone
+      label: "Phone"
+      type: phone
+      required: false
+      autocomplete: "tel"
+    - id: city
+      label: "City"
+      type: text
+      required: false
+      autocomplete: "address-level2"
+    - id: level
+      label: "Level of interest"
+      type: level
+      required: true
+    - id: message
+      label: "Message"
+      type: textarea
+      required: false
+      max: 2000

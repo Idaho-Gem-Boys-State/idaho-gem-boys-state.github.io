@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-08 by `npm run todo`. 26 items.
+Generated 2026-12-08 by `npm run todo`. 36 items.
 
 ## Notes in site-details.yaml
 
@@ -10,9 +10,14 @@ These don't appear on the website, but the information is still missing.
 - **Line 88:** Add the check-in / drop-off address once it is confirmed.
 - **Line 107:** Confirm the 2027 cost. ($500 was the 2026 cost.)
 - **Line 111:** Add the name checks should be made payable to.
-- **Line 150:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
-- **Line 177:** Add the official Instagram address.
-- **Line 224:** Upload a packing list that covers logistics only (nothing about activities), then put its file name in "link" below.
+- **Line 147:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
+- **Line 174:** Add the official Instagram address.
+- **Line 221:** Upload a packing list that covers logistics only (nothing about activities), then put its file name in "link" below.
+- **Line 290:** Placeholder address. Replace it once Google Workspace email is set up.
+- **Line 441:** Confirm the final wording of the two eligibility statements.
+- **Line 455:** Confirm the wording of the two short-answer questions.
+- **Line 507:** Add the EIN.
+- **Line 512:** Confirm the mailing address for sponsor checks.
 
 ## Placeholders shown on the website
 
@@ -42,6 +47,7 @@ These appear highlighted in yellow on the page listed.
 
 ### /for-posts/  (src/pages/for-posts.md)
 
+- Confirm whether Posts still mail signed application pages and a copy of each delegate’s birth certificate.
 - who checks are payable to, set in site-details.yaml
 - placeholder number
 
@@ -52,9 +58,16 @@ These appear highlighted in yellow on the page listed.
 - Explain how parents can get in touch, including in an emergency.
 - Explain how medications, allergies, and dietary needs are handled.
 
-### /partners/  (src/pages/partners.md)
+### /privacy/  (src/pages/privacy.md)
 
-- Recognize host institutions and sponsors here, with their permission.
+- How long application information is kept.
+
+### /sponsor/  (src/pages/sponsor.md)
+
+- EIN
+- Add the Apps Script address to site-details.yaml, section 14. See SETUP.md.
+- Mailing address for sponsor checks, set in site-details.yaml, section 16.
+- who checks are payable to, set in site-details.yaml
 
 ### /staff/  (src/pages/staff.md)
 

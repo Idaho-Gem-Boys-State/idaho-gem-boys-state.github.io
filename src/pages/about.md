@@ -23,7 +23,7 @@ During the week, delegates run a simulated state government at the city, county,
 
 ## Who runs it
 
-Gem Boys State is a program of The American Legion, Department of Idaho. Delegates are selected and sponsored by local American Legion Posts across the state.
+Gem Boys State is a program of The American Legion, Department of Idaho. Students apply online and interview with their local American Legion Post. Posts and sponsors cover the fee, so delegates never pay.
 
 The week is run by volunteer counselors and deans, all of them former delegates, alongside members of The American Legion. [Meet the staff](/staff/).
 

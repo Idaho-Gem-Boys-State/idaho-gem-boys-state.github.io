@@ -18,22 +18,32 @@ Technical notes for anyone maintaining the code. Volunteers updating content sho
 | `npm run build` | Check, then build to `_site/` |
 | `npm run check` | Only run the checks |
 | `npm run todo` | List every missing item. Add `-- --write` to save it to `docs/TODO.md` |
+| `npm test` | Run the Apps Script code (`apps-script/*.gs`) against stand-ins for Google's services |
+| `npm run mock-forms` | A pretend Apps Script web app at http://localhost:8090/exec for trying the forms locally |
 
 ## Layout
 
 ```
-site-details.yaml        ← ALL yearly facts (dates, venue, cost, contacts, documents)
+site-details.yaml        ← ALL yearly facts (dates, venue, cost, contacts, documents, forms, sponsors)
 README.md                ← volunteer guide ("How to update the site for a new year")
+SETUP.md / TESTING.md    ← one-time setup of the Sheet, Apps Script, and Zeffy; end-to-end checklist
 eleventy.config.js       ← Eleventy setup
+apps-script/             ← Google Apps Script (runs in the Sheet; deployed by hand, see SETUP.md)
 lib/
   site-details.js        ← loads + validates site-details.yaml; computes dates, status, etc.
+  forms-config.js        ← validates sections 14–16; builds the form settings and /forms/config.json
+  form-render.js         ← HTML for the Apply and Sponsor page forms and sponsor cards
   shortcodes.js          ← {% … %} building blocks used in Markdown pages
   markdown.js            ← shared markdown-it instance
   transforms.js          ← highlights [TODO: …] in the built HTML
 scripts/
   check-site.js          ← pre-build validation (runs before every build)
   list-todos.js          ← TODO report
+  test-apps-script.js    ← npm test
+  mock-apps-script.js    ← npm run mock-forms
+  lib/apps-script-sandbox.js ← in-memory Sheet, email, cache, and locks for the two above
 src/
+  forms-config.11ty.js   ← publishes /forms/config.json for the Apps Script
   _data/site.js          ← exposes site-details.yaml to templates as `site`
   _data/navigation.yaml  ← menus
   _includes/layouts/     ← base.njk (frame), page.njk (inner pages), home.njk
@@ -76,12 +86,46 @@ Markdown pages are pre-processed with Nunjucks (`markdownTemplateEngine: "njk"`)
 | `{% faq "Question?" %}…{% endfaq %}` | Expandable question and answer |
 | `{% steps %}1. …{% endsteps %}` | Numbered steps (wraps a Markdown ordered list) |
 | `{% cards %}{% card "Title", "icon" %}…{% endcard %}{% endcards %}` | Card grid. Icons are the `i-*` symbols in `partials/icons.njk` |
+| `{% applicationForm %}` | The Apply page: the form, or the closed message and a list of the questions |
+| `{% applyButton %}` | "Apply now" while the application is open, otherwise the closed message and a preview link |
+| `{% sponsorLevels %}` | Program sponsor level cards, with "Sold out" badges |
+| `{% zeffyEmbed %}` | The embedded Zeffy form, or "Online giving is coming soon" |
+| `{% sponsorInquiryForm %}` | The program sponsor inquiry form |
+| `{% sponsorCheckAddress %}` | Where to mail sponsor checks, and who they're payable to |
+| `{% sponsorThanks %}` | "Thank you to our sponsors", only when `sponsors.thank_you` has names |
 
-Nunjucks requires **commas between arguments**. Shortcodes return HTML with no blank lines, because a blank line would end Markdown's HTML block.
+Nunjucks requires **commas between arguments**. Shortcodes return HTML with no blank lines, because a blank line would end Markdown's HTML block. Markdown's typographer makes curly quotes, but its symbol replacements are off, so "501(c)(3)" isn't turned into "501©(3)".
+
+## The forms (Apply and Sponsor pages)
+
+```
+browser ──POST, text/plain JSON──▶ Apps Script web app (doPost) ──▶ Google Sheet + email
+   ▲                                     │
+   └──────── JSON {ok, id, message} ◀────┘ (Google replies with a 302 to a JSON page that any site may read)
+Apps Script ──reads──▶ https://gemboysstate.org/forms/config.json (built from site-details.yaml)
+```
+
+- **One source of truth.** The questions, deadline, open switch, and email text live in `site-details.yaml`. The build validates them (`lib/forms-config.js`), renders the forms (`lib/form-render.js`), and publishes `/forms/config.json`. The Apps Script reads that file and caches it for 5 minutes, with a 6-hour backup copy. So the server checks the same questions as the browser, and enforces the open switch and deadline too.
+- **No CORS preflight.** `src/assets/js/forms.js` sends `Content-Type: text/plain` with a JSON body, which is a "simple" request. The script answers with `ContentService` JSON. The page says "received" only after reading `{ok: true}` from that answer. A `submission_id` (UUID) goes with every retry, and the script caches it for 6 hours, so a retry after a timeout returns the same Applicant ID instead of saving a second row.
+- **Without JavaScript,** the form posts normally (`_format=html`), and the script answers with a simple HTML page.
+- **Spam and abuse:**
+  - a hidden honeypot field (`hp`), plus a minimum of 3 seconds on the page
+  - per-email (3 per hour) and overall (30 per 10 minutes) limits
+  - a 40,000-character request cap
+- **Safe Sheet writes:** text starting with `= + - @` gets a leading apostrophe, so it can't run as a formula. Applicant IDs are allocated under `LockService`.
+- **Columns by label, not position.** Every managed column carries developer metadata (`gbs_column` = key). Staff can reorder, rename, or add columns. New questions are appended as new columns on the first submission, and `setup()` repairs anything else.
+- **Privacy:** no form data in logs (only Applicant IDs), no file uploads, no medical, insurance, SSN, or financial fields. The Sheet stays restricted to staff (SETUP.md, step 1).
+
+### Testing the forms
+
+- `npm test` loads `apps-script/*.gs` into a Node `vm` with an in-memory Sheet (`scripts/lib/apps-script-sandbox.js`). It covers saving and IDs, retries, server-side checks, formula escaping, spam, closed and deadline states, the no-JavaScript reply, the sponsor inquiry, `setup()` and the Dashboard formulas, matching, assigning, and Post suggestions.
+- `npm run mock-forms` runs the same code behind a local HTTP server that copies Google's redirect behavior. Point a copy of `site-details.yaml` at it (`apps_script_url: "http://localhost:8090/exec"`, `open: true`) and preview with `SITE_DETAILS_FILE`. Saved rows are at `/rows?tab=Applications`, sent email at `/emails`. A first name of `Servererror` or `Netfail` simulates failures.
+- The parts only Google can run (real Sheets formatting, real email, the deployment) are in `TESTING.md`.
 
 ## Guardrails
 
-- **Venue name:** `scripts/check-site.js` fails the build if any word in `venue.check_words` appears in a file under `src/`, `docs/`, or `README.md`. The venue lives only in `site-details.yaml`.
+- **Venue name:** `scripts/check-site.js` fails the build if any word in `venue.check_words` appears in a file under `src/`, `docs/`, `apps-script/`, or in `README.md`, `SETUP.md`, or `TESTING.md`. The venue lives only in `site-details.yaml`.
+- **Forms:** question ids must be unique, lowercase, and not one of the Sheet's own column names. The questions the script relies on (name, emails, county, high school; for inquiries, name, email, level) must stay. The Apps Script and Zeffy addresses are checked for the right shape.
 - **Validation:** missing or invalid fields, impossible dates, a deadline after the start date, and document or emblem files that don't exist all stop the build with plain-English messages. File-name capitalization is checked exactly, because the host is case-sensitive even when your laptop isn't.
 - **Placeholder phone numbers** (555-01xx) produce a warning.
 - **TODOs:** any `[TODO: …]` in visible text is wrapped in `<mark class="todo">` (see `lib/transforms.js`), so gaps are obvious in previews and in the prototype.

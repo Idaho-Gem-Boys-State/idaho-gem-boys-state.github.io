@@ -9,9 +9,9 @@ const { data, errors, warnings } = loadSiteDetails();
 
 // Files that must never name the venue (everything a volunteer might edit,
 // other than site-details.yaml itself).
-const SCAN_DIRS = ["src", "docs"];
-const SCAN_FILES = ["README.md"];
-const SCAN_EXT = new Set([".md", ".njk", ".html", ".js", ".css", ".yaml", ".yml", ".json", ".txt"]);
+const SCAN_DIRS = ["src", "docs", "apps-script"];
+const SCAN_FILES = ["README.md", "SETUP.md", "TESTING.md"];
+const SCAN_EXT = new Set([".md", ".njk", ".html", ".js", ".gs", ".css", ".yaml", ".yml", ".json", ".txt"]);
 
 function* walk(dir) {
 	if (!fs.existsSync(dir)) return;

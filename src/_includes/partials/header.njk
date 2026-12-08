@@ -1,3 +1,6 @@
+{#- The gold button says "Apply" while the online application is open, and
+    "How to Attend" otherwise. Links the button already covers are skipped. -#}
+{%- set navButton = navigation.button_when_open if site.application.accepting else navigation.button_when_closed -%}
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
     <a class="brand" href="/">
@@ -7,7 +10,7 @@
         <span class="brand__sub">Idaho</span>
       </span>
     </a>
-    <a class="btn btn--gold btn--sm header-cta" href="/how-to-attend/">How to Attend</a>
+    <a class="btn btn--gold btn--sm header-cta" href="{{ navButton.url }}">{{ navButton.title }}</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
       <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
@@ -16,16 +19,17 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="site-nav__main">
         {%- for item in navigation.main %}
-        {%- if item.button %}
-        <li class="site-nav__cta"><a class="btn btn--gold btn--sm" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
-        {%- else %}
+        {%- if item.url != navButton.url %}
         <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {%- endif %}
         {%- endfor %}
+        <li class="site-nav__cta"><a class="btn btn--gold btn--sm" href="{{ navButton.url }}"{% if page.url == navButton.url %} aria-current="page"{% endif %}>{{ navButton.title }}</a></li>
       </ul>
       <ul class="site-nav__more">
         {%- for item in navigation.more %}
+        {%- if item.url != navButton.url %}
         <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endif %}
         {%- endfor %}
       </ul>
     </nav>

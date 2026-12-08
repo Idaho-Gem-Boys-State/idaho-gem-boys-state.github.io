@@ -22,7 +22,7 @@
 		header.addEventListener("focusout", (event) => {
 			if (header.hasAttribute("data-open") && event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
 		});
-		window.matchMedia("(min-width: 70rem)").addEventListener("change", (event) => {
+		window.matchMedia("(min-width: 76rem)").addEventListener("change", (event) => {
 			if (event.matches) setOpen(false);
 		});
 	}

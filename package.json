@@ -8,7 +8,9 @@
     "start": "node scripts/check-site.js && eleventy --serve",
     "build": "node scripts/check-site.js && eleventy",
     "check": "node scripts/check-site.js",
-    "todo": "node scripts/list-todos.js"
+    "todo": "node scripts/list-todos.js",
+    "test": "node scripts/test-apps-script.js",
+    "mock-forms": "node scripts/mock-apps-script.js"
   },
   "engines": {
     "node": ">=20"

@@ -370,7 +370,7 @@ mark.todo {
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
 }
 
-@media (min-width: 70rem) {
+@media (min-width: 76rem) {
 	.nav-toggle, .header-cta, .site-nav__more { display: none; }
 	.js .site-nav, .no-js .site-nav, .site-nav {
 		display: block;
@@ -838,7 +838,8 @@ mark.todo {
 
 /* Long-form text. Text stays at a comfortable reading width; grids use the full width. */
 .prose > * { max-width: 44rem; }
-.prose > :is(.facts, .card-grid, .steps, .doc-list, .contact-cards, .photo, .video) { max-width: 60rem; }
+.prose > :is(.facts, .card-grid, .steps, .doc-list, .contact-cards, .photo, .video, .levels, .zeffy) { max-width: 60rem; }
+.prose > .gbs-form-wrap { max-width: 52rem; }
 .prose > :first-child { margin-top: 0; }
 .prose h2 { margin-top: 3.25rem; }
 .prose h3 { margin-top: 2rem; }
@@ -1166,6 +1167,158 @@ mark.todo {
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 .social { margin: 1rem 0 2rem; }
+
+/* ---------- Forms: Apply page and sponsor inquiry ---------- */
+.gbs-form-wrap { margin: 1.5rem 0 2.5rem; }
+.form-note { color: var(--ink-soft); font-size: 0.95rem; }
+.form-deadline { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.form-deadline .icon { color: var(--garnet-600); }
+
+.form-section {
+	min-width: 0;
+	margin: 0 0 1.5rem;
+	padding: 1.25rem 1.1rem 0.35rem;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+}
+.form-section__title {
+	float: left; /* lets the legend sit inside the box like a heading */
+	width: 100%;
+	margin: 0 0 1rem;
+	padding: 0;
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	font-weight: 800;
+	line-height: 1.1;
+	text-transform: uppercase;
+	color: var(--navy-900);
+}
+.form-section__title + * { clear: both; }
+
+.form-grid { display: grid; gap: 0 1.25rem; }
+@media (min-width: 48rem) {
+	.form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.field--wide { grid-column: 1 / -1; }
+}
+.field { min-width: 0; margin-bottom: 1.15rem; }
+.field > label { display: block; margin-bottom: 0.3rem; font-weight: 700; line-height: 1.35; color: var(--navy-900); }
+.field__optional { font-weight: 500; color: var(--ink-soft); }
+.field__help { margin: 0 0 0.45rem; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
+.field :is(input:not([type="checkbox"]), select, textarea) {
+	display: block;
+	width: 100%;
+	min-height: 48px;
+	padding: 0.6rem 0.8rem;
+	font: inherit;
+	font-size: 1.0625rem; /* 17px: big enough that phones don't zoom in */
+	color: var(--ink);
+	background: var(--white);
+	border: 1.5px solid #6b7789; /* 4.5:1 against white */
+	border-radius: 0.5rem;
+}
+.field textarea { min-height: 9rem; line-height: 1.5; resize: vertical; }
+.field :is(input, select, textarea):focus-visible { outline: 3px solid var(--navy-700); outline-offset: 1px; border-color: var(--navy-700); }
+.field [aria-invalid="true"] { border-color: var(--garnet-600); border-width: 2px; background-color: #fffafb; }
+.field__error { margin: 0.35rem 0 0; font-size: 0.95rem; font-weight: 700; color: var(--garnet-700); }
+.field__count { margin: 0.3rem 0 0; font-size: 0.85rem; text-align: right; color: var(--ink-soft); }
+
+.field--check {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.25rem 0.75rem;
+	align-items: start;
+	padding: 0.85rem 1rem;
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
+}
+.field--check input { width: 1.4rem; height: 1.4rem; margin: 0.15rem 0 0; accent-color: var(--garnet-600); }
+.field--check label { font-weight: 600; line-height: 1.45; color: var(--navy-900); }
+.field--check :is(.field__help, .field__error) { grid-column: 2; }
+
+/* Spam trap: invisible to people, tempting to bots. */
+.form-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-errors {
+	margin: 0 0 1.5rem;
+	padding: 1rem 1.2rem;
+	background: var(--garnet-50);
+	border: 2px solid var(--garnet-600);
+	border-radius: 0.6rem;
+}
+.prose .form-errors h2 { margin: 0 0 0.5rem; font-size: 1.35rem; color: var(--garnet-700); }
+.form-errors ul { margin: 0; padding-left: 1.2rem; }
+.form-errors p { margin: 0.5rem 0 0; }
+.form-errors a { font-weight: 700; color: var(--garnet-700); }
+
+.form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.5rem; }
+.form-status { margin: 0; font-weight: 600; color: var(--ink-soft); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.form-result { padding: 1.5rem 1.25rem; border: 2px solid #2e7d4f; border-radius: 0.75rem; background: #edf7f0; }
+.form-result:focus { outline: none; }
+.prose .form-result h2 { margin-top: 0; }
+.form-result > :last-child { margin-bottom: 0; }
+.applicant-id {
+	display: inline-block;
+	padding: 0.35rem 0.9rem;
+	font-family: var(--font-display);
+	font-size: 2rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	color: var(--navy-900);
+	background: var(--white);
+	border: 2px dashed var(--navy-700);
+	border-radius: 0.5rem;
+}
+.question-list { padding-left: 1.3rem; }
+
+/* ---------- Sponsor page ---------- */
+.levels { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 48rem) {
+	.levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.level {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 1.4rem 1.25rem;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-top: 5px solid var(--garnet-600);
+	border-radius: 0.75rem;
+}
+.prose .level__name {
+	margin: 0 0 0.25rem;
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	font-weight: 800;
+	text-transform: uppercase;
+}
+.level__amount { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--garnet-600); }
+.level__spots { margin: 0 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
+.level__benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.level__benefits li { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; }
+.level__benefits .icon { margin-top: 0.2rem; color: #2e7d4f; }
+.level--sold-out { background: var(--paper); border-top-color: #8a94a6; }
+.badge--sold-out { margin-left: 0; background: #e6e9ef; border-color: #8a94a6; color: #3d4757; }
+
+.zeffy {
+	position: relative;
+	height: 1250px;
+	margin: 1.5rem 0 0.5rem;
+	overflow: hidden;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 0.75rem;
+}
+.zeffy__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (min-width: 48rem) {
+	.zeffy { height: 1100px; }
+}
+.zeffy__fallback { font-size: 0.95rem; color: var(--ink-soft); }
+.sponsor-names { columns: 2 12rem; padding-left: 1.2rem; }
 
 /* ---------- "How to attend" call to action ---------- */
 .cta {

@@ -1,0 +1,19 @@
+<!doctype html>
+{#- A page that has moved. Sends visitors (and old links) to redirect_to. -#}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | {{ site.program_name }}</title>
+  <meta name="robots" content="noindex">
+  {%- if site.website_address %}
+  <link rel="canonical" href="{{ site.website_address }}{{ redirect_to }}">
+  {%- endif %}
+  <meta http-equiv="refresh" content="0; url={{ redirect_to }}">
+</head>
+<body>
+  <main>
+    <p>This page has moved. <a href="{{ redirect_to }}">Continue to the new page</a>.</p>
+  </main>
+</body>
+</html>

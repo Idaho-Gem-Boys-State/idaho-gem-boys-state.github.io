@@ -32,6 +32,9 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
   <script src="/assets/js/site.js" defer></script>
+  {%- if forms %}
+  <script src="/assets/js/forms.js" defer></script>
+  {%- endif %}
   {%- if site.analytics_token %}
   {#- Cloudflare Web Analytics: no cookies, no personal information. -#}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analytics_token }}"}'></script>

@@ -3,31 +3,41 @@
 # src/pages (for example, src/pages/about.md is /about/).
 
 # The menu across the top of every page, in order.
-# The item marked "button: true" is shown as the gold button.
 main:
   - title: "The Experience"
     url: "/the-experience/"
+  - title: "How to Attend"
+    url: "/how-to-attend/"
   - title: "Getting Ready"
     url: "/getting-ready/"
   - title: "For Legion Posts"
     url: "/for-posts/"
+  - title: "Sponsor"
+    url: "/sponsor/"
   - title: "About"
     url: "/about/"
   - title: "Contact"
     url: "/contact/"
-  - title: "How to Attend"
-    url: "/how-to-attend/"
-    button: true
+
+# The gold button at the end of the menu. While the online application is
+# open (site-details.yaml, section 15) it's "Apply"; otherwise it's
+# "How to Attend". The menu skips a link that the button already covers.
+button_when_open:
+  title: "Apply"
+  url: "/apply/"
+button_when_closed:
+  title: "How to Attend"
+  url: "/how-to-attend/"
 
 # Extra pages listed in the phone menu and in the footer.
 more:
+  - title: "Apply"
+    url: "/apply/"
   - title: "Boys Nation & Alumni"
     url: "/boys-nation/"
   - title: "Staff & Volunteers"
     url: "/staff/"
   - title: "Documents"
     url: "/documents/"
-  - title: "Partners & Supporters"
-    url: "/partners/"
   - title: "Privacy"
     url: "/privacy/"

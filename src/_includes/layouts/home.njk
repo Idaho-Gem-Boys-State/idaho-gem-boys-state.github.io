@@ -13,7 +13,11 @@ layout: layouts/base.njk
       <h1 id="hero-title">{{ hero_headline | mdInline | safe }}</h1>
       <p class="hero__lede">{{ hero_text | mdInline | safe }}</p>
       <div class="hero__actions">
+        {%- if site.application.accepting %}
+        <a class="btn btn--gold btn--lg" href="/apply/">Apply now{% icon "arrow-right" %}</a>
+        {%- else %}
         <a class="btn btn--gold btn--lg" href="/how-to-attend/">How to Attend{% icon "arrow-right" %}</a>
+        {%- endif %}
         <a class="btn btn--ghost-light btn--lg" href="/the-experience/">The Experience</a>
       </div>
     </div>
