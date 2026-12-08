@@ -125,6 +125,7 @@ Add one row per American Legion Post: **Post number**, **Town**, **County**, and
 ## Using the Sheet
 
 - **Applications:** one row per applicant. Staff fill in the last five columns: Status, Assigned post, Funding source, Sponsorship ID, and Notes. You can sort and filter with the arrows in the column titles, move columns, and add columns of your own. The script still finds its own columns.
+- **Don't delete real applicants' rows.** Set their Status to **Withdrawn** or **Declined** instead. New Applicant IDs continue from the highest one on the tab, so deleting the newest row would let its ID be used again. (Deleting test rows during `TESTING.md` is fine.)
 - **Boys State menu:**
   - **Suggest sponsor matches** looks at applicants with Status "Post interview complete" and Funding source "Pending". It suggests an unassigned sponsorship from the same high school first, then the same county, then "wherever it's needed most", and writes the suggestions to **Match suggestions**. It never assigns anything by itself.
   - **Assign selected match:** select one or more rows on Match suggestions, then choose this. After you confirm, it writes the Sponsorship ID on the applicant (Funding source "Sponsor", Status "Funded") and the Applicant ID on the sponsorship. A sponsorship for several delegates stays "Unassigned" until all of them are used.
