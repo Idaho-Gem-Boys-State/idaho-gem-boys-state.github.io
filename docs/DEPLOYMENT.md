@@ -2,7 +2,7 @@
 
 The site is hosted for free on **GitHub Pages**. GitHub rebuilds and republishes it automatically every time a change is saved to the `main` branch, using the workflow in `.github/workflows/deploy.yml`.
 
-There's no server, database, or paid service. The only optional cost is a custom domain name, about $10–20 per year.
+There's no server, database, or paid service. The only cost is the domain name, about $10–20 per year.
 
 ---
 
@@ -10,9 +10,11 @@ There's no server, database, or paid service. The only optional cost is a custom
 
 | | |
 |---|---|
+| Live site | https://gemboysstate.org |
+| Domain | `gemboysstate.org`, registered with **Cloudflare** in December 2026. Renews each December. DNS is managed in Cloudflare too. |
 | GitHub organization | https://github.com/Idaho-Gem-Boys-State (owner: `dmfenter`) |
 | Repository | https://github.com/Idaho-Gem-Boys-State/idaho-gem-boys-state.github.io |
-| Live site | https://idaho-gem-boys-state.github.io |
+| Old address | https://idaho-gem-boys-state.github.io forwards automatically to the domain |
 
 The repository is named `idaho-gem-boys-state.github.io` on purpose. A repository named `<organization>.github.io` is published at the root of `https://<organization>.github.io`, with no extra folder in the address.
 
@@ -33,35 +35,40 @@ The `.gitignore` file keeps `node_modules/` and `_site/` out of GitHub.
 1. In the repository, open **Settings → Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
 3. Open the **Actions** tab. If the "Publish website" workflow hasn't run yet, or failed because Pages wasn't on yet, open it and click **Re-run all jobs** (or **Run workflow**).
-4. When it shows a green check mark, the site is live at https://idaho-gem-boys-state.github.io
+4. When it shows a green check mark, the site is live.
 
 From then on, every saved change publishes itself in about two minutes.
 
-## 3. Connect a custom domain (once one is purchased)
+## 3. The domain, gemboysstate.org (set up December 2026)
 
-1. **Buy the domain** from any registrar (for example Cloudflare, Namecheap, or Porkbun). Register it to an account the **Department of Idaho** controls, not a personal account, so it doesn't leave with any one volunteer. Turn on auto-renew.
-2. **Point the domain at GitHub.** In the registrar's DNS settings, add:
+This is how the domain is connected. You only need this section if something stops working or the site moves.
 
-   | Type | Name | Value |
-   |---|---|---|
-   | `CNAME` | `www` | `idaho-gem-boys-state.github.io` |
-   | `A` | `@` | `185.199.108.153` |
-   | `A` | `@` | `185.199.109.153` |
-   | `A` | `@` | `185.199.110.153` |
-   | `A` | `@` | `185.199.111.153` |
-   | `AAAA` | `@` | `2606:50c0:8000::153` |
-   | `AAAA` | `@` | `2606:50c0:8001::153` |
-   | `AAAA` | `@` | `2606:50c0:8002::153` |
-   | `AAAA` | `@` | `2606:50c0:8003::153` |
+**In Cloudflare** (**gemboysstate.org → DNS → Records**):
 
-   These values come from GitHub's documentation ("Managing a custom domain for your GitHub Pages site"). Check it in case they've changed.
-3. **Tell GitHub.** In **Settings → Pages → Custom domain**, enter `www.yourdomain.org` and save. When the DNS check passes (it can take up to a day), tick **Enforce HTTPS**.
-4. **Verify the domain** in your GitHub account or organization settings (**Settings → Pages → Add a domain**). This stops anyone else from claiming it on GitHub.
-5. **Update the site:** in `site-details.yaml`, set
-   `website_address: "https://www.yourdomain.org"`
-   This turns on link previews (the image people see when the link is shared) and the sitemap for search engines.
+| Type | Name | Content / Target | Proxy status |
+|---|---|---|---|
+| `A` | `@` | `185.199.108.153` | DNS only |
+| `A` | `@` | `185.199.109.153` | DNS only |
+| `A` | `@` | `185.199.110.153` | DNS only |
+| `A` | `@` | `185.199.111.153` | DNS only |
+| `AAAA` | `@` | `2606:50c0:8000::153` | DNS only |
+| `AAAA` | `@` | `2606:50c0:8001::153` | DNS only |
+| `AAAA` | `@` | `2606:50c0:8002::153` | DNS only |
+| `AAAA` | `@` | `2606:50c0:8003::153` | DNS only |
+| `CNAME` | `www` | `idaho-gem-boys-state.github.io` | DNS only |
+| `TXT` | `_github-pages-challenge-Idaho-Gem-Boys-State` | the code from GitHub | (none) |
 
-No other changes are needed. Once the domain is connected, GitHub automatically forwards the old `idaho-gem-boys-state.github.io` address to it, so links already sent out keep working.
+- **Proxy status must stay "DNS only" (grey cloud).** If it's switched to the orange cloud, GitHub can't renew the site's security certificate and the site eventually shows a security warning.
+- **Don't delete the TXT record.** It proves to GitHub that the organization owns the domain, so nobody else can attach it to their own site.
+- The GitHub addresses above come from GitHub's guide "Managing a custom domain for your GitHub Pages site." Check it if they ever change.
+
+**In GitHub:**
+- The domain is verified under **Idaho-Gem-Boys-State → Settings → Pages → Verified domains**.
+- The site uses it under **repository → Settings → Pages → Custom domain** (`gemboysstate.org`), with **Enforce HTTPS** ticked. GitHub gets and renews the security certificate automatically.
+
+**In the site:** `website_address: "https://gemboysstate.org"` in `site-details.yaml`. It powers link previews and the sitemap.
+
+**If the domain ever changes:** add the new domain's records, update the GitHub custom domain, then update `website_address`. In that order, so nobody lands on a broken address in between.
 
 ## 4. Visitor counts (optional)
 
@@ -80,7 +87,7 @@ The project already lives in its own free GitHub organization (`Idaho-Gem-Boys-S
 
 1. Add at least **two adults** from the Department of Idaho as organization **Owners**: **Organization → People → Invite member → Role: Owner**.
 2. Add volunteers who update the site as members with **Write** access to the repository.
-3. Keep the domain registration in a Department-owned account too.
+3. Make sure at least two trusted people can sign in to the **Cloudflare account** that holds the domain (**Manage Account → Members**), and that **auto-renew** stays on. If the domain lapses, the website goes dark.
 
 Never rename the organization or the repository. The web address is built from those names, so renaming them would break it.
 
@@ -90,7 +97,7 @@ Before telling anyone the site is official:
 
 - [ ] Department of Idaho approval of the site and its use of Legion branding
 - [ ] `prototype: false` in `site-details.yaml` (removes the banner; allows search engines)
-- [ ] `website_address` set to the final domain
+- [x] `website_address` set to the final domain (`https://gemboysstate.org`)
 - [ ] Every item in `docs/TODO.md` resolved or deliberately left out
 - [ ] Placeholder phone number replaced or removed
 - [ ] Test on a phone: home page, How to Attend, the Find a Post button, the menu

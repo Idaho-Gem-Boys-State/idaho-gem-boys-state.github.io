@@ -35,11 +35,10 @@ prototype: true
 program_name: "Gem Boys State"
 tagline: "Idaho's week-long civics program for rising high school seniors"
 
-# The site's full web address (no slash at the end). For now this is the
-# free GitHub address. It powers the preview card people see when a link
-# is shared in a text or email.
-# TODO: Change this to the new domain once one is purchased and connected.
-website_address: "https://idaho-gem-boys-state.github.io"
+# The site's full web address (no slash at the end). It powers the preview
+# card people see when a link is shared in a text or email. Only change it
+# if the site moves to a different domain (see docs/DEPLOYMENT.md).
+website_address: "https://gemboysstate.org"
 
 
 # ---------------------------------------------------------------------

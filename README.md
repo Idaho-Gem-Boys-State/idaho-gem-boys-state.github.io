@@ -32,7 +32,7 @@ You need:
 Two places to bookmark:
 
 - **The project on GitHub**, where you make changes: https://github.com/Idaho-Gem-Boys-State/idaho-gem-boys-state.github.io
-- **The live website**, where you check your changes: https://idaho-gem-boys-state.github.io *(update this once the site has its own domain name)*
+- **The live website**, where you check your changes: https://gemboysstate.org
 
 ---
 

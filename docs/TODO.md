@@ -1,19 +1,18 @@
 # TODO list
 
-Generated 2026-10-06 by `npm run todo`. 27 items.
+Generated 2026-12-08 by `npm run todo`. 26 items.
 
 ## Notes in site-details.yaml
 
 These don't appear on the website, but the information is still missing.
 
-- **Line 41:** Change this to the new domain once one is purchased and connected.
-- **Line 52:** Confirm that 2027 is the 83rd session.
-- **Line 89:** Add the check-in / drop-off address once it is confirmed.
-- **Line 108:** Confirm the 2027 cost. ($500 was the 2026 cost.)
-- **Line 112:** Add the name checks should be made payable to.
-- **Line 151:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
-- **Line 178:** Add the official Instagram address.
-- **Line 225:** Upload a packing list that covers logistics only (nothing about activities), then put its file name in "link" below.
+- **Line 51:** Confirm that 2027 is the 83rd session.
+- **Line 88:** Add the check-in / drop-off address once it is confirmed.
+- **Line 107:** Confirm the 2027 cost. ($500 was the 2026 cost.)
+- **Line 111:** Add the name checks should be made payable to.
+- **Line 150:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
+- **Line 177:** Add the official Instagram address.
+- **Line 224:** Upload a packing list that covers logistics only (nothing about activities), then put its file name in "link" below.
 
 ## Placeholders shown on the website
 
