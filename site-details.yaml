@@ -285,7 +285,7 @@ online:
   # The Google Apps Script web app address that saves the forms to the
   # Google Sheet. It starts with https://script.google.com/macros/s/
   # and ends with /exec. (SETUP.md, step 4.)
-  apps_script_url: ""
+  apps_script_url: "https://script.google.com/macros/s/AKfycbxy1UiUAWdAEEmgEzMfzbhgrPr9_Rtz92kDeHypi7C_zykNbk4hZXLu8yTMxLmuFf_c/exec"
 
   # SPONSORS: the Zeffy giving form's embed address, from Zeffy's
   # "Share → Embed" option. (SETUP.md, step 7.)
@@ -299,7 +299,7 @@ online:
 
   # Where the website sends its alerts: new applications and new sponsor
   # inquiries. (Families' replies go to the contact email in section 7.)
-  staff_email: "idahoalboysstate@gmail.com"
+  staff_email: "gembsbills@gmail.com"
 
 
 # ---------------------------------------------------------------------
