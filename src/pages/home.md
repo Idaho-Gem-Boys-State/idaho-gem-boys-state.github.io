@@ -11,7 +11,7 @@
 #  asterisks** to make them bold.
 # =====================================================================
 title: "Home"
-description: "Gem Boys State is Idaho's week-long civics program for rising high school seniors. Students apply online; delegates never pay."
+description: "Gem Boys State is Idaho's week-long civics program for rising high school seniors. Most students attend at no cost to their family."
 layout: layouts/home.njk
 
 # ----- Top of the page -----
@@ -63,8 +63,8 @@ paths:
     url: "/how-to-attend/"
   - who: "Parents"
     title: "What families should know"
-    text: "What it costs, who runs the week, and how selection works."
-    url: "/how-to-attend/#for-parents"
+    text: "What it costs, who runs the week, and how we protect your information."
+    url: "/how-to-attend/#what-it-costs"
   - who: "Selected delegates"
     title: "Getting ready"
     text: "What to bring, the dress code, and answers to common questions."
@@ -75,7 +75,7 @@ paths:
     url: "/for-posts/"
   - who: "School counselors"
     title: "Help a junior get there"
-    text: "A quick way to explain the program and connect students with a Post."
+    text: "A quick way to explain the program and help students apply."
     url: "/how-to-attend/#for-school-counselors-and-teachers"
   - who: "Sponsors & hosts"
     title: "Partner with us"

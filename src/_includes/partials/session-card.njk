@@ -9,6 +9,9 @@
 
   {%- if not s.announced %}
   <p class="session-card__message">{{ s.coming_soon_message }}</p>
+  {%- if s.iso_deadline %}
+  <p class="session-card__deadline">Applications due: <strong>{{ s.deadline_text }}</strong></p>
+  {%- endif %}
   {%- else %}
   <div class="session-card__status" data-state="open"{% if s.status != "open" %} hidden{% endif %}>
     <p class="session-card__sub">Applications due in</p>
@@ -29,6 +32,6 @@
     <div><dt>{% icon "pin" %}Where</dt><dd>{{ site.venue.name }}<span>{{ site.venue.city }}</span></dd></div>
     <div><dt>{% icon "school" %}Who</dt><dd>High school juniors<span>Rising seniors</span></dd></div>
     <div><dt>{% icon "users" %}Spots</dt><dd>{{ s.capacity }} delegates<span>Then a stand-by list</span></dd></div>
-    <div><dt>{% icon "dollar" %}Cost</dt><dd>{{ site.cost.text }}<span>Paid by a Post or sponsor</span></dd></div>
+    <div><dt>{% icon "dollar" %}Cost</dt><dd>{{ site.cost.text }}<span>Usually paid by a Post or sponsor</span></dd></div>
   </dl>
 </div>

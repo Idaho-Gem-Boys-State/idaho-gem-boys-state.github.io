@@ -81,7 +81,7 @@ Then check the other sections:
 - [ ] **Section 5 (Cost):** still the right amount? Who checks are payable to?
 - [ ] **Section 7 (Contacts):** still the right people and phone numbers?
 - [ ] **Section 9 (Documents):** upload the new application packet and Post Commander letter (see [Uploading documents](#4-uploading-documents)) and update the list.
-- [ ] **Section 15 (Application):** check the questions and the closed message. When applications should open, set `open: true`. The application closes by itself after the `application_deadline`.
+- [ ] **Section 15 (Application):** check the questions and the closed message. When applications should open, set `open: true`.
 - [ ] **Section 16 (Sponsors):** set every level's `sold_out` back to `false`, and update the `thank_you` list.
 
 ### During the application season
@@ -94,8 +94,8 @@ You don't need to do anything when the deadline passes or the session starts. Th
 ### After the session
 
 - [ ] Add the two new **Boys Nation senators** to `src/pages/boys-nation.md`, newest year at the top.
-- [ ] Make a copy of the Google Sheet for your records, then clear out last year's rows (`SETUP.md`, "Starting a new year").
-- [ ] When you're ready to start the next year, change `year` and `number`, set `dates_announced: false`, and update `coming_soon_message` (for example, "Dates for the 2028 session will be announced in early 2028."). The home page will show "Dates coming soon" until the new dates are set. Applicant IDs start over at 0001 with the new year (GBS28-0001) by themselves.
+- [ ] Get the Google Sheet ready for next year (`SETUP.md`, "Starting a new year").
+- [ ] When you're ready to start the next year, change `year` and `number`, set `dates_announced: false`, and update `coming_soon_message` (for example, "Dates for the 2028 session will be announced in early 2028."). The home page will show "Dates coming soon" until the new dates are set.
 
 ---
 
@@ -144,7 +144,8 @@ Each page's words are in a file in the folder `src/pages`:
 | Boys Nation & Alumni | `src/pages/boys-nation.md` |
 | Staff & Volunteers | `src/pages/staff.md` |
 | Documents | `src/pages/documents.md` |
-| Apply | `src/pages/apply.md` (the questions and messages are in `site-details.yaml`, section 15) |
+| Apply | `src/pages/apply.md` (the questions are in `site-details.yaml`, section 15) |
+| Application received | `src/pages/apply/thank-you.md` (the steps shown there are in `site-details.yaml`, section 15) |
 | Sponsor | `src/pages/sponsor.md` (prices, levels, and "Sold out" are in `site-details.yaml`, section 16) |
 | Contact | `src/pages/contact.md` |
 | Privacy | `src/pages/privacy.md` |
@@ -214,6 +215,10 @@ Edit **section 4** of `site-details.yaml`: `name`, `city`, `address`, and `note`
 1. In `site-details.yaml`, change `prototype: true` to `prototype: false`. That removes the "Prototype" banner and lets Google list the site.
 2. Once the web address (domain) is set up, put it in `website_address`. Setup steps are in `docs/DEPLOYMENT.md`.
 
+### Changing the program's email address
+
+In **section 7** of `site-details.yaml`, change `email:`. Every page updates, and families' replies go to the new address too. Alerts about new applications go to a different setting: `staff_email` in section 14.
+
 ### Adding a contact person
 
 In **section 7** of `site-details.yaml`, copy the four lines that start at `- name:` and paste them underneath, keeping the same spaces. Only list a phone number or email with that person's permission.
@@ -245,15 +250,80 @@ Fix the file the same way you edited it, and the site rebuilds.
 
 ## 10. The online application and sponsors
 
-Students apply on the **Apply** page, and businesses can send a note from the **Sponsor** page. Both forms save into a private **Google Sheet**, through a Google Apps Script. Online gifts go through **Zeffy**.
+Students apply on the **Apply** page. Each application becomes one row in a private **Google Sheet**. The student gets a confirmation email, and their parent gets one asking whether they gave permission. Sponsors can write to you from the **Sponsor** page, which saves to the same Sheet.
 
-- **Setting it up the first time:** follow `SETUP.md`, then check everything with `TESTING.md`.
-- **Opening and closing the application:** `open: true` or `open: false` in section 15 of `site-details.yaml`. It also closes by itself after the deadline in section 3.
-- **Changing a question:** edit section 15. The Sheet picks up the change by itself; there's nothing to redeploy. Don't change a question's `id` once applications have come in.
-- **Sponsor levels and "Sold out":** section 16.
-- **The Sheet itself** (statuses, the Boys State menu, matching sponsors to delegates): see "Using the Sheet" in `SETUP.md`.
+- **First time?** Follow `SETUP.md` to create the Sheet and connect it, then `TESTING.md` to try it.
+- **Keep the Sheet private.** Applicants are minors. Share it only with the staff who need it, and never with "Anyone with the link".
 
-Applicants are minors. Keep the Sheet shared only with the staff who need it, and never with "Anyone with the link".
+### Opening, closing, and the deadline
+
+All of this is in `site-details.yaml`:
+
+| To do this | Change this |
+|---|---|
+| Open the application | Section 15: `open: true` |
+| Close it right away | Section 15: `open: false` |
+| Set or extend the deadline | Section 3: `application_deadline`, written like `"2027-04-15"` |
+
+The application closes by itself at 11:59 p.m. Boise time on the deadline.
+
+### Changing the questions
+
+The questions are in **section 15** of `site-details.yaml`. Change them before you open the application, not while students are filling it in. Fixing a typo is fine anytime.
+
+- **Reword one:** change the text after `label:`.
+- **Make it optional:** `required: false`.
+- **Change the choices:** edit the lines under `options:`.
+- **Remove one:** delete from its `- id:` line down to just above the next question. Answers already in the Sheet stay there. A few questions can't be removed because the script needs them, and the site will tell you which.
+- **Add one:** copy a similar question, paste it where you want it, and give it a new `id`. Once the website has updated, click **Boys State → Set up or repair this Sheet** to add its column at the right-hand end. You can drag the column anywhere.
+
+**Never change a question's `id`** once applications have come in. It connects the answers to their column.
+
+### Handling applications
+
+Everything happens in the Google Sheet, using the **Status** column and the **Boys State** menu.
+
+| What happens | What you do | Status |
+|---|---|---|
+| A student applies | Nothing yet | New |
+| You read it | Click its row, then **Boys State → Read applications**. You can keep using the Sheet behind the window. | Reviewing |
+| You decide | Choose a Status | Approved, Waitlist, or Not selected |
+| You tell approved families | **Boys State → Email approved applicants**. It shows you the list and asks before sending. | Approved |
+| The Post interviews them | Fill in **Assigned Post**, and put the student and the Post in touch | Sent to Post, then Interviewed |
+| The fee is paid | Set **Fee** to who paid it | Confirmed |
+
+- **Families paying the fee themselves** skip the interview. Their approval email has the payment link. When the payment shows up in Zeffy, set **Fee** to "Paid by family" and Status to "Confirmed".
+- **Waitlist and Not selected:** the script doesn't email these families. Please write to them yourself.
+- **Emails from the menu** come from the Google account of whoever clicks, so it's best if the same account always does it.
+- **Did a parent really sign it?** If a parent replies that they didn't give permission, set Status to "Withdrawn". Before you approve anyone flagged "Signature isn't the parent's name" or "Parent and student have the same email", call the parent. Their phone number is in the Sheet.
+- **Other flags** point out what to double-check, like a student who isn't sure about the full week, or two applications from the same email address.
+- **If a student drops out,** set Status to "Withdrawn" and keep the row.
+- **Busy days:** a regular Gmail account can email 100 people a day, which covers about 33 applications. After that, applications are still saved, and flagged "Student email not sent" or "Parent email not sent". The next day, click **Boys State → Send missing confirmations**.
+
+You can sort, filter, move columns, and add columns of your own. The **Dashboard** tab counts everything for you.
+
+**Rows too tall?** The long answers are shown in full. To shorten the rows, select those columns and choose **Format → Wrapping → Clip**. You can still read everything in the **Read applications** window.
+
+### Getting notified about new applications
+
+You already get a short email about each one, sent to the `staff_email` address in section 14 of `site-details.yaml`. If you'd like Google Sheets to email you too:
+
+1. Open the Sheet on a computer.
+2. Click **Tools → Notification settings → Edit notifications**.
+3. Choose **Any changes are made**, then **Email - daily digest** or **Email - right away**.
+4. Click **Save**.
+
+Each person turns this on for themselves. Google doesn't notify people about their own changes, and the script saves applications as the account that set it up, so that account probably won't get these.
+
+### Matching sponsors to delegates
+
+1. **Record the gift.** Add a row to the **Sponsorships** tab for each gift that sponsors a delegate, whether it came by check or through Zeffy (look for **Export** there). Fill in the dark red columns. Leave the others blank.
+2. **Boys State → Suggest sponsor matches** fills in the blanks and looks for delegates who are **Interviewed** with a **Pending** fee. It tries the same high school first, then the same county, then "wherever it's needed most". It only suggests.
+3. **To accept a suggestion,** click its row on the **Match suggestions** tab, then **Boys State → Assign selected match**. The sponsor's name goes beside the delegate, and the delegate's name goes beside the sponsor.
+
+Gifts at the program sponsor levels don't pay for individual delegates, so they don't go on this tab.
+
+**To thank sponsors on the website,** add them to `thank_you` in section 16 of `site-details.yaml`, with their permission. It can say how many delegates they sponsored. Never say which students.
 
 ---
 
@@ -265,5 +335,7 @@ You can always edit on GitHub. If you'd like to preview changes before they go l
 2. Download the project (on GitHub: **Code → Download ZIP**, then unzip it).
 3. Open a terminal in the project folder and run `npm install` (only needed the first time), then `npm start`.
 4. Open http://localhost:8080 in your browser. The preview updates as you save files.
+
+**To try the application without Google,** run `npm run try-forms` instead, and open http://localhost:8090/apply/. What you send shows up at http://localhost:8090/practice-sheet, along with the emails. Nothing is saved or sent for real.
 
 To refresh the list in `docs/TODO.md`, run `npm run todo -- --write`.

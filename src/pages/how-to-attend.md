@@ -1,8 +1,8 @@
 ---
 title: "How to Attend"
 eyebrow: "Students, parents & counselors"
-intro: "Apply online, interview with your local American Legion Post, and get confirmed. Delegates never pay: your Post or a sponsor covers the fee."
-description: "Who can attend Gem Boys State, how to apply, and what happens after you apply."
+intro: "Apply online, interview with your local American Legion Post, and get confirmed."
+description: "Who can attend Gem Boys State, how to apply, what it costs, and what happens after you apply."
 # This page is itself the "how to attend" guide, so the usual box at the
 # bottom is turned off. It ends with an Apply button instead.
 cta: false
@@ -19,10 +19,10 @@ Looking for the program for young women? Visit [Idaho Syringa Girls State]({{ si
 ## How it works
 
 {% steps %}
-1. **Apply online.** Fill out the [application](/apply/). A parent or guardian should review it with you before you submit.
-2. **We review your application.** If you're accepted, we'll refer you to your local American Legion Post.
-3. **Interview with your Post.** Every delegate interviews with their local Post before being confirmed.
-4. **Your fee is covered.** Your Post or a sponsor pays the {{ site.cost.text }} fee. Delegates never pay.
+1. **Apply online.** Fill out the [application](/apply/). A parent or guardian signs it at the end.
+2. **We review your application.** If you're approved, we'll put you in touch with your local American Legion Post.
+3. **Interview with your Post.** If your family is paying the fee, you skip this step.
+4. **Get your fee covered.** See [what it costs](#what-it-costs).
 5. **You're confirmed.** Then [Getting Ready](/getting-ready/) covers what to bring, what to wear, and the bill every delegate writes before arriving.
 {% endsteps %}
 
@@ -32,7 +32,16 @@ Spots are limited to {{ site.session.capacity }} delegates. Once they fill, a st
 
 ## What it costs
 
-**Nothing for delegates or their families.** The {{ site.cost.text }} fee is paid by the delegate's American Legion Post or by a sponsor.
+The fee is {{ site.cost.text }}. You choose how to cover it when you apply:
+
+{% cards %}
+{% card "Through your Post or a sponsor", "heart" %}
+**Most students choose this.** Your local American Legion Post or a sponsor covers the fee, at no cost to your family.
+{% endcard %}
+{% card "Through your family", "dollar" %}
+Families may choose to pay the fee themselves, so that money can go to another student or toward the cost of running the program.
+{% endcard %}
+{% endcards %}
 
 Uniform shirts and three meals a day are provided. Delegates bring money for lunch on the two days at the Idaho State Capitol.
 
@@ -41,9 +50,6 @@ Uniform shirts and three meals a day are provided. Delegates bring money for lun
 {% cards %}
 {% card "Who runs the week", "shield" %}
 Volunteer counselors and deans, all of them former delegates, work alongside members of The American Legion. Volunteer staff complete a background check. [Meet the staff](/staff/).
-{% endcard %}
-{% card "What it costs", "dollar" %}
-Nothing for your family. Your son's Post or a sponsor pays the {{ site.cost.text }} fee.
 {% endcard %}
 {% card "Your information", "file" %}
 The application asks only what we need, and never for medical, insurance, Social Security, or financial information. [How we handle it](/privacy/).
@@ -64,7 +70,7 @@ You know which juniors are ready for a challenge. Here's how to help one get to 
 ## Questions about applying
 
 {% faq "Do I need to contact an American Legion Post first?" %}
-No. Apply online, and if you're accepted we'll refer you to your local Post. If you already know your Post, you can name it on the application.
+No. Apply online, and if you're approved we'll put you in touch. If you already know your Post, you can name it on the application.
 {% endfaq %}
 
 {% faq "Do I have to go to a public school?" %}
@@ -73,10 +79,6 @@ No. Juniors from public, private, parochial, and home schools are all eligible.
 
 {% faq "What happens if the session is full?" %}
 After {{ site.session.capacity }} delegates are confirmed, a stand-by list is used. Email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) to ask about it.
-{% endfaq %}
-
-{% faq "Does my family have to pay?" %}
-No. Delegates never pay the {{ site.cost.text }} fee: your Post or a sponsor covers it. Delegates should bring money for lunch on the two days at the Capitol.
 {% endfaq %}
 
 {% faq "Is there a program for young women?" %}

@@ -2,7 +2,7 @@
 title: "Privacy"
 eyebrow: "Your information"
 intro: "Most Gem Boys State applicants are minors, so we collect as little information as possible and keep it private."
-description: "How Gem Boys State handles the information on its application and sponsor forms."
+description: "How Gem Boys State handles the information on its application and sponsor forms, and payments."
 cta: false
 ---
 
@@ -10,17 +10,21 @@ cta: false
 
 ## The delegate application
 
-- **What we ask for:** contact information for the applicant and a parent or guardian, date of birth, home address, county, school, graduation year, eligibility, and two short answers.
-- **What we never ask for:** medical, insurance, Social Security, or financial information.
-- **Where it goes:** into a private Google Sheet that only Gem Boys State staff can open. We email a confirmation to the applicant and their parent or guardian.
-- **Who sees it:** Gem Boys State staff. If an applicant is accepted, we share their contact information with the American Legion Post that interviews them.
+- **What we ask for:** contact information for the applicant and a parent or guardian, date of birth, home address, school, GPA (optional), the name and email address of a teacher or school counselor, activities, a few short answers, and a parent or guardian's signed permission.
+- **What we never ask for:** medical, insurance, Social Security, or financial information. We ask how you'd like to cover the fee, but never about your family's income.
+- **Where it goes:** into a private Google Sheet that only Gem Boys State staff can open. We email a confirmation to the applicant, and we email their parent or guardian to make sure they gave permission.
+- **Who sees it:** Gem Boys State staff. If an applicant is approved and asked for help with the fee, we share their contact information with the American Legion Post that will interview them. We may also contact the teacher or school counselor they listed.
+- **Saved answers:** as you fill out the application, your answers are saved in your own web browser so you don't lose them. They're erased when you submit the application or choose **Clear my answers**. If you don't finish, they're erased the next time you open the application after 30 days.
 - **How long we keep it:** [TODO: How long application information is kept.]
 - **Changes or deletion:** email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) to correct or delete an application.
 
-## Sponsors
+## Sponsor inquiries
 
-- **Sponsor inquiry form:** your name, organization, contact information, and message go into the same private Google Sheet, and staff get an email alert.
-- **Online gifts** are handled by Zeffy, our giving platform, inside its own secure form. Card details go to Zeffy, never to this website or to us. Zeffy's privacy policy applies to gifts.
+Your name, organization, contact information, and message go into the same private Google Sheet, and staff get an email alert.
+
+## Payments and gifts
+
+Online gifts and fee payments are handled by Zeffy, our giving platform, on its own secure forms. Card details go to Zeffy, never to this website or to us. Zeffy's privacy policy applies.
 
 ## Everything else
 

@@ -52,7 +52,7 @@ for (const p of pages) {
 const count = yamlNotes.length + shown.reduce((n, p) => n + p.items.length, 0);
 const out = [];
 out.push("# TODO list", "");
-out.push(`Generated ${new Date().toISOString().slice(0, 10)} by \`npm run todo\`. ${count} items.`, "");
+out.push(`Generated ${new Date().toLocaleDateString("en-CA")} by \`npm run todo\`. ${count} items.`, "");
 out.push("## Notes in site-details.yaml", "", "These don't appear on the website, but the information is still missing.", "");
 for (const n of yamlNotes) out.push(`- **Line ${n.line}:** ${n.text}`);
 out.push("", "## Placeholders shown on the website", "", "These appear highlighted in yellow on the page listed.", "");

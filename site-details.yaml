@@ -61,16 +61,22 @@ session:
 
   # Fill these in once the dates are set. Use YEAR-MONTH-DAY.
   # Leave them as "" until then.
+  # TODO: Add the 2027 session dates, then change dates_announced to true.
   start_date: ""              # First day of the session (arrival day)
   end_date: ""                # Last day of the session
-  application_deadline: ""    # Applications due by the end of this day (Mountain Time)
   refund_deadline: ""         # A delegate who drops out BEFORE this date gets a refund
+
+  # The application closes by itself at the end of this day (Mountain Time).
+  # Use YEAR-MONTH-DAY, like 2027-04-15. It works as soon as you fill it in,
+  # even if the session dates aren't announced yet.
+  # TODO: Set the 2027 application deadline before opening the application.
+  application_deadline: ""
 
   # The most delegates who can attend. After this, a stand-by list is used.
   capacity: 100
 
   # Change to true once every spot is taken. The home page will then tell
-  # families to ask their Post about the stand-by list.
+  # families to email about the stand-by list.
   capacity_reached: false
 
 
@@ -107,9 +113,9 @@ cost:
   # TODO: Confirm the 2027 cost. ($500 was the 2026 cost.)
   amount: 500
 
-  # Who Posts should make checks payable to. Leave "" to hide it.
-  # TODO: Add the name checks should be made payable to.
-  check_payable_to: ""
+  # Who Posts and sponsors should make checks payable to.
+  # TODO: Confirm this matches the name on the program's bank account.
+  check_payable_to: "Gem Boys State"
 
 
 # ---------------------------------------------------------------------
@@ -122,16 +128,16 @@ registration:
     - "901 W Warren Street"
     - "Boise, ID 83706-3825"
 
-  # Where Posts send questions about interviews and payment.
-  email: "idahoalboysstate@gmail.com"
-
 
 # ---------------------------------------------------------------------
 # 7. CONTACTS
 # ---------------------------------------------------------------------
 contact:
-  # The main program email address. Shown on the Contact page and footer.
-  email: "idahoalboysstate@gmail.com"
+  # The program's email address. It's shown in the footer, on the Contact
+  # page, and anywhere else a page says to email us. When a family replies to
+  # an email about their application, the reply comes here too.
+  # TODO: Switch to the official address once Google Workspace is set up.
+  email: "gembsbills@gmail.com"
 
   # Where delegates email the bill they must write before arriving.
   # Shown on the Getting Ready page.
@@ -281,14 +287,19 @@ online:
   # and ends with /exec. (SETUP.md, step 4.)
   apps_script_url: ""
 
-  # The Zeffy form's embed address, from Zeffy's "Share → Embed" option.
-  # (SETUP.md, step 7.)
+  # SPONSORS: the Zeffy giving form's embed address, from Zeffy's
+  # "Share → Embed" option. (SETUP.md, step 7.)
+  # TODO: Add the sponsor giving form's address once Zeffy is set up.
   zeffy_url: ""
 
-  # Where sponsor inquiry alerts are sent. Replies to confirmation emails
-  # also go here.
-  # TODO: Placeholder address. Replace it once Google Workspace email is set up.
-  staff_email: "info@gemboysstate.org"
+  # FAMILIES PAYING THE FEE: the web address of the Zeffy page where they pay
+  # it. This is a separate Zeffy form from the one above. (SETUP.md, step 8.)
+  # TODO: Add the fee payment page's address once Zeffy is set up.
+  zeffy_fee_url: ""
+
+  # Where the website sends its alerts: new applications and new sponsor
+  # inquiries. (Families' replies go to the contact email in section 7.)
+  staff_email: "idahoalboysstate@gmail.com"
 
 
 # ---------------------------------------------------------------------
@@ -300,57 +311,163 @@ application:
   # It also closes by itself after the application deadline in section 3.
   open: false
 
-  # What the Apply page says while the application is closed.
-  closed_message: "The online application for the 2027 session isn't open yet. Check back in early 2027."
+  # What the Apply page says before the application opens. (After the
+  # deadline it shows "deadline_passed" from section 10 instead.)
+  closed_message: "The online application for the {year} session isn't open yet. Check back in early {year}."
 
   # Shown above the form, as a bulleted list.
   before_you_start:
-    - "You'll need contact information for a parent or guardian."
-    - "Two short-answer questions ask why you want to attend and about your activities. You can draft your answers first."
-    - "Have a parent or guardian review your application before you submit it."
+    - "You'll need contact information for a parent or guardian, and for a teacher or school counselor who knows you."
+    - "Three questions ask for short answers of 100 to 300 words each. You can write them somewhere else first and paste them in."
+    - "Your answers are saved on this device as you type, so you can take a break and come back."
+    - "A parent or guardian reads and signs the last part, so finish when one of them is with you."
 
   # Applicant IDs look like GBS27-0001: these letters, then the last two
   # digits of the session year (section 3), then a number.
   id_prefix: "GBS"
 
-  # Shown after someone applies. {first_name} and {applicant_id} fill in
-  # automatically.
-  success_message: "Thank you, {first_name}! We received your application. Your Applicant ID is {applicant_id}. We emailed a confirmation to you and your parent or guardian."
+  # When do families who pay the fee themselves pay it?
+  #   after_approval = you approve the student first. Then, in the Sheet,
+  #                    "Boys State → Email approved applicants" sends the
+  #                    family the payment link from section 14.
+  #   right_away     = the thank-you page and the confirmation email show
+  #                    the payment link as soon as a student applies. You'd
+  #                    have to refund anyone you don't select.
+  self_pay_when: after_approval
 
-  # The confirmation email sent to the student, with the parent or guardian
-  # copied. {first_name}, {applicant_id}, {year}, and {fee} fill in
-  # automatically.
-  email_subject: "We received your Gem Boys State application ({applicant_id})"
-  email_body: |
-    Hi {first_name},
+  # ----- What happens next -----
+  # Shown on the thank-you page and in the confirmation email. Put each step
+  # on its own line, starting with "1." and keep the four spaces before it.
+  next_steps_help: |
+    1. We review your application.
+    2. If you're approved, we'll put you in touch with your local American Legion Post for an interview.
+    3. Your Post or a sponsor covers the {fee} fee, at no cost to your family.
+    4. Once your interview is done and your fee is covered, you're confirmed.
 
-    Thank you for applying to Gem Boys State {year}! Your Applicant ID is {applicant_id}. Please keep it for your records.
+  next_steps_self_pay: |
+    1. We review your application.
+    2. If you're approved, we'll email you a link to pay the {fee} fee online. You don't need an interview.
+    3. Once your payment is in, you're confirmed.
 
-    What happens next:
-    1. Our staff will review your application.
-    2. If you're accepted, we'll refer you to your local American Legion Post for an interview.
-    3. Your Post or a sponsor covers the {fee} fee. Delegates never pay.
-    4. Once your interview is complete and your fee is covered, you're confirmed.
+  # Used instead of the steps above when self_pay_when is right_away.
+  next_steps_self_pay_right_away: |
+    1. Pay the {fee} fee online, and enter your Applicant ID when you pay: {payment_link}
+    2. We review your application. You don't need an interview.
+    3. Once you're approved and your payment is in, you're confirmed.
 
-    Questions? Just reply to this email.
+  # ----- Emails -----
+  # These fill in by themselves: {first_name}, {last_name}, {applicant_id},
+  # {parent_name}, {parent_signature}, {payment_link}, and {next_steps} (the
+  # steps above that match how they're paying).
+  emails:
+    # To the student, as soon as they apply:
+    confirmation_subject: "We received your Gem Boys State application ({applicant_id})"
+    confirmation_body: |
+      Hi {first_name},
 
-    Gem Boys State
-    https://gemboysstate.org
+      Thank you for applying to Gem Boys State {year}! Your Applicant ID is {applicant_id}. Please keep it for your records.
 
-  # THE QUESTIONS, grouped into sections. For each question:
-  #   id:       a short name in lowercase_with_underscores. It connects the
-  #             answers to the right column in the Google Sheet, so don't
-  #             change an id once applications have started coming in.
-  #   label:    the question people see.
-  #   column:   (optional) a shorter title for the Sheet column.
-  #   type:     text, email, phone, date, zip, number, county, select,
-  #             textarea, or checkbox. (county is a list of all 44 Idaho
-  #             counties.)
-  #   required: true or false.
-  #   help:     (optional) a hint shown under the question.
-  #   options:  (select only) the choices, one per line.
-  #   max:      (optional) the most characters allowed.
+      What happens next:
+      {next_steps}
+
+      Questions? Just reply to this email.
+
+      Gem Boys State
+      https://gemboysstate.org
+
+    # To the parent or guardian at the same time, so that anyone who didn't
+    # give permission finds out and can say so:
+    parent_subject: "Did you give {first_name} permission to apply to Gem Boys State? ({applicant_id})"
+    parent_body: |
+      Hi {parent_name},
+
+      {first_name} {last_name} applied to Gem Boys State {year} and listed you as their parent or guardian. The application is signed "{parent_signature}".
+
+      If you gave permission, there's nothing you need to do.
+
+      If you didn't, reply to this email and we'll stop the application. You can also reply with any questions.
+
+      Here's what happens next, as we told {first_name}:
+      {next_steps}
+
+      Their Applicant ID is {applicant_id}.
+
+      Gem Boys State
+      https://gemboysstate.org
+
+    # The emails below are sent from the Sheet, when you choose
+    # Boys State → Email approved applicants. They go to the student, with
+    # the parent or guardian copied.
+    approval_subject: "Your Gem Boys State application is approved ({applicant_id})"
+
+    # For students who asked for help with the fee:
+    approval_body_help: |
+      Hi {first_name},
+
+      Good news: your application to Gem Boys State {year} is approved!
+
+      Next, your local American Legion Post will interview you. We'll put you in touch with them to set a time. Your Post or a sponsor covers the {fee} fee, at no cost to your family.
+
+      Once your interview is done and your fee is covered, you're confirmed.
+
+      Questions? Just reply to this email.
+
+      Gem Boys State
+      https://gemboysstate.org
+
+    # For families who are paying the fee themselves:
+    approval_body_self_pay: |
+      Hi {first_name},
+
+      Good news: your application to Gem Boys State {year} is approved!
+
+      To finish, pay the {fee} fee online: {payment_link}
+
+      Please enter your Applicant ID, {applicant_id}, so we can match the payment to your application. You don't need an interview.
+
+      Once your payment is in, you're confirmed.
+
+      Questions? Just reply to this email.
+
+      Gem Boys State
+      https://gemboysstate.org
+
+    # For families who already paid (Fee is "Paid by family" in the Sheet):
+    approval_body_paid: |
+      Hi {first_name},
+
+      Good news: your application to Gem Boys State {year} is approved, and we have your payment. You're confirmed!
+
+      To get ready, see https://gemboysstate.org/getting-ready/
+
+      Questions? Just reply to this email.
+
+      Gem Boys State
+      https://gemboysstate.org
+
+  # THE QUESTIONS, grouped into sections. A section has a title and, if you
+  # like, an intro: a line of instructions at the top. For each question:
+  #   id:        a short name in lowercase_with_underscores. It connects the
+  #              answers to the right column in the Google Sheet, so don't
+  #              change an id once applications have started coming in.
+  #   label:     the question people see.
+  #   column:    (optional) a shorter title for the Sheet column.
+  #   type:      text, name, email, phone, date, zip, number, gpa, state,
+  #              county, select (a dropdown), choice (buttons), textarea (a
+  #              long answer), list (rows, like activities), or checkbox.
+  #   required:  true or false.
+  #   help:      (optional) a hint shown under the question.
+  #   options:   (select and choice) the choices, one per line.
+  #   default:   (optional) the choice that's already picked.
+  #   min_words, max_words: (textarea, optional) the length to aim for. A
+  #              live counter gives advice. Only an answer more than one and
+  #              a half times max_words is refused.
+  #   show_if:   (optional) ask this question only when an earlier one has a
+  #              certain answer. See "graduating_class_other" below.
+  #   flag_if, flag_unless: (optional) answers that add a note to the Sheet's
+  #              Flags column, so someone takes a closer look.
   #   autocomplete: (optional) lets phones fill in the answer. Leave as is.
+  # {year}, {next_year}, {fee}, and {session_dates} fill in by themselves.
   # To add a question, copy one (starting at "- id") and paste it where you
   # want it, keeping the spaces. Don't ask for medical, insurance, Social
   # Security, or financial information.
@@ -359,41 +476,124 @@ application:
       questions:
         - id: first_name
           label: "First name"
-          type: text
+          type: name
           required: true
           autocomplete: "given-name"
         - id: last_name
           label: "Last name"
-          type: text
+          type: name
           required: true
           autocomplete: "family-name"
-        - id: email
-          label: "Email"
-          type: email
-          required: true
-          help: "We'll send your confirmation here."
-          autocomplete: "email"
         - id: phone
-          label: "Cell phone"
+          label: "Phone number"
+          column: "Phone"
           type: phone
           required: true
           autocomplete: "tel"
+        - id: email
+          label: "Email address"
+          column: "Email"
+          type: email
+          required: true
+          help: "Use one you check often. Some school accounts block email from outside the school."
+          autocomplete: "email"
         - id: birth_date
           label: "Date of birth"
-          column: "Birth date"
           type: date
           required: true
           autocomplete: "bday"
+
+    - title: "School"
+      questions:
+        - id: high_school
+          label: "School name"
+          column: "School"
+          type: text
+          required: true
+          help: "Home-schooled? Write \"Home school\"."
+        - id: graduating_class
+          label: "Graduating class"
+          column: "Class"
+          type: select
+          required: true
+          help: "Finishing your junior year in spring {year}? You're the Class of {next_year}."
+          options:
+            - "Class of {next_year}"
+            - "Other"
+          flag_if: "Other"
+        - id: graduating_class_other
+          label: "What year will you graduate?"
+          column: "Class (if other)"
+          type: text
+          max: 60
+          required: true
+          autocomplete: "off"
+          show_if:
+            question: graduating_class
+            is: "Other"
+        - id: school_type
+          label: "Type of school"
+          type: choice
+          required: true
+          options:
+            - "Public"
+            - "Private"
+            - "Parochial"
+            - "Home school"
+        - id: gpa
+          label: "GPA (unweighted)"
+          column: "GPA"
+          type: gpa
+          required: false
+          help: "From 0.00 to 4.00. If your school doesn't give one, leave this blank."
+
+    # TODO: Decide whether to keep asking for a reference. To stop, delete
+    # this whole section: from "- title" down to just above "- title: Address".
+    # Then take the teacher or counselor out of "before_you_start" above and
+    # out of the Privacy page (src/pages/privacy.md).
+    - title: "Your reference"
+      questions:
+        - id: reference_name
+          label: "Name of a teacher or school counselor"
+          column: "Reference name"
+          type: name
+          required: true
+          help: "Choose someone who knows you well. We may contact them about your application. Home-schooled? A tutor, coach, or other adult outside your family is fine."
+          autocomplete: "off"
+        - id: reference_role
+          label: "Their role"
+          column: "Reference role"
+          type: text
+          max: 80
+          required: true
+          help: "For example: school counselor or history teacher."
+          autocomplete: "off"
+        - id: reference_email
+          label: "Their email address"
+          column: "Reference email"
+          type: email
+          required: true
+          autocomplete: "off"
+
+    - title: "Address"
+      questions:
         - id: street_address
           label: "Street address"
           type: text
           required: true
-          autocomplete: "street-address"
+          autocomplete: "address-line1"
         - id: city
           label: "City"
           type: text
           required: true
           autocomplete: "address-level2"
+        - id: state
+          label: "State"
+          type: state
+          required: true
+          default: "Idaho"
+          flag_unless: "Idaho"
+          autocomplete: "address-level1"
         - id: zip
           label: "ZIP code"
           column: "ZIP"
@@ -404,98 +604,189 @@ application:
           label: "County"
           type: county
           required: true
-        - id: high_school
-          label: "High school"
-          type: text
-          required: true
-          help: "Home-schooled? Write \"Home school\"."
-        - id: graduation_year
-          label: "Graduation year"
-          column: "Grad year"
-          type: number
-          required: true
-          help: "Rising seniors in {year} graduate in {next_year}."
+          help: "We use this to pair you with a nearby American Legion Post."
+          show_if:
+            question: state
+            is: "Idaho"
 
     - title: "Parent or guardian"
       questions:
         - id: parent_name
           label: "Parent or guardian's name"
           column: "Parent name"
-          type: text
+          type: name
           required: true
           autocomplete: "section-parent name"
-        - id: parent_email
-          label: "Parent or guardian's email"
-          column: "Parent email"
-          type: email
+        - id: parent_relationship
+          label: "Relationship to you"
+          column: "Parent relationship"
+          type: text
+          max: 60
           required: true
-          help: "We'll send them a copy of your confirmation."
-          autocomplete: "section-parent email"
+          help: "For example: mother, father, or guardian."
+          autocomplete: "off"
         - id: parent_phone
-          label: "Parent or guardian's phone"
+          label: "Parent or guardian's phone number"
           column: "Parent phone"
           type: phone
           required: true
           autocomplete: "section-parent tel"
+        - id: parent_email
+          label: "Parent or guardian's email address"
+          column: "Parent email"
+          type: email
+          required: true
+          help: "Use one they check often. We'll email them about your application."
+          autocomplete: "section-parent email"
 
-    # TODO: Confirm the final wording of the two eligibility statements.
-    - title: "Eligibility"
+    - title: "Paying the fee"
       questions:
-        - id: eligible_junior
-          label: "I will have completed my junior year of high school, with at least one semester of high school remaining."
-          column: "Junior year complete"
-          type: checkbox
+        # "payment" is a special kind of question. The script uses the answer
+        # to choose the right steps and emails, so please keep it. Students
+        # see help_option first, and it's already picked for them.
+        - id: payment_choice
+          label: "How would you like to cover the {fee} fee?"
+          column: "Paying"
+          type: payment
           required: true
-        - id: first_time
-          label: "I have not attended Boys State before."
-          column: "First time"
-          type: checkbox
-          required: true
-
-    # TODO: Confirm the wording of the two short-answer questions.
-    - title: "Tell us about yourself"
-      questions:
-        - id: why_attend
-          label: "Why do you want to attend Gem Boys State?"
-          column: "Why attend"
-          type: textarea
-          required: true
-          max: 1500
-          help: "A few sentences is plenty."
-        - id: activities
-          label: "Tell us about your leadership, activities, and involvement in school or your community."
-          column: "Leadership & activities"
-          type: textarea
-          required: true
-          max: 1500
-          help: "Clubs, sports, jobs, church, volunteering, anything counts."
-
-    - title: "A few last things"
-      questions:
+          help_option: "I'd like help paying, through my local American Legion Post"
+          help_badge: "Most students choose this"
+          help_details: "Your Post or a sponsor covers the fee, at no cost to your family. If you're approved, your Post will interview you."
+          self_option: "My family will pay the fee"
+          self_details: "This lets that money go to another student or toward the cost of running the program. You won't need an interview."
         - id: preferred_post
           label: "Preferred American Legion Post"
-          column: "Preferred post"
+          column: "Preferred Post"
           type: text
           required: false
-          help: "If you know your local Post, enter its number or town. Not sure? Leave it blank and we'll find one near you."
+          help: "Do you know of a Post near you that could sponsor you? Enter its number or town. If not, leave this blank and we'll find one near you."
+          autocomplete: "off"
+          show_if:
+            question: payment_choice
+            is: help
+
+    - title: "About Boys State"
+      questions:
         - id: heard_about
-          label: "How did you hear about Gem Boys State?"
+          label: "How did you hear about Boys State?"
           column: "Heard about us"
           type: select
-          required: false
+          required: true
           options:
-            - "School counselor or teacher"
+            - "School counselor"
+            - "Teacher"
             - "American Legion Post"
-            - "A former delegate"
-            - "Friend or family"
+            - "Past delegate"
+            - "Family"
             - "Social media"
-            - "This website"
+            - "Website"
             - "Other"
-        - id: parent_reviewed
-          label: "A parent or guardian has reviewed this application."
-          column: "Parent reviewed"
+        - id: heard_about_other
+          label: "Where did you hear about it?"
+          column: "Heard about us (if other)"
+          type: text
+          required: true
+          autocomplete: "off"
+          show_if:
+            question: heard_about
+            is: "Other"
+        - id: can_attend
+          label: "Can you attend the full week of the {year} session ({session_dates})?"
+          column: "Full week"
+          type: choice
+          required: true
+          options:
+            - "Yes"
+            - "Not sure"
+          flag_if: "Not sure"
+
+    - title: "Short answers"
+      questions:
+        - id: why_candidate
+          label: "Why should we consider you as a candidate for {year} Boys State?"
+          column: "Why consider you"
+          type: textarea
+          required: true
+          min_words: 150
+          max_words: 300
+        - id: hope_to_gain
+          label: "What do you hope to gain from attending Boys State?"
+          column: "Hope to gain"
+          type: textarea
+          required: true
+          min_words: 100
+          max_words: 250
+        - id: activities
+          label: "Extracurriculars, jobs, and activities"
+          column: "Activities"
+          type: list
+          required: true
+          help: "Sports, clubs, jobs, church, volunteering, and family responsibilities all count. For example: Soccer, team captain, 2025 to 2027."
+          columns:
+            - "Activity"
+            - "Your role"
+            - "Years"
+          max_rows: 10
+        - id: disagreement
+          label: "Tell us about a time you disagreed with someone in a group project, team, or club. What happened, and what did you do?"
+          column: "Disagreement"
+          type: textarea
+          required: true
+          min_words: 100
+          max_words: 250
+        - id: anything_else
+          label: "Is there anything else we should know about you?"
+          column: "Anything else"
+          type: textarea
+          required: false
+          max_words: 200
+
+    - title: "Confirm"
+      questions:
+        - id: accurate
+          label: "The information in this application is accurate and mine."
+          column: "Accurate and mine"
           type: checkbox
           required: true
+        - id: interview_agreed
+          label: "I understand that the American Legion Post in my area will interview me if I'm approved and not paying myself."
+          column: "Agreed to interview"
+          type: checkbox
+          required: true
+          show_if:
+            question: payment_choice
+            is: help
+
+    - title: "Parent or guardian's permission"
+      intro: "Students: stop here and hand this to your parent or guardian. They read and sign this part themselves."
+      questions:
+        - id: parent_read
+          label: "I'm this student's parent or legal guardian, and I've read this application."
+          column: "Parent read it"
+          type: checkbox
+          required: true
+        - id: parent_permission
+          label: "I give my student permission to apply and, if approved, to attend."
+          column: "Parent permission"
+          type: checkbox
+          required: true
+        - id: parent_post_ok
+          label: "Gem Boys State may share my student's contact information with the American Legion Post that will interview them."
+          column: "OK to share with Post"
+          type: checkbox
+          required: true
+          show_if:
+            question: payment_choice
+            is: help
+        # The script puts this signature in the parent's email. It also adds a
+        # flag in the Sheet if it isn't the parent's name given earlier.
+        - id: parent_signature
+          label: "Parent or guardian's signature"
+          column: "Parent signature"
+          type: name
+          required: true
+          help: "Type your full name to sign. We may email you to make sure it was you."
+          autocomplete: "off"
 
 
 # ---------------------------------------------------------------------
@@ -544,11 +835,16 @@ sponsors:
         - "Your name in the program"
         - "Your name on this website"
 
-  # Sponsors thanked on the Sponsor page. Only add a name with the
-  # sponsor's permission. Example:
+  # Sponsors thanked on the Sponsor page. Only add a name with the sponsor's
+  # permission, and never say which student they sponsored. "level" is one of
+  # the ids above, or "delegate" for someone who sponsored delegates. To add
+  # sponsors, replace "thank_you: []" with something like:
   #   thank_you:
   #     - name: "Example Company"
   #       level: gold
+  #     - name: "Example Family"
+  #       level: delegate
+  #       delegates: 2
   thank_you: []
 
   # The program sponsor inquiry form (same field rules as section 15).

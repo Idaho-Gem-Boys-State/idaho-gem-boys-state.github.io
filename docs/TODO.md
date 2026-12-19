@@ -1,23 +1,26 @@
 # TODO list
 
-Generated 2026-12-08 by `npm run todo`. 36 items.
+Generated 2026-12-18 by `npm run todo`. 37 items.
 
 ## Notes in site-details.yaml
 
 These don't appear on the website, but the information is still missing.
 
 - **Line 51:** Confirm that 2027 is the 83rd session.
-- **Line 88:** Add the check-in / drop-off address once it is confirmed.
-- **Line 107:** Confirm the 2027 cost. ($500 was the 2026 cost.)
-- **Line 111:** Add the name checks should be made payable to.
-- **Line 147:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
-- **Line 174:** Add the official Instagram address.
-- **Line 221:** Upload a packing list that covers logistics only (nothing about activities), then put its file name in "link" below.
-- **Line 290:** Placeholder address. Replace it once Google Workspace email is set up.
-- **Line 441:** Confirm the final wording of the two eligibility statements.
-- **Line 455:** Confirm the wording of the two short-answer questions.
-- **Line 507:** Add the EIN.
-- **Line 512:** Confirm the mailing address for sponsor checks.
+- **Line 64:** Add the 2027 session dates, then change dates_announced to true.
+- **Line 72:** Set the 2027 application deadline before opening the application.
+- **Line 94:** Add the check-in / drop-off address once it is confirmed.
+- **Line 113:** Confirm the 2027 cost. ($500 was the 2026 cost.)
+- **Line 117:** Confirm this matches the name on the program's bank account.
+- **Line 139:** Switch to the official address once Google Workspace is set up.
+- **Line 153:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
+- **Line 180:** Add the official Instagram address.
+- **Line 227:** Upload a packing list that covers logistics only (nothing about activities), then put its file name in "link" below.
+- **Line 292:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 297:** Add the fee payment page's address once Zeffy is set up.
+- **Line 550:** Decide whether to keep asking for a reference. To stop, delete this whole section: from "- title" down to just above "- title: Address". Then take the teacher or counselor out of "before_you_start" above and out of the Privacy page (src/pages/privacy.md).
+- **Line 798:** Add the EIN.
+- **Line 803:** Confirm the mailing address for sponsor checks.
 
 ## Placeholders shown on the website
 
@@ -48,7 +51,6 @@ These appear highlighted in yellow on the page listed.
 ### /for-posts/  (src/pages/for-posts.md)
 
 - Confirm whether Posts still mail signed application pages and a copy of each delegate’s birth certificate.
-- who checks are payable to, set in site-details.yaml
 - placeholder number
 
 ### /getting-ready/  (src/pages/getting-ready.md)
@@ -67,7 +69,6 @@ These appear highlighted in yellow on the page listed.
 - EIN
 - Add the Apps Script address to site-details.yaml, section 14. See SETUP.md.
 - Mailing address for sponsor checks, set in site-details.yaml, section 16.
-- who checks are payable to, set in site-details.yaml
 
 ### /staff/  (src/pages/staff.md)
 

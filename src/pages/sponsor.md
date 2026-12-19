@@ -1,7 +1,7 @@
 ---
 title: "Sponsor Gem Boys State"
 eyebrow: "Sponsors & supporters"
-intro: "Delegates never pay to attend. Sponsors make that possible, and you can choose exactly where your gift goes."
+intro: "Most delegates attend at no cost to their family. Sponsors help make that possible, and you can choose exactly where your gift goes."
 description: "Sponsor a Gem Boys State delegate for $500, or become a program sponsor. Gem Boys State is a 501(c)(3) nonprofit."
 cta: false
 forms: true

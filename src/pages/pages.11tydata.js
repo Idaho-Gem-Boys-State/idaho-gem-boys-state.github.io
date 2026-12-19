@@ -4,6 +4,7 @@
 // A page's web address comes from its file name:
 //   about.md        ->  /about/
 //   how-to-attend.md -> /how-to-attend/
+//   apply/thank-you.md -> /apply/thank-you/
 //   home.md         ->  /  (the home page)
 
 export default {
@@ -11,10 +12,10 @@ export default {
 	cta: true,
 	eleventyComputed: {
 		permalink: (data) => {
-			const slug = data.page.fileSlug;
-			if (slug === "home") return "/";
-			if (slug === "404") return "/404.html";
-			return `/${slug}/`;
+			const address = data.page.filePathStem.replace(/^\/pages\//, "");
+			if (address === "home") return "/";
+			if (address === "404") return "/404.html";
+			return `/${address}/`;
 		},
 	},
 };

@@ -8,6 +8,8 @@ main:
     url: "/the-experience/"
   - title: "How to Attend"
     url: "/how-to-attend/"
+  - title: "Apply"
+    url: "/apply/"
   - title: "Getting Ready"
     url: "/getting-ready/"
   - title: "For Legion Posts"
@@ -31,8 +33,6 @@ button_when_closed:
 
 # Extra pages listed in the phone menu and in the footer.
 more:
-  - title: "Apply"
-    url: "/apply/"
   - title: "Boys Nation & Alumni"
     url: "/boys-nation/"
   - title: "Staff & Volunteers"

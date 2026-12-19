@@ -1,96 +1,115 @@
-# Test checklist: application and sponsor forms
+# Testing the online application
 
-Work through this after `SETUP.md`, and again after any big change. Use two email addresses you can check, one for the "student" and one for the "parent". Delete the test rows at the end (part H).
+**Part 1 is the most important:** it follows one application from start to finish. Do the other parts too before you open the application for real, and again after any big change. When you're done, [delete the test applications](#deleting-test-applications).
 
-Tick each box as you go. If something doesn't match, note what you saw and when, and check **Executions** in the Apps Script editor for an error.
+If something doesn't match, write down what you saw and when. Then open the script (**Extensions → Apps Script** in the Sheet) and click **Executions** on the left to look for an error.
+
+## Before you start
+
+- Finish steps 1 to 5 of `SETUP.md`.
+- Choose two email addresses you can check, one for the "student" and one for the "parent". With Gmail, you can invent extra ones by adding a plus sign and a word: `yourname+student@gmail.com` and `yourname+parent@gmail.com` both arrive in your own inbox.
+- **Use a new pair of addresses for every few tests.** To stop spam, the form accepts only 3 applications an hour from the same student or parent address.
+- Open the application: in `site-details.yaml`, section 15, set `open: true`, commit, and wait two minutes. While it's open, anyone who finds the page can apply. If a real application comes in, keep it.
 
 ---
 
-## A. Before the forms are connected
+## Part 1. One application, start to finish
 
-- [ ] **Apply page** (https://gemboysstate.org/apply/): with `open: false`, it shows "The application is closed right now" and a list of the questions.
-- [ ] **Menu:** the gold button at the top says **How to Attend**.
-- [ ] **Sponsor page** (https://gemboysstate.org/sponsor/) shows:
-  - [ ] the three ways to give for **Sponsor a delegate** (county, high school, wherever it's needed most)
-  - [ ] the three program sponsor levels with their prices
-  - [ ] "Online giving is coming soon" (until `zeffy_url` is filled in)
-- [ ] **Sold out:** set `sold_out: true` for one level in `site-details.yaml`, section 16. After about two minutes, that card says **Sold out**, and the level is gone from the inquiry form's "Level of interest" list. Set it back to `false`.
+**Send it**
 
-## B. The Sheet after setup
+1. On your phone, go to gemboysstate.org and tap **Apply**.
+2. Fill in the form with the name "Test Student" and your test email addresses. Leave **"I'd like help paying"** chosen. In the last part, sign with the name you gave for the parent.
+3. Tap **Submit application**.
 
-- [ ] The Sheet has six tabs: **Dashboard, Applications, Sponsorships, Match suggestions, Sponsor inquiries, Posts**.
-- [ ] Reloading the Sheet shows the **Boys State** menu.
-- [ ] **Boys State → Check the website connection** says "Connected to https://gemboysstate.org".
-- [ ] On **Applications**:
-  - [ ] the column titles are dark blue
-  - [ ] clicking a cell under **Status** shows a dropdown with: Applied, Accepted, Referred to post, Post interview complete, Funded, Confirmed, Waitlisted, Declined, Withdrawn
-  - [ ] **Funding source** offers Post, Sponsor, and Pending
-- [ ] **Dashboard** shows zeros everywhere.
+**Check the website**
 
-## C. The application (test on a phone and on a computer)
+- [ ] The page says **Application received** and shows an Applicant ID like `GBS27-0001`.
+- [ ] It lists what happens next, including the interview with a Post.
 
-1. Temporarily set `open: true` in `site-details.yaml` (section 15) and wait about two minutes. The menu button now says **Apply**.
+**Check the emails** (look in spam too)
 
-- [ ] **Empty form:** click **Submit application** without filling anything in. A red box lists every required question, and each one is marked in red.
-- [ ] **Bad answers:** enter `nope` as the email, `12345` as the phone, and `837` as the ZIP. Each gets its own message.
-- [ ] **A complete application:**
-  - [ ] Fill everything in correctly, using your two test email addresses. After clicking Submit, the page says "Application received" and shows an **Applicant ID** like `GBS27-0001`.
-  - [ ] A new row is on **Applications**, with Status **Applied** and Funding source **Pending**.
-  - [ ] The "student" address gets the confirmation email, and the "parent" address is copied. Check spam folders too.
-  - [ ] Replying to the email goes to the `staff_email` address.
-- [ ] **A second application** (with a different student email) gets the next ID, `GBS27-0002`.
-- [ ] **Keyboard only** (on a computer): you can fill in the whole form using only **Tab**, **Space** (to tick boxes), and **Enter**. You can always see which question is selected.
-- [ ] **Closing:** set `open: false` again. The Apply page goes back to the closed message, and the menu button says **How to Attend**.
+- [ ] The student gets "We received your Gem Boys State application".
+- [ ] The parent gets a separate email, "Did you give Test permission to apply to Gem Boys State?"
+- [ ] If you click Reply on either one, the reply is addressed to the program's contact email (section 7).
+- [ ] The alert address (`staff_email` in section 14) gets "New application GBS27-0001: Test Student".
 
-## D. The program sponsor inquiry
+**Check the Sheet**
 
-- [ ] On the Sponsor page, fill in **Become a program sponsor** and send it. It says "Thank you, (name)!"
-- [ ] A new row is on **Sponsor inquiries**, with Status **New**.
-- [ ] The `staff_email` address gets an alert listing the answers, and replying to it goes to the sponsor's email.
+- [ ] The **Applications** tab has a new row. Status is **New**, Fee is **Pending**, and Paying is **Wants help**.
+- [ ] Every answer is in its own column, and you can read the long ones in full.
+- [ ] Click the row, then **Boys State → Read applications**. A window shows the whole application.
 
-## E. Online giving (after Zeffy is set up)
+## Part 2. The form catches mistakes
 
-- [ ] The Sponsor page shows the Zeffy form, on a phone too. The "open the giving form on its own page" link works.
-- [ ] Make a test gift that chooses **Sponsor a delegate** and **A specific county**. If Zeffy offers a test mode, use it. Otherwise make a small real gift that you can refund in Zeffy.
-- [ ] Zeffy emails a receipt, and Zeffy's export includes the answers to the designation questions.
-- [ ] Copy the gift onto the **Sponsorships** tab as described in `SETUP.md`, step 7.
+- [ ] **Empty form:** tap **Submit application** without answering anything. A red box lists the questions that still need an answer, and tapping one takes you to it.
+- [ ] **Wrong answers:** enter `nope` as the email, `12345` as the phone number, `837` as the ZIP code, and `5` as the GPA. Each one gets its own message when you submit.
+- [ ] **Questions that come and go:**
+  - Choosing **Other** for the graduating class asks what year you'll graduate.
+  - Choosing a state other than Idaho removes the county question.
+  - Choosing **"My family will pay the fee"** removes the preferred Post question, the checkbox about an interview, and the parent's checkbox about the Post.
+- [ ] **Word counter:** it counts as you type in a short answer.
 
-## F. Matching sponsors to applicants
+## Part 3. Nobody loses their answers
 
-Use the test applicants from part C, and add test sponsorships.
+- [ ] **Coming back later:** answer a few questions, close the page, and open it again. It says "Welcome back", and your answers are there.
+- [ ] **Losing the connection:** fill in the whole form, turn on airplane mode, and tap **Submit application**. It says "We couldn't send your application", nothing is erased, and there's a **Copy my answers** button. Turn airplane mode off and submit again. It goes through, and the Sheet has **one** new row, not two.
+- [ ] **Starting over:** answer a question, then tap **Clear my answers** near the Submit button. The form is empty again.
 
-1. On **Applications**, give both test applicants Status **Post interview complete** and Funding source **Pending**. Give one the high school "Boise High School" and county **Ada**, and the other county **Twin Falls**.
-2. On **Sponsorships**, add three rows, filling in only these columns:
+## Part 4. A family that pays the fee
 
-   | Sponsor name | Amount | Designation type | County or high school |
-   |---|---|---|---|
-   | Test county sponsor | 1000 | A specific county | Ada |
-   | Test school sponsor | 500 | A specific high school | Boise High |
-   | Test anywhere sponsor | 500 | Wherever it's needed most | |
+- [ ] Send another application with the name "Test Family", and choose **"My family will pay the fee"**. The steps that come next mention paying online and no interview.
+- [ ] In the Sheet, Paying is **Family pays**.
 
-- [ ] **Suggest sponsor matches:** run **Boys State → Suggest sponsor matches**.
-  - [ ] **Sponsorships** fills in Sponsorship IDs (`SP27-001` and so on), Number of delegates (2, 1, 1), designation types (County, High school, Anywhere), and Status **Unassigned**.
-  - [ ] **Match suggestions** pairs the Boise High applicant with the **school** sponsor ("Same high school") and the Twin Falls applicant with the **anywhere** sponsor ("Wherever needed most").
-  - [ ] Nothing changed on Applications yet.
-- [ ] **Assign selected match:** select both suggestion rows, run **Boys State → Assign selected match**, and click **Yes**.
-  - [ ] Both applicants now show Status **Funded**, Funding source **Sponsor**, and a Sponsorship ID.
-  - [ ] Both sponsorships show the Applicant ID and Status **Assigned**.
-  - [ ] The Result column says "Assigned".
-- [ ] **Multi-delegate sponsorship:** change the Boise High applicant's school to something else. Set both applicants back to Status **Post interview complete** and Funding source **Pending**, with a blank Sponsorship ID. Run Suggest again. The $1,000 county sponsor ("2 delegates") is offered to the Ada applicant. After assigning it, that sponsorship stays **Unassigned** with one Applicant ID listed, because it still has one delegate left.
-- [ ] **Dashboard:** the numbers match what you see on the tabs.
+## Part 5. Approving applicants
 
-## G. Post suggestions
+1. In the Sheet, set the Status of "Test Student" and "Test Family" to **Approved**.
+2. Click **Boys State → Email approved applicants**.
 
-1. On **Posts**, add three test Posts: two in **Ada** County and one in **Twin Falls** County.
-2. Clear the **Assigned post** of your test applicants. Give the Ada applicant a **Preferred post** of one of the Ada Post numbers.
+- [ ] The box lists both students and what each one will be told. Until the Zeffy fee page is set up (`SETUP.md`, step 8), "Test Family" is under "Can't be emailed yet".
+- [ ] Click **Yes**. "Test Student" gets an email about the interview, with the parent copied, and today's date appears in the **Approval email** column.
+- [ ] Once the Zeffy fee page is set up, "Test Family" gets an email with a link to pay.
+- [ ] Choose the menu item again. It doesn't email anyone twice.
 
-- [ ] Run **Boys State → Suggest post by county**.
-  - [ ] The Ada applicant gets their preferred Post.
-  - [ ] The Twin Falls applicant gets the only Twin Falls Post.
-- [ ] Blank the Ada applicant's preferred Post and Assigned post, then run it again. The cell stays empty, with a note listing both Ada Posts.
+## Part 6. Flags
 
-## H. Clean up
+- [ ] Send an application with the **same student email** as "Test Student". Choose **Other** for the graduating class and **Not sure** about the full week, and sign the parent's part with a different name. The **Flags** column lists all four.
 
-- [ ] Delete all the test rows on **Applications**, **Sponsorships**, **Match suggestions**, **Sponsor inquiries**, and **Posts** (select the rows, right-click, **Delete rows**). Once the test rows are gone, Applicant IDs start again at 0001.
-- [ ] Refund any real test gift in Zeffy.
-- [ ] Set `open` in section 15 to however it should be right now.
+## Part 7. The deadline
+
+- [ ] In `site-details.yaml`, section 3, set `application_deadline` to yesterday's date and wait two minutes. The Apply page says the application is closed because the deadline has passed.
+- [ ] Change it back.
+
+## Part 8. Sponsors
+
+- [ ] **A message from a sponsor:** on the Sponsor page, fill in **Become a program sponsor** and send it. It appears on the **Sponsor inquiries** tab, and the alert address gets an email.
+- [ ] **Sold out:** in section 16, set `sold_out: true` for one level. Two minutes later, it says "Sold out" on the Sponsor page and isn't a choice in the form. Change it back.
+- [ ] **Matching:** you need two applicants who want help paying. Set both to Status **Interviewed** and Fee **Pending**. Give one the school "Boise High School" and the county Ada, and the other the county Twin Falls. Then add these rows to the **Sponsorships** tab:
+
+  | Sponsor name | Amount | Designation type | County or high school |
+  |---|---|---|---|
+  | Test county sponsor | 1000 | County | Ada |
+  | Test school sponsor | 500 | High school | Boise High |
+  | Test anywhere sponsor | 500 | Anywhere | |
+
+  1. Click **Boys State → Suggest sponsor matches**. The Boise High student is paired with the school sponsor, and the Twin Falls student with the anywhere sponsor.
+  2. On the **Match suggestions** tab, select both rows and click **Boys State → Assign selected match**, then **Yes**. On Applications, Fee changes to **Paid by sponsor** and the sponsor's name appears. On Sponsorships, the student's name appears.
+
+- [ ] **Online giving** (after `SETUP.md`, steps 7 and 8): the giving form shows on the Sponsor page, and the fee page asks for an Applicant ID. If Zeffy has no test mode, make a small real payment and refund it.
+
+## Part 9. Posts
+
+1. On the **Posts** tab, add two made-up Posts in Ada County and one in Twin Falls County.
+2. Click **Boys State → Suggest Posts by county**.
+
+- [ ] The Twin Falls student gets the only Post in that county.
+- [ ] The Ada student's **Assigned Post** stays blank, with a note on the cell that lists both Ada Posts.
+
+---
+
+## Deleting test applications
+
+1. In the Sheet, right-click the number at the left edge of each test row and choose **Delete row**. Do this on every tab you used: **Applications**, **Sponsorships**, **Match suggestions**, **Sponsor inquiries**, and **Posts**.
+2. Delete the test emails from the inboxes you used.
+3. Refund any real payment you made in Zeffy.
+4. **Start Applicant IDs at 0001 again.** The script remembers the last number it used, so that no two students ever share an ID. To reset it, click **Extensions → Apps Script**, then the **gear icon** (Project Settings). Under **Script Properties**, click **Edit script properties**, remove `last_id_GBS27-`, and save. **Only do this before real applications come in.**
+5. Set `open` in section 15 to however it should be right now.

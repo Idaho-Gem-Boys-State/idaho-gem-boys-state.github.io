@@ -135,6 +135,9 @@ main:focus { outline: none; }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
+/* Hidden means hidden, even for buttons and boxes with their own layout. */
+[hidden] { display: none !important; }
+
 .visually-hidden {
 	position: absolute !important;
 	width: 1px; height: 1px;
@@ -221,7 +224,7 @@ mark.todo {
 .btn--light:hover { background: var(--gold-50); color: var(--garnet-700); }
 .btn--ghost-light { border-color: rgba(255, 255, 255, 0.6); color: var(--white); }
 .btn--ghost-light:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
-.btn--ghost-dark { border-color: var(--navy-900); color: var(--navy-900); }
+.btn--ghost-dark { border-color: var(--navy-900); color: var(--navy-900); background: transparent; }
 .btn--ghost-dark:hover { background: var(--navy-100); color: var(--navy-900); }
 .btn--sm { min-height: 40px; padding: 0.45rem 0.85rem; font-size: 1rem; }
 .btn--lg { min-height: 56px; padding: 0.85rem 1.5rem; font-size: 1.25rem; }
@@ -314,6 +317,7 @@ mark.todo {
 .site-header[data-open] .nav-toggle .icon--open { display: none; }
 .site-header[data-open] .nav-toggle .icon--close { display: block; }
 .no-js .nav-toggle { display: none; }
+.no-js .site-header { position: static; } /* the menu is always open, so it must not cover the page */
 
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav a:not(.btn) {
@@ -937,6 +941,7 @@ mark.todo {
 	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .steps li > :last-child { margin-bottom: 0; }
+.steps__action { display: block; margin-top: 0.75rem; }
 
 /* Callouts: {% callout %} */
 .callout {
@@ -1195,6 +1200,27 @@ mark.todo {
 	color: var(--navy-900);
 }
 .form-section__title + * { clear: both; }
+/* A part that someone else fills in, like the parent's */
+.form-section--handoff { border: 2px solid var(--navy-700); }
+.form-section__intro {
+	margin: 0 0 1.15rem;
+	padding: 0.8rem 1rem;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--navy-900);
+	background: var(--gold-50);
+	border-left: 4px solid #b07c06;
+	border-radius: 0.5rem;
+}
+.form-section__part {
+	display: block;
+	margin-bottom: 0.3rem;
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-transform: none;
+	color: var(--ink-soft);
+}
 
 .form-grid { display: grid; gap: 0 1.25rem; }
 @media (min-width: 48rem) {
@@ -1202,10 +1228,15 @@ mark.todo {
 	.field--wide { grid-column: 1 / -1; }
 }
 .field { min-width: 0; margin-bottom: 1.15rem; }
-.field > label { display: block; margin-bottom: 0.3rem; font-weight: 700; line-height: 1.35; color: var(--navy-900); }
-.field__optional { font-weight: 500; color: var(--ink-soft); }
+.field > :is(label, legend) { display: block; margin-bottom: 0.3rem; padding: 0; font-weight: 700; line-height: 1.35; color: var(--navy-900); }
+.field--group { margin-inline: 0; padding: 0; border: 0; }
+.field__optional, .field__condition { font-weight: 500; color: var(--ink-soft); }
+/* Questions asked only after a certain answer. forms.js shows them; without
+   JavaScript they're always there, with a note saying who they're for. */
+.js .field__condition { display: none; }
+.js .field[data-show-if]:not(.is-shown) { display: none; }
 .field__help { margin: 0 0 0.45rem; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
-.field :is(input:not([type="checkbox"]), select, textarea) {
+.field :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
 	display: block;
 	width: 100%;
 	min-height: 48px;
@@ -1217,11 +1248,87 @@ mark.todo {
 	border: 1.5px solid #6b7789; /* 4.5:1 against white */
 	border-radius: 0.5rem;
 }
+.field select:not([multiple]) {
+	appearance: none;
+	padding-right: 2.6rem;
+	background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1f3d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.85rem center / 1.15rem;
+}
 .field textarea { min-height: 9rem; line-height: 1.5; resize: vertical; }
+.field input[type="radio"] { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--garnet-600); }
 .field :is(input, select, textarea):focus-visible { outline: 3px solid var(--navy-700); outline-offset: 1px; border-color: var(--navy-700); }
-.field [aria-invalid="true"] { border-color: var(--garnet-600); border-width: 2px; background-color: #fffafb; }
+.field :is(input, select, textarea)[aria-invalid="true"], .field[aria-invalid="true"] :is(.choice, .pay-option) { border-color: var(--garnet-600); border-width: 2px; background-color: #fffafb; }
 .field__error { margin: 0.35rem 0 0; font-size: 0.95rem; font-weight: 700; color: var(--garnet-700); }
 .field__count { margin: 0.3rem 0 0; font-size: 0.85rem; text-align: right; color: var(--ink-soft); }
+.field__count[data-state="ok"] { color: #1f6b40; }
+.field__count[data-state="long"] { color: #7a4a00; }
+.field__count[data-state="over"] { font-weight: 700; color: var(--garnet-700); }
+
+/* Buttons for a short list of choices */
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.choice, .pay-option {
+	display: flex;
+	gap: 0.7rem;
+	min-height: 48px;
+	background: var(--white);
+	border: 1.5px solid #6b7789; /* 4.5:1 against white */
+	cursor: pointer;
+}
+.choice { align-items: center; padding: 0.55rem 0.8rem; border-radius: 0.5rem; font-weight: 600; line-height: 1.3; }
+.choice:has(input:checked), .pay-option:has(input:checked) { border-color: var(--navy-700); background: var(--navy-100); box-shadow: inset 0 0 0 1px var(--navy-700); }
+
+/* How to cover the fee: most students pick the first one, so it leads. */
+.pay-options { display: grid; gap: 0.75rem; }
+.pay-option { align-items: flex-start; padding: 0.9rem 1rem; border-radius: 0.6rem; line-height: 1.45; }
+.pay-option input { margin-top: 0.15rem !important; }
+.pay-option__text { min-width: 0; }
+.pay-option__label { font-weight: 700; color: var(--navy-900); }
+.pay-option--main .pay-option__label { font-size: 1.15rem; }
+.pay-option__badge {
+	display: inline-block;
+	margin-left: 0.15rem;
+	padding: 0.1rem 0.55rem;
+	font-size: 0.8rem;
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--navy-950);
+	background: var(--gold-300);
+	border-radius: 1rem;
+}
+.pay-option__details { display: block; margin-top: 0.25rem; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* Rows, like activities */
+.rows { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.75rem; }
+.js .rows:not([data-ready]) .row:nth-child(n + 2) { display: none; } /* until forms.js takes over */
+.row {
+	position: relative;
+	margin: 0;
+	padding: 0.8rem 0.9rem 0.9rem;
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
+}
+.row__number { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; line-height: 1; color: var(--garnet-600); }
+.row__cells { display: grid; gap: 0.6rem; margin-top: 0.35rem; }
+.row__cell { min-width: 0; }
+.row__cell label { display: block; margin-bottom: 0.2rem; font-size: 0.95rem; font-weight: 600; color: var(--navy-900); }
+.row__remove {
+	position: absolute;
+	top: 0.2rem;
+	right: 0.3rem;
+	min-height: 44px;
+	padding: 0 0.6rem;
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--garnet-700);
+	text-decoration: underline;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+@media (min-width: 48rem) {
+	.row__cells { grid-template-columns: 2fr 2fr 1.2fr; }
+}
 
 .field--check {
 	display: grid;
@@ -1237,6 +1344,20 @@ mark.todo {
 .field--check label { font-weight: 600; line-height: 1.45; color: var(--navy-900); }
 .field--check :is(.field__help, .field__error) { grid-column: 2; }
 
+/* Notes about answers saved on this device */
+.form-restored, .form-saved {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem 1.25rem;
+	margin: 0 0 1.25rem;
+	padding: 0.85rem 1rem;
+	background: var(--navy-100);
+	border-radius: 0.6rem;
+}
+:is(.form-restored, .form-saved) p { flex: 1 1 18rem; margin: 0; font-size: 0.95rem; line-height: 1.5; }
+
 /* Spam trap: invisible to people, tempting to bots. */
 .form-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -1251,6 +1372,8 @@ mark.todo {
 .form-errors ul { margin: 0; padding-left: 1.2rem; }
 .form-errors p { margin: 0.5rem 0 0; }
 .form-errors a { font-weight: 700; color: var(--garnet-700); }
+.form-errors__copy { margin-top: 0.9rem; }
+.form-errors__copy textarea { display: block; width: 100%; padding: 0.6rem; font: inherit; font-size: 0.95rem; }
 
 .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.5rem; }
 .form-status { margin: 0; font-weight: 600; color: var(--ink-soft); }
@@ -1319,6 +1442,7 @@ mark.todo {
 }
 .zeffy__fallback { font-size: 0.95rem; color: var(--ink-soft); }
 .sponsor-names { columns: 2 12rem; padding-left: 1.2rem; }
+.sponsor-names__note { color: var(--ink-soft); }
 
 /* ---------- "How to attend" call to action ---------- */
 .cta {

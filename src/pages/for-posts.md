@@ -12,11 +12,13 @@ cta: false
 
 {% steps %}
 1. **Students apply online.** Share our [Apply page](/apply/) with juniors, families, and school counselors in your area.
-2. **We refer accepted applicants to you.** Gem Boys State staff review every application and refer accepted applicants to their local Post.
+2. **We refer approved applicants to you.** Gem Boys State staff review every application and refer approved applicants to their local Post.
 3. **Your Post interviews each applicant.** The interview is required before a delegate is confirmed.
-4. **Your Post pays the fee by check, or a sponsor does.** Mail a check for {{ site.cost.text }} per delegate (address below). If your Post can't cover a delegate, let us know: a sponsor may be able to. Delegates never pay.
+4. **Your Post pays the fee by check, or a sponsor does.** Mail a check for {{ site.cost.text }} per delegate (address below). If your Post can't cover a delegate, let us know: a sponsor may be able to.
 5. **The delegate is confirmed.**
 {% endsteps %}
+
+Some families choose to pay the fee themselves. Those applicants don't need a Post interview, so we won't refer them to you.
 
 [TODO: Confirm whether Posts still mail signed application pages and a copy of each delegate's birth certificate.]
 
@@ -28,7 +30,7 @@ cta: false
 
 ## Cost and refunds
 
-- **{{ site.cost.text }} per delegate,** paid by the delegate's Post or by a sponsor. Delegates never pay.
+- **{{ site.cost.text }} per delegate,** paid by the delegate's Post, a sponsor, or their family.
 - **Refunds:** {{ site.session.refund_sentence }}
 
 ## Sponsors
@@ -45,6 +47,6 @@ Help local juniors find out about Gem Boys State. Share our [How to Attend](/how
 
 ## Questions?
 
-Email [{{ site.registration.email }}](mailto:{{ site.registration.email }}) with questions about interviews or payment.
+Contact us about interviews, payment, or anything else.
 
 {% contactList %}

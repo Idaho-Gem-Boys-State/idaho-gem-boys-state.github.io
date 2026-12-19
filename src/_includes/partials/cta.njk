@@ -5,7 +5,7 @@
     <div class="cta__copy">
       <p class="eyebrow">{% icon "star" %}How to attend</p>
       <h2 id="cta-title">Apply online. We'll take it from there.</h2>
-      <p>If you're accepted, we'll refer you to your local American Legion Post for an interview. Your Post or a sponsor covers the {{ site.cost.text }} fee, so delegates never pay.</p>
+      <p>If you're approved, we'll put you in touch with your local American Legion Post for an interview. Most students attend at no cost to their family: their Post or a sponsor covers the {{ site.cost.text }} fee.</p>
       <ol class="cta__steps" role="list">
         <li><span><strong>Apply</strong> online.</span></li>
         <li><span><strong>Interview</strong> with your local Post.</span></li>
@@ -20,7 +20,7 @@
       {%- else %}
       <a class="btn btn--gold btn--lg" href="/how-to-attend/">How to attend{% icon "arrow-right" %}</a>
       <a class="btn btn--ghost-light" href="/apply/">Preview the application{% icon "arrow-right" %}</a>
-      <p class="cta__note">{{ site.application.closed_message }}</p>
+      <p class="cta__note">{{ site.application.closed_text }}</p>
       {%- endif %}
     </div>
   </div>

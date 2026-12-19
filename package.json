@@ -10,7 +10,7 @@
     "check": "node scripts/check-site.js",
     "todo": "node scripts/list-todos.js",
     "test": "node scripts/test-apps-script.js",
-    "mock-forms": "node scripts/mock-apps-script.js"
+    "try-forms": "node scripts/try-forms.js"
   },
   "engines": {
     "node": ">=20"
