@@ -309,7 +309,7 @@ application:
   # true = the online application is open. false = the Apply page shows
   # closed_message and a list of the questions, so students can prepare.
   # It also closes by itself after the application deadline in section 3.
-  open: false
+  open: true
 
   # What the Apply page says before the application opens. (After the
   # deadline it shows "deadline_passed" from section 10 instead.)
