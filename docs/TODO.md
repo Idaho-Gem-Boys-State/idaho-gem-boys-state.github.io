@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-18 by `npm run todo`. 37 items.
+Generated 2026-12-19 by `npm run todo`. 34 items.
 
 ## Notes in site-details.yaml
 
@@ -19,8 +19,7 @@ These don't appear on the website, but the information is still missing.
 - **Line 292:** Add the sponsor giving form's address once Zeffy is set up.
 - **Line 297:** Add the fee payment page's address once Zeffy is set up.
 - **Line 550:** Decide whether to keep asking for a reference. To stop, delete this whole section: from "- title" down to just above "- title: Address". Then take the teacher or counselor out of "before_you_start" above and out of the Privacy page (src/pages/privacy.md).
-- **Line 798:** Add the EIN.
-- **Line 803:** Confirm the mailing address for sponsor checks.
+- **Line 802:** Confirm the mailing address for sponsor checks.
 
 ## Placeholders shown on the website
 
@@ -66,8 +65,6 @@ These appear highlighted in yellow on the page listed.
 
 ### /sponsor/  (src/pages/sponsor.md)
 
-- EIN
-- Add the Apps Script address to site-details.yaml, section 14. See SETUP.md.
 - Mailing address for sponsor checks, set in site-details.yaml, section 16.
 
 ### /staff/  (src/pages/staff.md)

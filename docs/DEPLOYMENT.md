@@ -104,6 +104,6 @@ Before telling anyone the site is official:
 - [ ] Placeholder phone number replaced or removed
 - [ ] The Sheet and Zeffy are connected (`SETUP.md`) and `TESTING.md` is done
 - [ ] At least two people can sign in to the Google account that owns the Sheet
-- [ ] EIN and the mailing address for sponsor checks filled in
+- [ ] Mailing address for sponsor checks filled in
 - [ ] Test on a phone: home page, How to Attend, the Find a Post button, the menu
 - [ ] Share the link in a text message to check the preview image and title

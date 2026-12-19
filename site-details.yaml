@@ -795,8 +795,7 @@ application:
 sponsors:
   # Gem Boys State is a 501(c)(3) nonprofit. Its EIN (tax ID number) is
   # shown on the Sponsor page.
-  # TODO: Add the EIN.
-  ein: ""
+  ein: "82-6005695"
 
   # Where sponsors mail checks, one line per line of the envelope.
   # Who checks are payable to comes from section 5 (cost: check_payable_to).
