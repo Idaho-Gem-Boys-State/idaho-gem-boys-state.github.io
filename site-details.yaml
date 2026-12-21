@@ -115,7 +115,7 @@ cost:
   amount: 500
 
   # Who Posts and sponsors should make checks payable to.
-  check_payable_to: "Gem Boys State"
+  check_payable_to: "American Legion Gem Boys State Inc"
 
 
 # ---------------------------------------------------------------------
@@ -189,27 +189,17 @@ links:
 #   for:    Who it's for. One of: posts, delegates
 #   link:   EITHER a full web address starting with https://
 #           OR a file you uploaded to the src/documents folder, written
-#           like this: "documents/2027-application-packet.pdf"
+#           like this: "documents/2027-commander-letter.pdf"
 #           Leave it as "" to show "Coming soon".
 #   note:   Optional short line shown under the title. Leave "" for none.
 #
 # To add a document, copy all four lines of one entry (starting at
 # "- title") and paste them at the end of the list, keeping the spaces.
 documents:
-  - title: "2027 Application Packet"
-    for: posts
-    link: ""
-    note: "Will be posted when the 2027 session is announced."
-
   - title: "2027 Letter to Post Commanders"
     for: posts
     link: ""
     note: "Will be posted when the 2027 session is announced."
-
-  - title: "2026 Application Packet"
-    for: posts
-    link: "https://idaho.legion.org/sites/legion.org/files/legion/site-documents/2026%20Application%20packet.pdf"
-    note: "Last year's packet, for reference only. Use the 2027 packet once it's posted."
 
   - title: "2026 Letter to Post Commanders"
     for: posts
@@ -847,29 +837,35 @@ sponsors:
   #   spots:    how many are available. 0 means unlimited.
   #   sold_out: change to true to show "Sold out" on the Sponsor page.
   levels:
-    - id: presenting
-      name: "Presenting Sponsor"
+    - id: star_garnet
+      name: "Star Garnet (Presenting Sponsor)"
       amount: 5000
-      spots: 2
+      spots: 1
       sold_out: false
       benefits:
-        - "Your logo on the delegate shirt"
-    - id: gold
-      name: "Gold Sponsor"
-      amount: 2500
-      spots: 2
+        - "Your logo on the shirt every delegate wears"
+        - "Your banner at every General Assembly"
+        - "Two minutes on stage at graduation"
+        - "Top placement on this website"
+    - id: opal
+      name: "Opal"
+      amount: 2000
+      spots: 8
       sold_out: false
       benefits:
-        - "Your logo on the General Assembly banner"
-        - "Recognition at graduation"
-    - id: supporter
-      name: "Supporter"
+        - "Naming rights for one county or one major event"
+        - "Your banner at that event"
+        - "Your name read aloud at graduation"
+        - "Your logo on this website"
+    - id: jasper
+      name: "Jasper"
       amount: 1000
-      spots: 0
+      spots: 13
       sold_out: false
       benefits:
-        - "Your name in the program"
-        - "Your name on this website"
+        - "Naming rights for one city or one smaller event"
+        - "Your name in the graduation program and on the thank-you slide"
+        - "Your logo on this website"
 
   # Sponsors thanked on the Sponsor page. Only add a name with the sponsor's
   # permission, and never say which student they sponsored. "level" is one of
@@ -877,7 +873,7 @@ sponsors:
   # sponsors, replace "thank_you: []" with something like:
   #   thank_you:
   #     - name: "Example Company"
-  #       level: gold
+  #       level: opal
   #     - name: "Example Family"
   #       level: delegate
   #       delegates: 2

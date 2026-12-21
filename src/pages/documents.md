@@ -2,7 +2,7 @@
 title: "Documents"
 eyebrow: "Forms & guides"
 intro: "Every Gem Boys State form and guide in one place."
-description: "Download Gem Boys State documents: application packet, letter to Post Commanders, bill-writing guide, and more."
+description: "Download Gem Boys State documents: letter to Post Commanders, bill-writing guide, and more."
 cta: false
 ---
 

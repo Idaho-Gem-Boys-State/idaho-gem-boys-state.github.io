@@ -87,8 +87,8 @@ Zeffy is free for nonprofits. It takes the payment, asks where the gift should g
 
 1. Create an account for Gem Boys State at **zeffy.com**. You'll need the nonprofit's legal name, EIN, and address, plus a bank account for payouts. That's usually a job for the treasurer.
 2. Create a **donation form**, for example "Sponsor Gem Boys State", with:
-   - **Amounts:** $500 (sponsors one delegate), $1,000 (Supporter), $2,500 (Gold Sponsor), and $5,000 (Presenting Sponsor).
-   - A required **multiple-choice question**, "What would you like to sponsor?": **Sponsor a delegate**, **Presenting Sponsor**, **Gold Sponsor**, **Supporter**.
+   - **Amounts:** $500 (sponsors one delegate), $1,000 (Jasper), $2,000 (Opal), and $5,000 (Star Garnet).
+   - A required **multiple-choice question**, "What would you like to sponsor?": **Sponsor a delegate**, **Star Garnet**, **Opal**, **Jasper**.
    - A **multiple-choice question**, "Where should your delegate sponsorship go?": **Wherever it's needed most**, **A specific county**, **A specific high school**.
    - An optional **short-answer question**, "Which county or high school?"
 3. Turn on tax receipts for this form.

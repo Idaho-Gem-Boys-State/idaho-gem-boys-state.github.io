@@ -80,7 +80,7 @@ Then check the other sections:
 - [ ] **Section 4 (Where):** still the right venue?
 - [ ] **Section 5 (Cost):** still the right amount? Who checks are payable to?
 - [ ] **Section 7 (Contacts):** still the right people and phone numbers?
-- [ ] **Section 9 (Documents):** upload the new application packet and Post Commander letter (see [Uploading documents](#4-uploading-documents)) and update the list.
+- [ ] **Section 9 (Documents):** upload the new Post Commander letter (see [Uploading documents](#4-uploading-documents)) and update the list.
 - [ ] **Section 15 (Application):** check the questions and the closed message. When applications should open, set `open: true`.
 - [ ] **Section 16 (Sponsors):** set every level's `sold_out` back to `false`, and update the `thank_you` list.
 
@@ -113,14 +113,14 @@ Documents (PDFs and Word files) can live in two places:
 2. Click **Add file → Upload files**, then drag your file in.
 3. Click **Commit changes**.
 
-Give files short, simple names with no spaces, like `2028-application-packet.pdf`. Capital letters matter: `Packet.pdf` and `packet.pdf` are different files.
+Give files short, simple names with no spaces, like `2028-commander-letter.pdf`. Capital letters matter: `Letter.pdf` and `letter.pdf` are different files.
 
 **To list it on the website**, add an entry to section 9 of `site-details.yaml`:
 
 ```yaml
-  - title: "2028 Application Packet"
+  - title: "2028 Letter to Post Commanders"
     for: posts
-    link: "documents/2028-application-packet.pdf"
+    link: "documents/2028-commander-letter.pdf"
     note: ""
 ```
 

@@ -13,9 +13,9 @@ These don't appear on the website, but the information is still missing.
 - **Line 139:** Switch to the official address once Google Workspace is set up.
 - **Line 153:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
 - **Line 177:** Add the official Instagram address.
-- **Line 284:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 289:** Add the fee payment page's address once Zeffy is set up.
-- **Line 294:** Add the birth certificate form's address once it is set up.
+- **Line 274:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 279:** Add the fee payment page's address once Zeffy is set up.
+- **Line 284:** Add the birth certificate form's address once it is set up.
 
 ## Placeholders shown on the website
 

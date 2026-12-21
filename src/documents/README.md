@@ -5,9 +5,9 @@ Upload PDFs and Word documents here (**Add file → Upload files**).
 Then list each one in **section 9 of `site-details.yaml`**, like this:
 
 ```yaml
-  - title: "2028 Application Packet"
+  - title: "2028 Letter to Post Commanders"
     for: posts
-    link: "documents/2028-application-packet.pdf"
+    link: "documents/2028-commander-letter.pdf"
     note: ""
 ```
 
