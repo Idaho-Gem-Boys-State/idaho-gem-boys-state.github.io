@@ -15,9 +15,9 @@ During the week, delegates run a simulated state government at the city, county,
 
 Two Illinois Legionnaires, Hayes Kennedy and Harold Card, came up with the idea for Boys State. The first one was held in 1935 at the Illinois State Fairgrounds in Springfield.
 
-2026 marked Idaho's 82nd session, and {{ site.session.year }} will be the {{ site.session.ordinal }}.
+Idaho held its first session in 1944 and has missed only one year since. 2026 marked the 82nd session, and {{ site.session.year }} will be the {{ site.session.ordinal }}.
 
-[TODO: Add a short history of Gem Boys State in Idaho, such as the year of the first session and other milestones, checked against official records.]
+[TODO: Add more Idaho history, such as where the first session was held, which year was skipped, and other milestones, checked against official records.]
 
 ## Our mission
 

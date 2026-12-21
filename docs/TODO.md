@@ -23,7 +23,7 @@ These appear highlighted in yellow on the page listed.
 
 ### /about/  (src/pages/about.md)
 
-- Add a short history of Gem Boys State in Idaho, such as the year of the first session and other milestones, checked against official records.
+- Add more Idaho history, such as where the first session was held, which year was skipped, and other milestones, checked against official records.
 - Add the official mission statement. A suggested draft for review: To give Idaho’s rising seniors a hands-on understanding of how government works, and the confidence to lead, speak up, and serve their communities.
 
 ### /boys-nation/  (src/pages/boys-nation.md)
