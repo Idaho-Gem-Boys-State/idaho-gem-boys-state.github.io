@@ -1,7 +1,7 @@
 ---
 title: "Sponsor Gem Boys State"
 eyebrow: "Sponsors & supporters"
-intro: "Most delegates attend at no cost to their family. Sponsors help make that possible, and you can choose exactly where your gift goes."
+intro: "Most delegates attend at no cost to their family. Sponsors help make that possible."
 description: "Sponsor a Gem Boys State delegate for $500, or become a program sponsor. Gem Boys State is a 501(c)(3) nonprofit."
 cta: false
 forms: true
@@ -16,7 +16,7 @@ Gem Boys State is a 501(c)(3) nonprofit organization (EIN: {{ site.sponsors.ein_
 
 ## Sponsor a delegate: {{ site.cost.text }}
 
-{{ site.cost.text }} covers one delegate's entire fee. You choose where it goes:
+{{ site.cost.text }} covers one delegate's entire fee. American Legion Posts cover most delegates, so your gift goes to a student whose Post can't. Tell us who you'd like to help, and we'll match your gift when we can:
 
 {% cards %}
 {% card "A specific county", "pin" %}
@@ -30,13 +30,13 @@ We'll match your gift with a delegate who needs a sponsor.
 {% endcard %}
 {% endcards %}
 
-Give online below. The form asks where you'd like your gift to go, and Zeffy, our free nonprofit giving platform, emails your tax receipt.
+Give online below. The form asks who you'd like to help, and Zeffy, our free nonprofit giving platform, emails your tax receipt.
 
 {% zeffyEmbed %}
 
 ## Program sponsors
 
-Program sponsors support the whole week. Some levels have a limited number of spots.
+Program sponsors help pay for the whole week, including the cost of hosting the session. Some levels have a limited number of spots.
 
 {% sponsorLevels %}
 

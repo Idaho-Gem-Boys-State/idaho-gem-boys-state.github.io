@@ -73,16 +73,16 @@ Markdown pages are pre-processed with Nunjucks (`markdownTemplateEngine: "njk"`)
 | Shortcode | Output |
 |---|---|
 | `{% sessionFacts %}` / `{% sessionFacts "posts" %}` / `{% sessionFacts "delegates" %}` | Grid of key facts (when, where, cost, deadline…) |
-| `{% documentList "posts" %}` | Documents for one audience (`posts`, `delegates`, `staff`) |
+| `{% documentList "posts" %}` | Documents for one audience (`posts`, `delegates`) |
 | `{% contactList %}` | Program email plus each contact person |
 | `{% mailingAddress %}` | The Department mailing address |
 | `{% findAPost %}` | Large "Find a Post near you" button |
-| `{% button "Label", "/url/", "garnet" %}` | Button link (`garnet`, `gold`, `ghost-dark`) |
+| `{% button "Label", "/url/", "garnet" %}` | Button link (`garnet`, `ghost-dark`; `gold` only for How to Attend and Apply) |
 | `{% socialLinks %}` | Instagram link, or a TODO if none is set |
 | `{% photo "images/x.jpg", "alt text", "caption" %}` | Photo, or a placeholder if the path is `""` |
 | `{% video "YouTubeID", "Title" %}` | Click-to-load YouTube (privacy-enhanced), or a placeholder |
 | `{% emblem %}` | Legion emblem, or the labeled placeholder until approved |
-| `{% callout "Title", "gold" %}…{% endcallout %}` | Highlighted box (`navy`, `gold`, `garnet`) |
+| `{% callout "Title", "gold" %}…{% endcallout %}` | Highlighted box (`navy`, `garnet`) |
 | `{% faq "Question?" %}…{% endfaq %}` | Expandable question and answer |
 | `{% steps %}1. …{% endsteps %}` | Numbered steps (wraps a Markdown ordered list) |
 | `{% cards %}{% card "Title", "icon" %}…{% endcard %}{% endcards %}` | Card grid. Icons are the `i-*` symbols in `partials/icons.njk` |
@@ -177,4 +177,4 @@ Re-run checks like these after significant design changes.
 
 ## Design tokens
 
-Colors, fonts, and spacing are CSS custom properties at the top of `site.css`: navy, garnet (Idaho's state gem), and a gold accent. The gem logo, background artwork, and icons are inline SVG symbols in `src/_includes/partials/icons.njk`. The logo is a **placeholder** until an official one exists. The share image (`src/static/og-image.png`) and PNG icons were rendered from the same artwork. Re-render them if the logo changes.
+Colors, fonts, and spacing are CSS custom properties at the top of `site.css`: red (garnet, Idaho's state gem), white, and blue (navy). Gold is reserved for the How to Attend and Apply buttons (`.btn--gold`), so they stand out. Don't use it anywhere else. The gem logo, background artwork, and icons are inline SVG symbols in `src/_includes/partials/icons.njk`. The logo is a **placeholder** until an official one exists. The share image (`src/static/og-image.png`) and PNG icons were rendered from the same artwork. Re-render them if the logo changes.

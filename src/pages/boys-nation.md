@@ -25,6 +25,4 @@ At the end of the week, two delegates are chosen to represent Idaho at American 
 
 ## Stay connected
 
-Every counselor and dean on our staff is a former delegate. [Meet the staff](/staff/).
-
 {% socialLinks %}

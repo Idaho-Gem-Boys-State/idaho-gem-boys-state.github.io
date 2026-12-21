@@ -35,8 +35,6 @@ button_when_closed:
 more:
   - title: "Boys Nation & Alumni"
     url: "/boys-nation/"
-  - title: "Staff & Volunteers"
-    url: "/staff/"
   - title: "Documents"
     url: "/documents/"
   - title: "Privacy"

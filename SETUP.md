@@ -111,6 +111,21 @@ This is a **separate** Zeffy page from the one for sponsors, because a fee isn't
 
 When you have the list, fill in the **Posts** tab of the Sheet: one row for each American Legion Post, with its number, town, county, and contact person. **Boys State → Suggest Posts by county** then works. The list stays in the private Sheet and never appears on the website.
 
+## Step 10. Collect birth certificates privately
+
+Approved families upload a copy through a separate Google Form. Do this from the account that will own the files for the whole season. If you're about to set up Google Workspace, wait and use that account.
+
+1. **Secure the account first.** Turn on 2-Step Verification, and make sure only the people who check certificates can sign in to it.
+2. At **forms.google.com**, create a form named "Gem Boys State birth certificate". Say at the top: "Only for approved delegates. A parent or guardian can upload this from their own Google account."
+3. Add three required questions: **Applicant ID** (short answer), **Delegate's full name** (short answer), and **Birth certificate** (file upload). For the upload, allow only **PDF** and **Image**, **1** file, up to **10 MB**.
+4. Google saves the uploads in a Drive folder named after the form. Open that folder, click **Share**, and add only the one or two people who check them. Leave **General access** on **Restricted**.
+5. Don't connect this form to the applications Sheet, and don't add editors to the form. Editors can see the uploads.
+6. Publish the form so that **anyone with the link** can respond, then copy its link. If it's a Workspace account, make sure people outside your organization can respond. People who respond can't see anyone's uploads.
+7. In `site-details.yaml`, **section 14**, paste the link into `birth_certificate_url` and commit. Approval emails include it from then on.
+8. Test it from a different Google account. Then check that someone who isn't on the list can't open the folder.
+
+**Google requires people to sign in to upload a file,** and many school accounts block it. If a family can't upload, look at the certificate in person or have them mail a copy, and keep paper copies locked up.
+
 ---
 
 ## After changing the script
@@ -145,15 +160,23 @@ You can start with one account and move to an official one later. How depends on
 4. Signed in to the old account, open the old script, click **Deploy → Manage deployments**, and archive the old deployment. If you made a copy, delete the old Sheet once you're sure everything is in the new one.
 5. If the program's email address is changing too, update it in `site-details.yaml`: `email` in section 7, and `staff_email` in section 14.
 
+## Deleting information after the session
+
+The Privacy page promises that within one month after the session ends, you'll delete everything on the applications except delegates' contact information. For the 2027 session, if it ends June 25, that means by July 25.
+
+1. Create a new, private Google Sheet, named for example "Gem Boys State 2027 contacts".
+2. From the **Applications** tab, copy only the names, phone numbers, email addresses, and mailing addresses of the delegates who attended, and of their parents or guardians. Paste them with **Edit → Paste special → Values only**.
+3. Delete the rows from **Applications** and **Match suggestions**, and any copies or downloads of the Sheet.
+4. Delete every uploaded birth certificate: delete the responses in the form, delete the files in its Drive folder, and empty the Drive trash. Shred any paper copies.
+5. **Deleted rows can still be found under File → Version history.** To erase them for good, delete the whole Sheet, empty the Drive trash, and set up a new Sheet for next year (steps 1 to 5 at the top of this guide). Save anything you need from **Sponsorships** and **Posts** first.
+
 ## Starting a new year
 
-1. Copy the Sheet for your records: **File → Make a copy**, named for example "Gem Boys State 2027 records".
+1. Finish "Deleting information after the session" above. If you set up a new Sheet there, skip to step 3.
 2. In the original, delete last year's rows from **Applications**, **Sponsorships**, **Match suggestions**, and **Sponsor inquiries**. Keep the Posts.
 3. Change the year in `site-details.yaml` (`README.md`, section 3) and wait two minutes. Then click **Boys State → Set up or repair this Sheet**.
 
 Applicant IDs start again at 0001 with the new year in them, like GBS28-0001.
-
-**Erasing old applications for good:** deleted rows can still be found under **File → Version history**. To remove them completely, delete the whole Sheet and set up a new one (steps 1 to 5). How long to keep applications hasn't been decided yet. Once it is, fill in the TODO on the Privacy page to match.
 
 ## If something goes wrong
 

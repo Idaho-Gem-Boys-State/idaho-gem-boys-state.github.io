@@ -94,6 +94,7 @@ You don't need to do anything when the deadline passes or the session starts. Th
 ### After the session
 
 - [ ] Add the two new **Boys Nation senators** to `src/pages/boys-nation.md`, newest year at the top.
+- [ ] **Within one month after the session ends:** delete everything but contact information, as the Privacy page promises (`SETUP.md`, "Deleting information after the session").
 - [ ] Get the Google Sheet ready for next year (`SETUP.md`, "Starting a new year").
 - [ ] When you're ready to start the next year, change `year` and `number`, set `dates_announced: false`, and update `coming_soon_message` (for example, "Dates for the 2028 session will be announced in early 2028."). The home page will show "Dates coming soon" until the new dates are set.
 
@@ -123,7 +124,7 @@ Give files short, simple names with no spaces, like `2028-application-packet.pdf
     note: ""
 ```
 
-- `for` decides which page lists it: `posts` (For Legion Posts), `delegates` (Getting Ready), or `staff` (Staff & Volunteers). Every document also appears on the Documents page.
+- `for` decides which page lists it: `posts` (For Legion Posts) or `delegates` (Getting Ready). Every document also appears on the Documents page.
 - Leave `link` as `""` to show "Coming soon."
 - Delete last year's entries when they're no longer useful.
 
@@ -142,7 +143,6 @@ Each page's words are in a file in the folder `src/pages`:
 | For Legion Posts | `src/pages/for-posts.md` |
 | About | `src/pages/about.md` |
 | Boys Nation & Alumni | `src/pages/boys-nation.md` |
-| Staff & Volunteers | `src/pages/staff.md` |
 | Documents | `src/pages/documents.md` |
 | Apply | `src/pages/apply.md` (the questions are in `site-details.yaml`, section 15) |
 | Application received | `src/pages/apply/thank-you.md` (the steps shown there are in `site-details.yaml`, section 15) |
@@ -290,9 +290,11 @@ Everything happens in the Google Sheet, using the **Status** column and the **Bo
 | You decide | Choose a Status | Approved, Waitlist, or Not selected |
 | You tell approved families | **Boys State → Email approved applicants**. It shows you the list and asks before sending. | Approved |
 | The Post interviews them | Fill in **Assigned Post**, and put the student and the Post in touch | Sent to Post, then Interviewed |
+| The Post can't or won't pay | Set **Fee** to "Needs sponsor", then see "Matching sponsors to delegates" below. They don't need an interview. | Leave it as it is |
 | The fee is paid | Set **Fee** to who paid it | Confirmed |
 
 - **Families paying the fee themselves** skip the interview. Their approval email has the payment link. When the payment shows up in Zeffy, set **Fee** to "Paid by family" and Status to "Confirmed".
+- **Birth certificates:** approved families upload a copy through the private form (`SETUP.md`, step 10). Check each one, then set **Birth certificate received** to "Yes". Keep the copies only in that form's folder, never in the Sheet or in email. The Dashboard counts confirmed delegates who haven't sent one. If someone emails you one, ask them to use the link, then delete the email and empty the trash.
 - **Waitlist and Not selected:** the script doesn't email these families. Please write to them yourself.
 - **Emails from the menu** come from the Google account of whoever clicks, so it's best if the same account always does it.
 - **Did a parent really sign it?** If a parent replies that they didn't give permission, set Status to "Withdrawn". Before you approve anyone flagged "Signature isn't the parent's name" or "Parent and student have the same email", call the parent. Their phone number is in the Sheet.
@@ -318,7 +320,7 @@ Each person turns this on for themselves. Google doesn't notify people about the
 ### Matching sponsors to delegates
 
 1. **Record the gift.** Add a row to the **Sponsorships** tab for each gift that sponsors a delegate, whether it came by check or through Zeffy (look for **Export** there). Fill in the dark red columns. Leave the others blank.
-2. **Boys State → Suggest sponsor matches** fills in the blanks and looks for delegates who are **Interviewed** with a **Pending** fee. It tries the same high school first, then the same county, then "wherever it's needed most". It only suggests.
+2. **Boys State → Suggest sponsor matches** fills in the blanks and looks for approved delegates whose **Fee** is **Needs sponsor**. Set that yourself once you know their Post can't or won't pay, so sponsor money never replaces a Post's. It tries the same high school first, then the same county, then "wherever it's needed most". It only suggests.
 3. **To accept a suggestion,** click its row on the **Match suggestions** tab, then **Boys State → Assign selected match**. The sponsor's name goes beside the delegate, and the delegate's name goes beside the sponsor.
 
 Gifts at the program sponsor levels don't pay for individual delegates, so they don't go on this tab.

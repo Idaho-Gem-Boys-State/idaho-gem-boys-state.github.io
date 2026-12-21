@@ -91,7 +91,11 @@ paths:
 #   - quote: "The quote goes here."
 #     name: "First Last"
 #     detail: "Delegate, 2025"
-testimonials: []
+testimonials:
+  - quote: "Attending Boys State taught me important parts of our legal process, setting me up for future success in any career. The civics knowledge taught at Boys State really does set gentlemen like me up for a bright and successful future."
+    name: "Griffin H."
+  - quote: "Boys State really helped to develop my public speaking skills, and it made me more comfortable with making friends out of complete strangers. It was also a fantastic way to learn about how the Idaho government operates. I would highly recommend it for anyone interested in seeing behind the scenes of how our laws are actually made."
+    name: "Roman D."
 ---
 
 ## One week. Real responsibility.

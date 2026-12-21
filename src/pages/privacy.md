@@ -10,12 +10,14 @@ cta: false
 
 ## The delegate application
 
-- **What we ask for:** contact information for the applicant and a parent or guardian, date of birth, home address, school, GPA (optional), the name and email address of a teacher or school counselor, activities, a few short answers, and a parent or guardian's signed permission.
-- **What we never ask for:** medical, insurance, Social Security, or financial information. We ask how you'd like to cover the fee, but never about your family's income.
+- **What we ask for:** contact information for the applicant and a parent or guardian, date of birth, home address, school, GPA (optional), the name and email address of a teacher or school counselor, any medical conditions, medications, allergies, or dietary needs, activities, a few short answers, and a parent or guardian's signed permission.
+- **What we never ask for:** insurance, Social Security, or financial information. We ask how you'd like to cover the fee, but never about your family's income.
 - **Where it goes:** into a private Google Sheet that only Gem Boys State staff can open. We email a confirmation to the applicant, and we email their parent or guardian to make sure they gave permission.
 - **Who sees it:** Gem Boys State staff. If an applicant is approved and asked for help with the fee, we share their contact information with the American Legion Post that will interview them. We may also contact the teacher or school counselor they listed.
+- **Health information:** we use it only to plan for a delegate's needs and safety during the week. We don't share it with the American Legion Post.
+- **Birth certificates:** we ask approved delegates to upload a copy through a separate, private form. It's kept in a restricted folder that only the staff who check it can open, never in the Google Sheet, and it's deleted within one month after the session ends.
 - **Saved answers:** as you fill out the application, your answers are saved in your own web browser so you don't lose them. They're erased when you submit the application or choose **Clear my answers**. If you don't finish, they're erased the next time you open the application after 30 days.
-- **How long we keep it:** [TODO: How long application information is kept.]
+- **How long we keep it:** we keep delegates' contact information with no set end date. Everything else on the application, including health information, is deleted within one month after the session ends.
 - **Changes or deletion:** email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) to correct or delete an application.
 
 ## Sponsor inquiries

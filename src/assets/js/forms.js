@@ -334,7 +334,7 @@
 		}
 
 		function showClosed() {
-			const box = el("div", "", "callout callout--gold");
+			const box = el("div", "", "callout callout--garnet");
 			box.setAttribute("role", "note");
 			box.append(el("p", "The application is closed", "callout__title"));
 			box.append(el("p", form.dataset.deadlineMessage || "The application deadline has passed."));

@@ -16,8 +16,4 @@ cta: false
 
 {% documentList "delegates" %}
 
-## For volunteer staff
-
-{% documentList "staff" %}
-
 Can't find what you need? Email [{{ site.contact.email }}](mailto:{{ site.contact.email }}).

@@ -33,7 +33,10 @@ description: "Packing list, dress code, and frequently asked questions for Gem B
 
 ## Arrival and pickup
 
-[TODO: Add check-in time and place, pickup time and place, and any transportation details.]
+- **Check-in:** the morning of {% if site.session.announced %}the first day ({{ site.session.dates_text }}){% else %}the first day{% endif %}, at {{ site.venue.address }}.
+- **Bus:** most delegates who live too far away for a parent to drop them off will take a bus.
+
+We'll post check-in and pickup times and bus details here once they're set.
 
 ## Before you go
 
@@ -50,7 +53,7 @@ We don't publish it. Not knowing what's coming is part of the experience. Everyt
 {% endfaq %}
 
 {% faq "Can I bring my phone?" %}
-Yes, a phone is on the packing list. [TODO: Add any rules about phone use during the week.]
+Yes, a phone is on the packing list. In general, phone use isn't allowed during the week, but there will be times when delegates can use them. Emergencies are always an exception.
 {% endfaq %}
 
 {% faq "What meals are provided?" %}
@@ -62,11 +65,11 @@ Email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) right away, an
 {% endfaq %}
 
 {% faq "How can parents reach their son during the week?" %}
-[TODO: Explain how parents can get in touch, including in an emergency.]
+Call or text his phone. We discourage phone use during the week, so he may not answer right away, but emergencies are always fine. If something comes up at home, a delegate can leave early.
 {% endfaq %}
 
 {% faq "What about medications, allergies, or dietary needs?" %}
-[TODO: Explain how medications, allergies, and dietary needs are handled.]
+Tell us on the [application](/apply/), which asks about medical conditions, medications, allergies, and dietary needs. We plan for needs like these almost every year. If anything changes after you apply, email [{{ site.contact.email }}](mailto:{{ site.contact.email }}).
 {% endfaq %}
 
 {% faq "Will photos of my son be posted online?" %}
@@ -74,5 +77,5 @@ Email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) right away, an
 {% endfaq %}
 
 {% faq "Who will be with the delegates?" %}
-Volunteer counselors and deans, all of them former delegates, alongside members of The American Legion. Volunteer staff complete a background check. [Meet the staff](/staff/).
+The week is run by volunteers who were delegates in previous years.
 {% endfaq %}

@@ -1,7 +1,7 @@
 ---
 title: "Apply"
 eyebrow: "Delegate application"
-intro: "Most students attend at no cost to their family: their local American Legion Post or a sponsor covers the fee."
+intro: "Most students attend at no cost to their family: their local American Legion Post covers the fee."
 description: "Apply to Gem Boys State, Idaho's week-long civics program for rising high school seniors."
 cta: false
 forms: true

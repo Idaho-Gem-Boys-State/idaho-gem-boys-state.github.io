@@ -83,7 +83,7 @@ If something doesn't match, write down what you saw and when. Then open the scri
 
 - [ ] **A message from a sponsor:** on the Sponsor page, fill in **Become a program sponsor** and send it. It appears on the **Sponsor inquiries** tab, and the alert address gets an email.
 - [ ] **Sold out:** in section 16, set `sold_out: true` for one level. Two minutes later, it says "Sold out" on the Sponsor page and isn't a choice in the form. Change it back.
-- [ ] **Matching:** you need two applicants who want help paying. Set both to Status **Interviewed** and Fee **Pending**. Give one the school "Boise High School" and the county Ada, and the other the county Twin Falls. Then add these rows to the **Sponsorships** tab:
+- [ ] **Matching:** you need two applicants who want help paying. Set both to Status **Approved** and Fee **Needs sponsor**. Give one the school "Boise High School" and the county Ada, and the other the county Twin Falls. Then add these rows to the **Sponsorships** tab:
 
   | Sponsor name | Amount | Designation type | County or high school |
   |---|---|---|---|

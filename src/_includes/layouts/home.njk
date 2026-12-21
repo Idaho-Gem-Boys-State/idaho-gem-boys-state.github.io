@@ -3,7 +3,6 @@ layout: layouts/base.njk
 ---
 {#- Home page layout. The words come from src/pages/home.md;
     dates, venue, cost, and spots come from site-details.yaml. -#}
-{%- set s = site.session -%}
 
 <section class="hero" aria-labelledby="hero-title">
   <svg class="hero__art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><use href="#gem-art"></use></svg>
@@ -91,20 +90,11 @@ layout: layouts/base.njk
   </div>
 </section>
 
-<section class="section section--white" aria-labelledby="numbers-title">
+<section class="section section--white" aria-labelledby="quotes-title">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">{% icon "star" %}By the numbers</p>
-      <h2 id="numbers-title">A national tradition in the Gem State</h2>
+      <h2 id="quotes-title">In their words</h2>
     </div>
-    <ul class="stats" role="list">
-      <li class="stat"><span class="stat__num">1935</span> <span class="stat__label">The year Boys State became a program of The American Legion</span></li>
-      <li class="stat"><span class="stat__num">{{ s.ordinal }}</span> <span class="stat__label">Idaho session, coming in {{ s.year }}</span></li>
-      <li class="stat"><span class="stat__num">{{ s.capacity }}</span> <span class="stat__label">spots for delegates this year</span></li>
-      <li class="stat"><span class="stat__num">2</span> <span class="stat__label">delegates chosen for Boys Nation in Washington, D.C.</span></li>
-    </ul>
-
-    <h2 class="quotes__heading">In their words</h2>
     <div class="quotes">
       {%- for item in testimonials %}
       <figure class="quote-card">

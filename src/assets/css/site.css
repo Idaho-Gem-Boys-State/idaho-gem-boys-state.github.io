@@ -37,15 +37,17 @@
 	--navy-800: #102b52;
 	--navy-700: #1a3f73;
 	--navy-100: #e6ecf5;
+	--blue-500: #3f7bd0;
+	--blue-300: #a9c8f0;   /* small text and links on navy */
 	/* Garnet (Idaho's state gem) */
 	--garnet-700: #8c1230;
 	--garnet-600: #a8173b;
-	--garnet-300: #ff8fa8;   /* readable on navy */
+	--garnet-300: #d21832;   /* on navy: icons and large text only (about 3:1 contrast) */
 	--garnet-50: #fbeef1;
-	/* Gold accent */
+	/* Gold: ONLY for the "How to Attend" and "Apply" buttons (.btn--gold).
+	   Everything else is red, white, or blue, so those buttons stand out. */
 	--gold-400: #f6c04a;
 	--gold-300: #ffd77a;
-	--gold-50: #fff7e0;
 	/* Neutrals */
 	--ink: #0d1726;
 	--ink-soft: #445166;
@@ -154,7 +156,7 @@ main:focus { outline: none; }
 	top: -10rem;
 	z-index: 100;
 	padding: 0.75rem 1rem;
-	background: var(--gold-400);
+	background: var(--white);
 	color: var(--navy-950);
 	font-weight: 750;
 	border-radius: var(--radius);
@@ -221,7 +223,7 @@ mark.todo {
 .btn--garnet { background: var(--garnet-600); color: var(--white); }
 .btn--garnet:hover { background: var(--garnet-700); color: var(--white); }
 .btn--light { background: var(--white); color: var(--garnet-700); }
-.btn--light:hover { background: var(--gold-50); color: var(--garnet-700); }
+.btn--light:hover { background: var(--navy-100); color: var(--garnet-700); }
 .btn--ghost-light { border-color: rgba(255, 255, 255, 0.6); color: var(--white); }
 .btn--ghost-light:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
 .btn--ghost-dark { border-color: var(--navy-900); color: var(--navy-900); background: transparent; }
@@ -237,8 +239,8 @@ mark.todo {
 /* ---------- Prototype banner ---------- */
 .proto-banner {
 	padding: 0.5rem var(--gutter);
-	background: var(--gold-400);
-	color: var(--navy-950);
+	background: var(--garnet-700);
+	color: var(--white);
 	font-size: 0.875rem;
 	line-height: 1.4;
 	text-align: center;
@@ -246,7 +248,7 @@ mark.todo {
 
 /* ---------- Header and menu ---------- */
 .site-header {
-	--focus: var(--gold-400);
+	--focus: var(--white);
 	position: sticky;
 	top: 0;
 	z-index: 50;
@@ -332,8 +334,8 @@ mark.todo {
 	text-transform: uppercase;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-.site-nav a:not(.btn):hover { color: var(--gold-300); }
-.site-nav a[aria-current="page"]:not(.btn) { color: var(--gold-400); }
+.site-nav a:not(.btn):hover { color: var(--blue-300); }
+.site-nav a[aria-current="page"]:not(.btn) { color: var(--blue-300); }
 .site-nav__more { margin-top: 0.75rem !important; }
 .site-nav__more a:not(.btn) {
 	padding: 0.65rem 0;
@@ -393,7 +395,7 @@ mark.todo {
 		border-radius: 0.35rem;
 	}
 	.site-nav a:not(.btn):hover { background: rgba(255, 255, 255, 0.07); }
-	.site-nav a[aria-current="page"]:not(.btn) { box-shadow: inset 0 -3px 0 var(--gold-400); border-radius: 0; }
+	.site-nav a[aria-current="page"]:not(.btn) { box-shadow: inset 0 -3px 0 var(--garnet-300); border-radius: 0; }
 	.site-nav__cta { margin: 0 0 0 0.6rem !important; }
 	.site-nav__cta .btn { width: auto; min-height: 40px; font-size: 1rem; }
 }
@@ -418,7 +420,7 @@ mark.todo {
 
 /* ---------- Home: hero ---------- */
 .hero {
-	--focus: var(--gold-400);
+	--focus: var(--white);
 	position: relative;
 	z-index: 1;
 	overflow: hidden;
@@ -442,7 +444,7 @@ mark.todo {
 	display: grid;
 	gap: 2.25rem;
 }
-.hero .eyebrow { color: var(--gold-400); }
+.hero .eyebrow { color: var(--blue-300); }
 .hero h1 {
 	margin-bottom: 1rem;
 	color: var(--white);
@@ -450,14 +452,6 @@ mark.todo {
 	line-height: 0.92;
 }
 .hero h1 em { font-style: normal; color: var(--garnet-300); }
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-	.hero h1 em {
-		background: linear-gradient(95deg, var(--garnet-300) 10%, var(--gold-400) 95%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-	}
-}
 .hero__lede {
 	max-width: 34rem;
 	font-size: 1.2rem;
@@ -495,7 +489,7 @@ mark.todo {
 	inset: 0 0 auto;
 	height: 5px;
 	border-radius: 1rem 1rem 0 0;
-	background: linear-gradient(90deg, var(--garnet-600), var(--garnet-300) 55%, var(--gold-400));
+	background: linear-gradient(90deg, var(--garnet-300) 0 33.3%, var(--white) 33.3% 66.6%, var(--blue-500) 66.6%);
 }
 .session-card__label {
 	margin: 0 0 0.5rem;
@@ -503,7 +497,7 @@ mark.todo {
 	font-weight: 750;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--gold-400);
+	color: var(--blue-300);
 }
 .session-card__dates {
 	margin: 0 0 0.5rem;
@@ -531,7 +525,7 @@ mark.todo {
 	font-size: 2.4rem;
 	font-weight: 800;
 	line-height: 1;
-	color: var(--gold-400);
+	color: var(--white);
 	font-variant-numeric: tabular-nums;
 }
 .countdown__label {
@@ -579,14 +573,14 @@ mark.todo {
 .section { position: relative; padding: 4rem 0; }
 .section--white { background: var(--white); }
 .section--navy {
-	--focus: var(--gold-400);
+	--focus: var(--white);
 	overflow: hidden;
 	background: var(--navy-900);
 	color: var(--on-dark);
 }
 .section--navy h2 { color: var(--white); }
-.section--navy .eyebrow { color: var(--gold-400); }
-.section--navy a:not(.btn) { color: var(--gold-300); }
+.section--navy .eyebrow { color: var(--blue-300); }
+.section--navy a:not(.btn) { color: var(--blue-300); }
 .section--navy a:not(.btn):hover { color: var(--white); }
 .section--garnet {
 	--focus: var(--white);
@@ -648,7 +642,7 @@ mark.todo {
 	margin-bottom: 0.9rem;
 	border-radius: 0.6rem;
 	background: var(--navy-900);
-	color: var(--gold-400);
+	color: var(--white);
 }
 .outcome__icon .icon { width: 1.4rem; height: 1.4rem; }
 .outcome h3 { margin-bottom: 0.35rem; }
@@ -675,7 +669,7 @@ mark.todo {
 	color: var(--white);
 }
 .mystery__list .icon { margin-top: 0.15rem; color: var(--garnet-300); }
-.mystery__list strong { color: var(--gold-300); }
+.mystery__list strong { color: var(--blue-300); }
 .mystery__foot { margin: 0; font-size: 1.1rem; }
 .mystery__foot a { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; }
 @media (min-width: 64rem) {
@@ -762,33 +756,7 @@ mark.todo {
 	.path__go { top: auto; bottom: 1.1rem; left: 1.25rem; right: auto; transform: none; }
 }
 
-/* Home: numbers and quotes */
-.stats {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1px;
-	background: var(--line);
-	border: 1px solid var(--line);
-	border-radius: 0.75rem;
-	overflow: hidden;
-}
-.stat { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.4rem 1.2rem; background: var(--white); }
-.stat__num {
-	font-family: var(--font-display);
-	font-size: clamp(2.4rem, 8vw, 3.4rem);
-	font-weight: 800;
-	line-height: 1;
-	color: var(--garnet-600);
-	text-transform: uppercase;
-}
-.stat__label { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.4; }
-@media (min-width: 48rem) {
-	.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-.quotes__heading { margin-top: 3.5rem; }
+/* Home: quotes */
 .quotes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .quote-card {
 	position: relative;
@@ -815,7 +783,7 @@ mark.todo {
 
 /* ---------- Interior pages ---------- */
 .page-hero {
-	--focus: var(--gold-400);
+	--focus: var(--white);
 	position: relative;
 	overflow: hidden;
 	padding: 2.75rem 0 4.25rem;
@@ -827,7 +795,7 @@ mark.todo {
 }
 .page-hero__art { width: 24rem; right: -11rem; top: -5rem; opacity: 0.32; }
 .page-hero__inner { position: relative; }
-.page-hero .eyebrow { color: var(--gold-400); }
+.page-hero .eyebrow { color: var(--blue-300); }
 .page-hero h1 { color: var(--white); max-width: 18ch; margin-bottom: 0.75rem; }
 .page-hero__intro { max-width: 42rem; margin: 0; font-size: 1.2rem; line-height: 1.55; }
 @media (min-width: 48rem) {
@@ -952,7 +920,6 @@ mark.todo {
 	border-radius: 0.5rem;
 }
 .callout--garnet { background: var(--garnet-50); border-color: var(--garnet-600); }
-.callout--gold { background: var(--gold-50); border-color: #b07c06; }
 .callout__title {
 	display: flex;
 	align-items: center;
@@ -1084,7 +1051,7 @@ mark.todo {
 	vertical-align: 0.15em;
 }
 .doc__kind { border: 1px solid var(--line); color: var(--ink-soft); }
-.badge { background: var(--gold-50); border: 1px solid #e0b347; color: #6b4d00; }
+.badge { background: var(--navy-100); border: 1px solid var(--navy-700); color: var(--navy-900); }
 .doc__note { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
 
 /* Contacts: {% contactList %} and {% mailingAddress %} */
@@ -1208,8 +1175,8 @@ mark.todo {
 	font-weight: 600;
 	line-height: 1.45;
 	color: var(--navy-900);
-	background: var(--gold-50);
-	border-left: 4px solid #b07c06;
+	background: var(--navy-100);
+	border-left: 4px solid var(--navy-700);
 	border-radius: 0.5rem;
 }
 .form-section__part {
@@ -1260,7 +1227,7 @@ mark.todo {
 .field__error { margin: 0.35rem 0 0; font-size: 0.95rem; font-weight: 700; color: var(--garnet-700); }
 .field__count { margin: 0.3rem 0 0; font-size: 0.85rem; text-align: right; color: var(--ink-soft); }
 .field__count[data-state="ok"] { color: #1f6b40; }
-.field__count[data-state="long"] { color: #7a4a00; }
+.field__count[data-state="long"] { color: var(--navy-700); }
 .field__count[data-state="over"] { font-weight: 700; color: var(--garnet-700); }
 
 /* Buttons for a short list of choices */
@@ -1290,8 +1257,8 @@ mark.todo {
 	font-size: 0.8rem;
 	font-weight: 700;
 	white-space: nowrap;
-	color: var(--navy-950);
-	background: var(--gold-300);
+	color: var(--white);
+	background: var(--navy-700);
 	border-radius: 1rem;
 }
 .pay-option__details { display: block; margin-top: 0.25rem; font-size: 0.95rem; color: var(--ink-soft); }
@@ -1423,7 +1390,7 @@ mark.todo {
 .level__spots { margin: 0 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
 .level__benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .level__benefits li { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; }
-.level__benefits .icon { margin-top: 0.2rem; color: #2e7d4f; }
+.level__benefits .icon { margin-top: 0.2rem; color: var(--navy-700); }
 .level--sold-out { background: var(--paper); border-top-color: #8a94a6; }
 .badge--sold-out { margin-left: 0; background: #e6e9ef; border-color: #8a94a6; color: #3d4757; }
 
@@ -1446,7 +1413,7 @@ mark.todo {
 
 /* ---------- "How to attend" call to action ---------- */
 .cta {
-	--focus: var(--gold-400);
+	--focus: var(--white);
 	position: relative;
 	overflow: hidden;
 	margin-top: -1.75rem;
@@ -1457,7 +1424,7 @@ mark.todo {
 }
 .cta__art { width: 28rem; left: -12rem; bottom: -12rem; opacity: 0.28; }
 .cta__inner { position: relative; display: grid; gap: 2rem; }
-.cta .eyebrow { color: var(--gold-400); }
+.cta .eyebrow { color: var(--blue-300); }
 .cta h2 { color: var(--white); }
 .cta__copy > p { max-width: 38rem; font-size: 1.1rem; }
 .cta__steps {
@@ -1485,8 +1452,8 @@ mark.todo {
 	font-family: var(--font-display);
 	font-size: 1.2rem;
 	font-weight: 800;
-	color: var(--navy-950);
-	background: var(--gold-400);
+	color: var(--white);
+	background: var(--garnet-600);
 	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .cta__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem; }
@@ -1499,7 +1466,7 @@ mark.todo {
 
 /* ---------- Footer ---------- */
 .site-footer {
-	--focus: var(--gold-400);
+	--focus: var(--white);
 	padding: 3.5rem 0 2rem;
 	background: var(--navy-950);
 	color: var(--on-dark-soft);
@@ -1507,7 +1474,7 @@ mark.todo {
 	border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .site-footer a { color: var(--white); text-decoration-color: rgba(255, 255, 255, 0.4); }
-.site-footer a:hover { color: var(--gold-300); }
+.site-footer a:hover { color: var(--blue-300); }
 .footer-grid {
 	display: grid;
 	gap: 2.25rem 2rem;
@@ -1524,7 +1491,7 @@ mark.todo {
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
 .footer-col li { margin: 0.5rem 0; }
 .footer-consent { display: flex; gap: 0.5rem; align-items: flex-start; color: var(--on-dark); }
-.footer-consent .icon { margin-top: 0.15rem; color: var(--gold-400); }
+.footer-consent .icon { margin-top: 0.15rem; color: var(--blue-300); }
 .footer-bottom {
 	display: flex;
 	flex-wrap: wrap;

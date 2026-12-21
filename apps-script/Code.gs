@@ -51,7 +51,12 @@ const TAB = {
 /** Dropdown choices in the staff columns. */
 const STATUS = {
   application: ['New', 'Reviewing', 'Approved', 'Waitlist', 'Not selected', 'Sent to Post', 'Interviewed', 'Confirmed', 'Withdrawn'],
-  fee: ['Pending', 'Paid by family', 'Paid by Post', 'Paid by sponsor'],
+  // "Needs sponsor" means their Post can't or won't pay. Only these applicants
+  // are matched with a sponsor, so sponsor money never replaces a Post's.
+  fee: ['Pending', 'Needs sponsor', 'Paid by family', 'Paid by Post', 'Paid by sponsor'],
+  // Staff check the uploaded copy and choose Yes. The copy itself stays in a
+  // private Drive folder and is never saved in this Sheet.
+  birth_certificate: ['No', 'Yes'],
   sponsorship: ['Unassigned', 'Assigned'],
   designation: ['County', 'High school', 'Anywhere'],
   inquiry: ['New', 'Contacted', 'Committed', 'Not interested'],
@@ -72,6 +77,9 @@ const STATUS_COLORS = {
   'Confirmed': '#a8d5ba',
   'Withdrawn': '#d9d9d9',
   'Pending': '#fff2cc',
+  'Needs sponsor': '#fce5cd',
+  'No': '#fff2cc',
+  'Yes': '#d9ead3',
   'Paid by family': '#d9ead3',
   'Paid by Post': '#d9ead3',
   'Paid by sponsor': '#d9ead3',
@@ -193,7 +201,7 @@ function handleApplication_(data, config) {
     const twin = applicantWithEmail_(sheet, map, values.email);
     if (twin) flags.push('Same email as ' + twin);
     id = nextApplicantId_(columnValues_(sheet, map.applicant_id), app.id_prefix);
-    const record = { status: 'New', applicant_id: id, submitted: now, flags: flags.join('; '), fee: 'Pending' };
+    const record = { status: 'New', applicant_id: id, submitted: now, flags: flags.join('; '), fee: 'Pending', birth_certificate_received: 'No' };
     app.questions.forEach(function (q) { record[q.id] = toSheetValue_(q, values[q.id]); });
     appendRecord_(sheet, map, record);
     SpreadsheetApp.flush();
@@ -769,6 +777,7 @@ function applicationColumns_(config, postNumbers) {
     { key: 'approval_email', header: 'Approval email', width: 120, format: 'yyyy-mm-dd' },
     { key: 'sponsorship_id', header: 'Sponsorship ID', width: 120 },
     { key: 'sponsor_name', header: 'Sponsor name', width: 180 },
+    { key: 'birth_certificate_received', header: 'Birth certificate received', width: 150, list: STATUS.birth_certificate, colors: true, staff: true },
   ]);
 }
 
@@ -917,6 +926,7 @@ function buildDashboard_(ss, appMap, sponsorMap, inquiryMap, config) {
     ['Applications with a flag', '=COUNTIF(' + app('flags') + ',"?*")'],
     ['Approved, not emailed yet', '=COUNTIFS(' + app('status') + ',"Approved",' + app('approval_email') + ',"")'],
     ['Interviewed, fee still pending', '=COUNTIFS(' + app('status') + ',"Interviewed",' + app('fee') + ',"Pending")'],
+    ['Confirmed, no birth certificate yet', '=COUNTIFS(' + app('status') + ',"Confirmed",' + app('birth_certificate_received') + ',"<>Yes")'],
   ]);
   section(10, 1, 'Applications by status');
   rowsAt(11, 1, STATUS.application.map(function (s, i) {
@@ -1160,7 +1170,7 @@ function getApplicationForReader(row, step) {
     if (!sections.length || sections[sections.length - 1].title !== q.section) sections.push({ title: q.section, items: [] });
     sections[sections.length - 1].items.push({ label: q.label, value: cell(q.id) });
   });
-  const staff = applicationColumns_(config).slice(-7)
+  const staff = applicationColumns_(config).slice(-8)
     .map(function (c) { return { label: c.header, value: cell(c.key) }; })
     .filter(function (item) { return item.value; });
   if (staff.length) sections.push({ title: 'Staff notes', items: staff });
@@ -1311,7 +1321,7 @@ function approvalEmail_(record, config) {
   const templates = config.application.emails;
   const tokens = familyTokens_(record, record.applicant_id, config);
   let body = templates.approval_body_help;
-  let about = 'needs an interview with their Post';
+  let about = 'goes to their Post for an interview';
   let problem = '';
   if (String(record.fee).trim() === 'Paid by family') {
     body = templates.approval_body_paid;
@@ -1432,8 +1442,8 @@ function choosePost_(applicant, posts) {
 // writes suggestions, and staff choose which ones to assign.
 
 /**
- * For applicants whose Status is "Interviewed", whose Fee is "Pending", and who
- * asked for help, finds an unassigned sponsorship: same high school first, then
+ * For approved applicants whose Fee is "Needs sponsor" (their Post can't or
+ * won't pay) and who asked for help, finds an unassigned sponsorship: same high school first, then
  * same county, then "Anywhere". Oldest applications and sponsorships go first.
  */
 function suggestSponsorMatches() {
@@ -1445,7 +1455,7 @@ function suggestSponsorMatches() {
   const prepared = prepareSponsorships_(sponsorSheet, config);
   const applicants = readRecords_(appsSheet).records.filter(function (a) {
     const fee = String(a.fee || '').trim();
-    return a.applicant_id && String(a.status).trim() === 'Interviewed' && (fee === 'Pending' || fee === '') &&
+    return a.applicant_id && ['Approved', 'Sent to Post', 'Interviewed'].indexOf(String(a.status).trim()) !== -1 && fee === 'Needs sponsor' &&
       String(a.payment_choice).trim() !== PAYING.self;
   });
   const sponsorships = readRecords_(sponsorSheet).records.filter(function (s) { return s.sponsorship_id; });
@@ -1659,7 +1669,8 @@ function applyAssignments_(picks, appsById, sponsorsById) {
     if (!applicant) return { pick: pick, ok: false, reason: 'that Applicant ID isn\'t on the Applications tab' };
     if (!sponsorship) return { pick: pick, ok: false, reason: 'that Sponsorship ID isn\'t on the Sponsorships tab' };
     const fee = String(applicant.fee || '').trim();
-    if (fee && fee !== 'Pending') return { pick: pick, ok: false, reason: 'the fee is already covered (' + fee + ')' };
+    if (!fee || fee === 'Pending') return { pick: pick, ok: false, reason: 'their Post may still pay. If it can\'t, set Fee to "Needs sponsor" first' };
+    if (fee !== 'Needs sponsor') return { pick: pick, ok: false, reason: 'the fee is already covered (' + fee + ')' };
     if (remainingCapacity_(sponsorship) < 1) return { pick: pick, ok: false, reason: 'that sponsorship is already fully assigned' };
 
     const ids = assignedList_(sponsorship);

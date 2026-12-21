@@ -21,12 +21,13 @@ Looking for the program for young women? Visit [Idaho Syringa Girls State]({{ si
 {% steps %}
 1. **Apply online.** Fill out the [application](/apply/). A parent or guardian signs it at the end.
 2. **We review your application.** If you're approved, we'll put you in touch with your local American Legion Post.
-3. **Interview with your Post.** If your family is paying the fee, you skip this step.
+3. **Interview with your Post,** if they're covering your fee. Most students do this.
 4. **Get your fee covered.** See [what it costs](#what-it-costs).
-5. **You're confirmed.** Then [Getting Ready](/getting-ready/) covers what to bring, what to wear, and the bill every delegate writes before arriving.
+5. **Send us a copy of your birth certificate.** If you're approved, we'll email you a private link to upload it.
+6. **You're confirmed.** Then [Getting Ready](/getting-ready/) covers what to bring, what to wear, and the bill every delegate writes before arriving.
 {% endsteps %}
 
-{% callout "Start early", "gold" %}
+{% callout "Start early", "garnet" %}
 Spots are limited to {{ site.session.capacity }} delegates. Once they fill, a stand-by list is used. {{ site.session.deadline_sentence }} Interviews take time to schedule, so apply early.
 {% endcallout %}
 
@@ -35,11 +36,11 @@ Spots are limited to {{ site.session.capacity }} delegates. Once they fill, a st
 The fee is {{ site.cost.text }}. You choose how to cover it when you apply:
 
 {% cards %}
-{% card "Through your Post or a sponsor", "heart" %}
-**Most students choose this.** Your local American Legion Post or a sponsor covers the fee, at no cost to your family.
+{% card "Through your Post", "heart" %}
+**Most students choose this.** Your local American Legion Post interviews you and covers the fee, at no cost to your family. If your Post can't cover it, we'll look for a sponsor, and you won't need an interview.
 {% endcard %}
 {% card "Through your family", "dollar" %}
-Families may choose to pay the fee themselves, so that money can go to another student or toward the cost of running the program.
+Families may choose to pay the fee themselves, so that money can go to another student or toward the cost of running the program. You won't need an interview.
 {% endcard %}
 {% endcards %}
 
@@ -49,10 +50,10 @@ Uniform shirts and three meals a day are provided. Delegates bring money for lun
 
 {% cards %}
 {% card "Who runs the week", "shield" %}
-Volunteer counselors and deans, all of them former delegates, work alongside members of The American Legion. Volunteer staff complete a background check. [Meet the staff](/staff/).
+The week is run by volunteers who were delegates in previous years.
 {% endcard %}
 {% card "Your information", "file" %}
-The application asks only what we need, and never for medical, insurance, Social Security, or financial information. [How we handle it](/privacy/).
+The application asks only what we need, including any health or dietary needs we should plan for. It never asks for insurance, Social Security, or financial information. [How we handle it](/privacy/).
 {% endcard %}
 {% card "The schedule", "star" %}
 The details of the week are kept a surprise on purpose. [Getting Ready](/getting-ready/) covers what to bring, the dress code, and logistics.

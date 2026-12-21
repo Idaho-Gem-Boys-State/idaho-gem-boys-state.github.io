@@ -13,6 +13,8 @@ During the week, delegates run a simulated state government at the city, county,
 
 ## Our history
 
+Two Illinois Legionnaires, Hayes Kennedy and Harold Card, came up with the idea for Boys State. The first one was held in 1935 at the Illinois State Fairgrounds in Springfield.
+
 2026 marked Idaho's 82nd session, and {{ site.session.year }} will be the {{ site.session.ordinal }}.
 
 [TODO: Add a short history of Gem Boys State in Idaho, such as the year of the first session and other milestones, checked against official records.]
@@ -25,7 +27,7 @@ During the week, delegates run a simulated state government at the city, county,
 
 Gem Boys State is a 501(c)(3) nonprofit organization that puts on Idaho's session of American Legion Boys State, run with The American Legion, Department of Idaho, and its local Posts. Students apply online, and Posts interview and sponsor most of the delegates.
 
-The week is run by volunteer counselors and deans, all of them former delegates, alongside members of The American Legion. [Meet the staff](/staff/).
+The week is run by volunteers who were delegates in previous years.
 
 {% emblem %}
 

@@ -110,6 +110,7 @@ test("a complete application is saved, with a new Applicant ID each time", () =>
 	assert.equal(others.length, 1);
 	assert.equal(row.status, "New");
 	assert.equal(row.fee, "Pending");
+	assert.equal(row.birth_certificate_received, "No");
 	assert.equal(row.flags, "");
 	assert.ok(isDate(row.submitted), "every row has a timestamp");
 	assert.equal(row.phone, "208-555-0123");
@@ -130,7 +131,7 @@ test("columns are in order: Status first, then the questions, then staff columns
 	assert.deepEqual(Array.from(titles(services.ss.getSheetByName("Applications"))), [
 		"Status", "Applicant ID", "Submitted", "Flags", "Fee",
 		...config.application.questions.map((q) => q.column),
-		"Reviewer", "Notes", "Assigned Post", "Interview date", "Approval email", "Sponsorship ID", "Sponsor name",
+		"Reviewer", "Notes", "Assigned Post", "Interview date", "Approval email", "Sponsorship ID", "Sponsor name", "Birth certificate received",
 	]);
 });
 
@@ -452,7 +453,7 @@ test("setup builds every tab in order, with labeled columns and Dashboard formul
 	const apps = services.ss.getSheetByName("Applications");
 	const map = { ...g.columnMap_(apps) };
 	assert.equal(map.status, 1);
-	assert.equal(Object.keys(map).length, config.application.questions.length + 12);
+	assert.equal(Object.keys(map).length, config.application.questions.length + 13);
 	assert.equal(apps.formats.get(map.zip), "@", "ZIP codes are plain text");
 	assert.ok([...apps.validations.values()].every((rule) => !rule.strict), "dropdowns never refuse an application");
 	assert.deepEqual(apps.validations.get(map.status).list,
@@ -582,6 +583,7 @@ test("each approved applicant gets the email that fits how they're paying, once"
 	assert.doesNotMatch(byName.help.body, /zeffy/);
 	assert.ok(byName.self.body.includes(PAY_LINK));
 	assert.match(byName.paid.body, /You're confirmed!/);
+	services.sent.forEach((m) => assert.match(m.body, /copy of your birth certificate/));
 	assert.equal(byName.self.cc, "self.parent@example.com");
 	services.sent.forEach((m) => assert.doesNotMatch(m.body + m.subject, /\{\w+\}/));
 	assert.ok(isDate(apps.get(2, map.approval_email)));
@@ -623,7 +625,7 @@ function seededSheet() {
 	const sponsors = services.ss.getSheetByName("Sponsorships");
 	const am = g.columnMap_(apps);
 	const sm = g.columnMap_(sponsors);
-	const addApp = (row, applicant, school, county, { status = "Interviewed", fee = "Pending", paying = "Wants help" } = {}) => {
+	const addApp = (row, applicant, school, county, { status = "Sent to Post", fee = "Needs sponsor", paying = "Wants help" } = {}) => {
 		const values = {
 			applicant_id: applicant, first_name: `First${row}`, last_name: "Test", high_school: school, county,
 			status, fee, payment_choice: paying, submitted: new Date(2027, 0, row),
@@ -634,8 +636,9 @@ function seededSheet() {
 	addApp(3, id(2), "Borah High", "Ada");
 	addApp(4, id(3), "Twin Falls HS", "Twin Falls");
 	addApp(5, id(4), "Rigby High", "Jefferson");
-	addApp(6, id(5), "Meridian High", "Ada", { status: "Approved" }); // not interviewed yet
+	addApp(6, id(5), "Meridian High", "Ada", { fee: "Pending" }); // their Post may still pay
 	addApp(7, id(6), "Eagle High", "Ada", { paying: "Family pays" }); // paying themselves
+	addApp(8, id(7), "Kuna High", "Ada", { status: "Waitlist" }); // not approved
 	const addSponsor = (row, name, amount, type, value, day) => {
 		const values = { sponsor_name: name, amount, designation_type: type, designation_value: value, date: new Date(2027, 1, day) };
 		for (const [key, v] of Object.entries(values)) sponsors.set(row, sm[key], v);
@@ -651,7 +654,7 @@ test("sponsor suggestions prefer the same high school, then county, then anywher
 	g.suggestSponsorMatches();
 	const rows = rowsOf(g, "Match suggestions");
 	const by = Object.fromEntries(rows.map((r) => [r.applicant_id, r]));
-	assert.equal(rows.length, 4, "only interviewed applicants who asked for help are considered");
+	assert.equal(rows.length, 4, "only approved applicants whose Post won't pay are considered");
 	assert.equal(by[id(1)].match_type, "Same high school");
 	assert.equal(by[id(1)].sponsor_name, "Boise High Alumni");
 	assert.equal(by[id(2)].match_type, "Same county");
@@ -676,7 +679,7 @@ test("assigning a match shows the sponsor's name on the applicant, and the deleg
 	assert.equal(apps.get(2, am.fee), "Paid by sponsor");
 	assert.equal(apps.get(2, am.sponsorship_id), sid(2));
 	assert.equal(apps.get(2, am.sponsor_name), "Boise High Alumni");
-	assert.equal(apps.get(2, am.status), "Interviewed", "confirming is left to staff");
+	assert.equal(apps.get(2, am.status), "Sent to Post", "confirming is left to staff");
 	assert.equal(sponsors.get(3, sm.status), "Assigned");
 	assert.equal(sponsors.get(3, sm.delegate_names), "First2 Test");
 	assert.equal(sponsors.get(2, sm.assigned_applicants), id(2));
@@ -687,6 +690,7 @@ test("assigning a match shows the sponsor's name on the applicant, and the deleg
 	const index = () => [g.indexBy_(rowsOf(g, "Applications"), "applicant_id"), g.indexBy_(rowsOf(g, "Sponsorships"), "sponsorship_id")];
 	assert.match(g.applyAssignments_([{ applicant_id: id(4), sponsorship_id: sid(2) }], ...index())[0].reason, /fully assigned/);
 	assert.match(g.applyAssignments_([{ applicant_id: id(1), sponsorship_id: sid(1) }], ...index())[0].reason, /already covered/);
+	assert.match(g.applyAssignments_([{ applicant_id: id(5), sponsorship_id: sid(1) }], ...index())[0].reason, /Post may still pay/);
 });
 
 test("Post suggestions use the preferred Post, or the only Post in the county", () => {

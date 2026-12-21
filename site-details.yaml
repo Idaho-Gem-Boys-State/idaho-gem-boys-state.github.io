@@ -48,7 +48,6 @@ session:
   year: 2027
 
   # Which session this is. (2026 was Idaho's 82nd.)
-  # TODO: Confirm that 2027 is the 83rd session.
   number: 83
 
   # Have this year's dates been set?
@@ -61,16 +60,17 @@ session:
 
   # Fill these in once the dates are set. Use YEAR-MONTH-DAY.
   # Leave them as "" until then.
-  # TODO: Add the 2027 session dates, then change dates_announced to true.
-  start_date: ""              # First day of the session (arrival day)
-  end_date: ""                # Last day of the session
+  # TODO: These 2027 dates are the current target (the BSU option), not final.
+  # Once they are final, add the refund deadline and set dates_announced: true.
+  start_date: 2027-06-20             # First day of the session (arrival day)
+  end_date: 2027-06-25              # Last day of the session
   refund_deadline: ""         # A delegate who drops out BEFORE this date gets a refund
 
   # The application closes by itself at the end of this day (Mountain Time).
   # Use YEAR-MONTH-DAY, like 2027-04-15. It works as soon as you fill it in,
   # even if the session dates aren't announced yet.
-  # TODO: Set the 2027 application deadline before opening the application.
-  application_deadline: ""
+  # TODO: May 15 is tentative. Confirm it before opening the application.
+  application_deadline: 2027-05-15
 
   # The most delegates who can attend. After this, a stand-by list is used.
   capacity: 100
@@ -91,8 +91,9 @@ venue:
 
   # Street address where families drop delegates off.
   # Leave "" to hide it.
-  # TODO: Add the check-in / drop-off address once it is confirmed.
-  address: ""
+  # TODO: Once they are set, add the check-in time, pickup time and place, and
+  # bus details to src/pages/getting-ready.md ("Arrival and pickup").
+  address: "901 W Warren Street, Boise, ID 83706-3825"
 
   # Optional: one or two sentences about the venue (for example lodging or
   # meals). Don't describe activities. The week stays a surprise.
@@ -114,7 +115,6 @@ cost:
   amount: 500
 
   # Who Posts and sponsors should make checks payable to.
-  # TODO: Confirm this matches the name on the program's bank account.
   check_payable_to: "Gem Boys State"
 
 
@@ -173,9 +173,6 @@ links:
   # The American Legion, Department of Idaho website.
   department_of_idaho: "https://www.legion.org/idaho"
 
-  # Where volunteer staff and counselors complete their background check.
-  background_check: "https://opportunities.averity.com/IdahoAL"
-
   # Social media. Leave "" to hide a link.
   # TODO: Add the official Instagram address.
   instagram: ""
@@ -189,7 +186,7 @@ links:
 #
 # For each document:
 #   title:  The name people see.
-#   for:    Who it's for. One of: posts, delegates, staff
+#   for:    Who it's for. One of: posts, delegates
 #   link:   EITHER a full web address starting with https://
 #           OR a file you uploaded to the src/documents folder, written
 #           like this: "documents/2027-application-packet.pdf"
@@ -224,17 +221,12 @@ documents:
     link: "https://idaho.legion.org/sites/legion.org/files/legion/site-documents/2024%20How%20to%20Write%20a%20Boys%20State%20Bill.docx"
     note: "Required. A step-by-step guide to writing your bill."
 
-  # TODO: Upload a packing list that covers logistics only (nothing about
-  # activities), then put its file name in "link" below.
+  # Logistics only (nothing about activities). It repeats "What to bring" and
+  # "Dress code" on the Getting Ready page, so change both together.
   - title: "Packing List"
     for: delegates
-    link: ""
+    link: "documents/packing-list.pdf"
     note: "A printable checklist of what to bring."
-
-  - title: "Volunteer Staff Background Check"
-    for: staff
-    link: "https://opportunities.averity.com/IdahoAL"
-    note: "For volunteer counselors and staff."
 
 
 # ---------------------------------------------------------------------
@@ -256,8 +248,8 @@ messages:
 # After approval: upload the emblem file to the src/images folder, put its
 # name below (example: "images/legion-emblem.png"), and set approved: true.
 legion_emblem:
-  approved: false
-  image: ""
+  approved: true
+  image: "images/american-legion-emblem.webp"
   alt: "The American Legion emblem"
 
 
@@ -296,6 +288,11 @@ online:
   # it. This is a separate Zeffy form from the one above. (SETUP.md, step 8.)
   # TODO: Add the fee payment page's address once Zeffy is set up.
   zeffy_fee_url: ""
+
+  # BIRTH CERTIFICATES: the address of the private Google Form where approved
+  # families upload a copy. It goes in the approval emails. (SETUP.md, step 10.)
+  # TODO: Add the birth certificate form's address once it is set up.
+  birth_certificate_url: ""
 
   # Where the website sends its alerts: new applications and new sponsor
   # inquiries. (Families' replies go to the contact email in section 7.)
@@ -340,9 +337,9 @@ application:
   # on its own line, starting with "1." and keep the four spaces before it.
   next_steps_help: |
     1. We review your application.
-    2. If you're approved, we'll put you in touch with your local American Legion Post for an interview.
-    3. Your Post or a sponsor covers the {fee} fee, at no cost to your family.
-    4. Once your interview is done and your fee is covered, you're confirmed.
+    2. If you're approved, we'll put you in touch with your local American Legion Post. They'll interview you and cover the {fee} fee, at no cost to your family.
+    3. If your Post can't cover the fee, we'll look for a sponsor for you. In that case, you don't need an interview.
+    4. Once your fee is covered, you're confirmed.
 
   next_steps_self_pay: |
     1. We review your application.
@@ -358,7 +355,8 @@ application:
   # ----- Emails -----
   # These fill in by themselves: {first_name}, {last_name}, {applicant_id},
   # {parent_name}, {parent_signature}, {payment_link}, and {next_steps} (the
-  # steps above that match how they're paying).
+  # steps above that match how they're paying). {birth_certificate_how} says
+  # where to upload the birth certificate (section 14).
   emails:
     # To the student, as soon as they apply:
     confirmation_subject: "We received your Gem Boys State application ({applicant_id})"
@@ -406,9 +404,11 @@ application:
 
       Good news: your application to Gem Boys State {year} is approved!
 
-      Next, your local American Legion Post will interview you. We'll put you in touch with them to set a time. Your Post or a sponsor covers the {fee} fee, at no cost to your family.
+      Next, your local American Legion Post will interview you. We'll put you in touch with them to set a time. Your Post covers the {fee} fee, at no cost to your family. If they can't, we'll look for a sponsor for you, and you won't need the interview.
 
-      Once your interview is done and your fee is covered, you're confirmed.
+      We also need a copy of your birth certificate. {birth_certificate_how} Please don't email it.
+
+      Once your fee is covered, you're confirmed.
 
       Questions? Just reply to this email.
 
@@ -425,6 +425,8 @@ application:
 
       Please enter your Applicant ID, {applicant_id}, so we can match the payment to your application. You don't need an interview.
 
+      We also need a copy of your birth certificate. {birth_certificate_how} Please don't email it.
+
       Once your payment is in, you're confirmed.
 
       Questions? Just reply to this email.
@@ -437,6 +439,8 @@ application:
       Hi {first_name},
 
       Good news: your application to Gem Boys State {year} is approved, and we have your payment. You're confirmed!
+
+      We also need a copy of your birth certificate. {birth_certificate_how} Please don't email it.
 
       To get ready, see https://gemboysstate.org/getting-ready/
 
@@ -469,8 +473,9 @@ application:
   #   autocomplete: (optional) lets phones fill in the answer. Leave as is.
   # {year}, {next_year}, {fee}, and {session_dates} fill in by themselves.
   # To add a question, copy one (starting at "- id") and paste it where you
-  # want it, keeping the spaces. Don't ask for medical, insurance, Social
-  # Security, or financial information.
+  # want it, keeping the spaces. Don't ask for insurance, Social Security, or
+  # financial information. If you change the "Health and dietary needs"
+  # questions, update the Privacy page too (src/pages/privacy.md).
   sections:
     - title: "About you"
       questions:
@@ -547,8 +552,7 @@ application:
           required: false
           help: "From 0.00 to 4.00. If your school doesn't give one, leave this blank."
 
-    # TODO: Decide whether to keep asking for a reference. To stop, delete
-    # this whole section: from "- title" down to just above "- title: Address".
+    # To stop asking for a reference, delete this whole section: from "- title" down to just above "- title: Address".
     # Then take the teacher or counselor out of "before_you_start" above and
     # out of the Privacy page (src/pages/privacy.md).
     - title: "Your reference"
@@ -639,6 +643,31 @@ application:
           help: "Use one they check often. We'll email them about your application."
           autocomplete: "section-parent email"
 
+    - title: "Health and dietary needs"
+      intro: "This helps us keep every delegate safe and fed. A parent or guardian should help answer."
+      questions:
+        # The staff alert email only says "Health needs: Yes". The details
+        # stay in the private Sheet.
+        - id: health_needs
+          label: "Do you have any medical conditions, medications, allergies, or dietary needs we should plan for?"
+          column: "Health needs"
+          type: choice
+          required: true
+          options:
+            - "No"
+            - "Yes"
+          flag_if: "Yes"
+        - id: health_details
+          label: "Please describe them"
+          column: "Health details"
+          type: textarea
+          required: true
+          max_words: 200
+          help: "List each condition, medication, allergy, or dietary need, and anything we should do to help or in an emergency."
+          show_if:
+            question: health_needs
+            is: "Yes"
+
     - title: "Paying the fee"
       questions:
         # "payment" is a special kind of question. The script uses the answer
@@ -651,7 +680,7 @@ application:
           required: true
           help_option: "I'd like help paying, through my local American Legion Post"
           help_badge: "Most students choose this"
-          help_details: "Your Post or a sponsor covers the fee, at no cost to your family. If you're approved, your Post will interview you."
+          help_details: "If you're approved, your Post will interview you and cover the fee, at no cost to your family. If they can't cover it, we'll look for a sponsor, and you won't need an interview."
           self_option: "My family will pay the fee"
           self_details: "This lets that money go to another student or toward the cost of running the program. You won't need an interview."
         - id: preferred_post
@@ -749,13 +778,19 @@ application:
           type: checkbox
           required: true
         - id: interview_agreed
-          label: "I understand that the American Legion Post in my area will interview me if I'm approved and not paying myself."
+          label: "I understand that the American Legion Post in my area will interview me if I'm approved and they're covering my fee."
           column: "Agreed to interview"
           type: checkbox
           required: true
           show_if:
             question: payment_choice
             is: help
+        - id: birth_certificate_agreed
+          label: "I understand that if I'm approved, I'll need to give Gem Boys State a copy of my birth certificate."
+          column: "Agreed to send birth certificate"
+          type: checkbox
+          required: true
+          help: "If you're approved, we'll send you a private link to upload it. Please don't email it."
 
     - title: "Parent or guardian's permission"
       intro: "Students: stop here and hand this to your parent or guardian. They read and sign this part themselves."
@@ -799,8 +834,10 @@ sponsors:
 
   # Where sponsors mail checks, one line per line of the envelope.
   # Who checks are payable to comes from section 5 (cost: check_payable_to).
-  # TODO: Confirm the mailing address for sponsor checks.
-  check_mailing_address: []
+  check_mailing_address:
+    - "Department of Idaho"
+    - "901 W Warren Street"
+    - "Boise, ID 83706-3825"
 
   # Sponsor a Delegate costs the same as the delegate fee (section 5).
   # Sponsorship IDs in the Google Sheet look like SP27-001.
