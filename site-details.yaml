@@ -69,8 +69,8 @@ session:
   # The application closes by itself at the end of this day (Mountain Time).
   # Use YEAR-MONTH-DAY, like 2027-04-15. It works as soon as you fill it in,
   # even if the session dates aren't announced yet.
-  # TODO: May 15 is tentative. Confirm it before opening the application.
-  application_deadline: 2027-05-15
+  # TODO: Set the application deadline once the session dates are final.
+  application_deadline: ""
 
   # The most delegates who can attend. After this, a stand-by list is used.
   capacity: 100
@@ -86,7 +86,8 @@ session:
 # All venue information lives here, and ONLY here. If the venue changes,
 # change it in this section. No other file names the venue.
 venue:
-  name: "Gowen Field & the Idaho State Capitol"
+  # TODO: Put the host site's name here once it is confirmed.
+  name: "The Idaho State Capitol & a host site to be announced"
   city: "Boise, Idaho"
 
   # Street address where families drop delegates off.

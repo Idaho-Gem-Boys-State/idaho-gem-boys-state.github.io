@@ -1,21 +1,22 @@
 # TODO list
 
-Generated 2026-12-21 by `npm run todo`. 21 items.
+Generated 2026-12-21 by `npm run todo`. 22 items.
 
 ## Notes in site-details.yaml
 
 These don't appear on the website, but the information is still missing.
 
 - **Line 63:** These 2027 dates are the current target (the BSU option), not final. Once they are final, add the refund deadline and set dates_announced: true.
-- **Line 72:** May 15 is tentative. Confirm it before opening the application.
-- **Line 94:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
-- **Line 114:** Confirm the 2027 cost. ($500 was the 2026 cost.)
-- **Line 139:** Switch to the official address once Google Workspace is set up.
-- **Line 153:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
-- **Line 177:** Add the official Instagram address.
-- **Line 274:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 279:** Add the fee payment page's address once Zeffy is set up.
-- **Line 284:** Add the birth certificate form's address once it is set up.
+- **Line 72:** Set the application deadline once the session dates are final.
+- **Line 89:** Put the host site's name here once it is confirmed.
+- **Line 95:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
+- **Line 115:** Confirm the 2027 cost. ($500 was the 2026 cost.)
+- **Line 140:** Switch to the official address once Google Workspace is set up.
+- **Line 154:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
+- **Line 178:** Add the official Instagram address.
+- **Line 275:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 280:** Add the fee payment page's address once Zeffy is set up.
+- **Line 285:** Add the birth certificate form's address once it is set up.
 
 ## Placeholders shown on the website
 
