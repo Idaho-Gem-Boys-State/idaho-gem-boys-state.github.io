@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-21 by `npm run todo`. 22 items.
+Generated 2026-12-21 by `npm run todo`. 23 items.
 
 ## Notes in site-details.yaml
 
@@ -10,13 +10,14 @@ These don't appear on the website, but the information is still missing.
 - **Line 72:** Set the application deadline once the session dates are final.
 - **Line 89:** Put the host site's name here once it is confirmed.
 - **Line 95:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
-- **Line 115:** Confirm the 2027 cost. ($500 was the 2026 cost.)
-- **Line 140:** Switch to the official address once Google Workspace is set up.
-- **Line 154:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
-- **Line 178:** Add the official Instagram address.
-- **Line 275:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 280:** Add the fee payment page's address once Zeffy is set up.
-- **Line 285:** Add the birth certificate form's address once it is set up.
+- **Line 97:** Add the check-in address once the host site is confirmed.
+- **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
+- **Line 141:** Switch to the official address once Google Workspace is set up.
+- **Line 155:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
+- **Line 179:** Add the official Instagram address.
+- **Line 276:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 281:** Add the fee payment page's address once Zeffy is set up.
+- **Line 286:** Add the birth certificate form's address once it is set up.
 
 ## Placeholders shown on the website
 

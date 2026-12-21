@@ -33,10 +33,10 @@ description: "Packing list, dress code, and frequently asked questions for Gem B
 
 ## Arrival and pickup
 
-- **Check-in:** the morning of {% if site.session.announced %}the first day ({{ site.session.dates_text }}){% else %}the first day{% endif %}, at {{ site.venue.address }}.
+- **Check-in:** the morning of {% if site.session.announced %}the first day ({{ site.session.dates_text }}){% else %}the first day{% endif %}{% if site.venue.address %}, at {{ site.venue.address }}{% endif %}.
 - **Bus:** most delegates who live too far away for a parent to drop them off will take a bus.
 
-We'll post check-in and pickup times and bus details here once they're set.
+We'll post the check-in location, check-in and pickup times, and bus details here once they're set.
 
 ## Before you go
 

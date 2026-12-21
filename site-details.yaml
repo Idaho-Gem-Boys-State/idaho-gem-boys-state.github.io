@@ -94,7 +94,8 @@ venue:
   # Leave "" to hide it.
   # TODO: Once they are set, add the check-in time, pickup time and place, and
   # bus details to src/pages/getting-ready.md ("Arrival and pickup").
-  address: "901 W Warren Street, Boise, ID 83706-3825"
+  # TODO: Add the check-in address once the host site is confirmed.
+  address: ""
 
   # Optional: one or two sentences about the venue (for example lodging or
   # meals). Don't describe activities. The week stays a surprise.
