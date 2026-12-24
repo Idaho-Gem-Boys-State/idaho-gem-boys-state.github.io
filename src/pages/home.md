@@ -96,6 +96,8 @@ testimonials:
     name: "Griffin H."
   - quote: "Boys State really helped to develop my public speaking skills, and it made me more comfortable with making friends out of complete strangers. It was also a fantastic way to learn about how the Idaho government operates. I would highly recommend it for anyone interested in seeing behind the scenes of how our laws are actually made."
     name: "Roman D."
+  - quote: "Boys State is an awesome opportunity that I believe every young man should take advantage of. It's an incredible way to learn about our government, how it operates, and how to navigate it effectively. It has also given me a huge leg up in developing my leadership abilities, building confidence, and learning how to work with others toward a common goal. The experience has taught me skills that I can carry with me throughout my life, and I'm incredibly grateful I had the opportunity to participate."
+    name: "Taylor V."
 ---
 
 ## One week. Real responsibility.
