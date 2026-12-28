@@ -17,7 +17,7 @@ Posts mail delegate fee checks to the Department office:
 
 ## Want to attend?
 
-Apply online, then interview with your local American Legion Post. See [How to Attend](/how-to-attend/) for the steps.
+Apply online. See [How to Attend](/how-to-attend/) for the steps.
 
 ## Follow us
 

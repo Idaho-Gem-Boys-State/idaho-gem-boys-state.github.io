@@ -1,7 +1,7 @@
 ---
 title: "How to Attend"
 eyebrow: "Students, parents & counselors"
-intro: "Apply online, interview with your local American Legion Post, and get confirmed."
+intro: "Apply online, get your fee covered, and get confirmed."
 description: "Who can attend Gem Boys State, how to apply, what it costs, and what happens after you apply."
 # This page is itself the "how to attend" guide, so the usual box at the
 # bottom is turned off. It ends with an Apply button instead.
@@ -21,10 +21,9 @@ Looking for the program for young women? Visit [Idaho Syringa Girls State]({{ si
 {% steps %}
 1. **Apply online.** Fill out the [application](/apply/). A parent or guardian signs it at the end.
 2. **We review your application.** If you're approved, we'll put you in touch with your local American Legion Post.
-3. **Interview with your Post,** if they're covering your fee. Most students do this.
-4. **Get your fee covered.** See [what it costs](#what-it-costs).
-5. **Send us a copy of your birth certificate.** If you're approved, we'll email you a private link to upload it.
-6. **You're confirmed.** Then [Getting Ready](/getting-ready/) covers what to bring, what to wear, and the bill every delegate writes before arriving.
+3. **Get your fee covered.** See [what it costs](#what-it-costs).
+4. **Send us a copy of your birth certificate.** If you're approved, we'll email you a private link to upload it.
+5. **You're confirmed.** Then [Getting Ready](/getting-ready/) covers what to bring, what to wear, and the bill every delegate writes before arriving.
 {% endsteps %}
 
 {% callout "Start early", "garnet" %}
