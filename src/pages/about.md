@@ -25,8 +25,6 @@ Idaho held its first session in 1944. The 10th, in 1953, met at Boise Junior Col
 
 Idaho delegates have also stood out at [Boys Nation](/boys-nation/). In 2018, Braden Thomas was his party's nominee for Boys Nation president. In 2019, Mason Moore was elected president pro tempore of the Boys Nation Senate.
 
-[TODO: Add more Idaho history, such as where the first session was held and other milestones, checked against official records.]
-
 ## Who runs it
 
 Gem Boys State is a 501(c)(3) nonprofit organization that puts on Idaho's session of American Legion Boys State, run with The American Legion, Department of Idaho, and its local Posts. Students apply online, and Posts interview and sponsor most of the delegates.

@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-27 by `npm run todo`. 19 items.
+Generated 2026-12-27 by `npm run todo`. 18 items.
 
 ## Notes in site-details.yaml
 
@@ -21,10 +21,6 @@ These don't appear on the website, but the information is still missing.
 ## Placeholders shown on the website
 
 These appear highlighted in yellow on the page listed.
-
-### /about/  (src/pages/about.md)
-
-- Add more Idaho history, such as where the first session was held and other milestones, checked against official records.
 
 ### /boys-nation/  (src/pages/boys-nation.md)
 
