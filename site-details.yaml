@@ -152,9 +152,11 @@ contact:
   people:
     - name: "Bob Skinner"
       title: "President of Boys State"
-      # TODO: PLACEHOLDER phone number (555 numbers are fake). Replace it
-      # with a real number once someone agrees to have it on the website.
-      phone: "(208) 555-0100 [TODO: placeholder number]"
+      phone: "(208) 757-7434"
+      email: ""
+    - name: "Drew Fenter"
+      title: "Dean of Deans"
+      phone: "(208) 816-6881"
       email: ""
 
 

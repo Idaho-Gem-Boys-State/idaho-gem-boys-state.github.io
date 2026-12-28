@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-21 by `npm run todo`. 23 items.
+Generated 2026-12-27 by `npm run todo`. 20 items.
 
 ## Notes in site-details.yaml
 
@@ -13,11 +13,10 @@ These don't appear on the website, but the information is still missing.
 - **Line 97:** Add the check-in address once the host site is confirmed.
 - **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
 - **Line 141:** Switch to the official address once Google Workspace is set up.
-- **Line 155:** PLACEHOLDER phone number (555 numbers are fake). Replace it with a real number once someone agrees to have it on the website.
-- **Line 179:** Add the official Instagram address.
-- **Line 276:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 281:** Add the fee payment page's address once Zeffy is set up.
-- **Line 286:** Add the birth certificate form's address once it is set up.
+- **Line 181:** Add the official Instagram address.
+- **Line 278:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 283:** Add the fee payment page's address once Zeffy is set up.
+- **Line 288:** Add the birth certificate form's address once it is set up.
 
 ## Placeholders shown on the website
 
@@ -38,12 +37,7 @@ These appear highlighted in yellow on the page listed.
 
 ### /contact/  (src/pages/contact.md)
 
-- placeholder number
 - Add the official Instagram address in site-details.yaml.
-
-### /for-posts/  (src/pages/for-posts.md)
-
-- placeholder number
 
 ### /the-experience/  (src/pages/the-experience.md)
 

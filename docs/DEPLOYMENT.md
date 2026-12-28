@@ -101,7 +101,7 @@ Before telling anyone the site is official:
 - [ ] `prototype: false` in `site-details.yaml` (removes the banner; allows search engines)
 - [x] `website_address` set to the final domain (`https://gemboysstate.org`)
 - [ ] Every item in `docs/TODO.md` resolved or deliberately left out
-- [ ] Placeholder phone number replaced or removed
+- [x] Placeholder phone number replaced or removed
 - [ ] The Sheet and Zeffy are connected (`SETUP.md`) and `TESTING.md` is done
 - [ ] At least two people can sign in to the Google account that owns the Sheet
 - [ ] Mailing address for sponsor checks filled in
