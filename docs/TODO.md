@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-27 by `npm run todo`. 20 items.
+Generated 2026-12-27 by `npm run todo`. 19 items.
 
 ## Notes in site-details.yaml
 
@@ -24,8 +24,7 @@ These appear highlighted in yellow on the page listed.
 
 ### /about/  (src/pages/about.md)
 
-- Add more Idaho history, such as where the first session was held, which year was skipped, and other milestones, checked against official records.
-- Add the official mission statement. A suggested draft for review: To give Idaho’s rising seniors a hands-on understanding of how government works, and the confidence to lead, speak up, and serve their communities.
+- Add more Idaho history, such as where the first session was held and other milestones, checked against official records.
 
 ### /boys-nation/  (src/pages/boys-nation.md)
 
