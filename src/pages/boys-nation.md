@@ -14,14 +14,26 @@ At the end of the week, two delegates are chosen to represent Idaho at American 
 ## Idaho's Boys Nation senators
 
 {# Add two names each year, newest year at the top. Only list names
-   confirmed by official records. #}
+   confirmed by official records.
+   Sources: legion.org Boys Nation news (2018, 2019, 2022, 2026) and
+   East Idaho News, July 19, 2021 (2021). #}
 
-- **2018:** Wyatt Platts, [TODO: second 2018 senator]
+- **2026:** Noah Wigdahl and Aidan Marshall
+- **2022:** Jayden LaVecchia and Bridger Benson
+- **2021:** George Cecil and Nathan Badger
+- **2019:** Mason Moore, [TODO: second 2019 senator]
+- **2018:** Wyatt Platts and Braden Thomas
 - [TODO: Add Idaho's Boys Nation senators for the other years, two per year, from official records.]
 
 ## Notable alumni
 
-[TODO: Add notable Boys State alumni, from Idaho and nationally, each confirmed by an official source.]
+{# Sources: Crapo, legion.org "Prominent Alumni" (listed under Idaho).
+   Fulcher, Roll Call, Nov. 19, 2025, also posted on fulcher.house.gov. #}
+
+- **Mike Crapo,** U.S. Senator for Idaho
+- **Russ Fulcher,** U.S. Representative for Idaho, who went on to Boys Nation in 1979
+
+[TODO: Add more notable Boys State alumni, from Idaho and nationally, each confirmed by an official source.]
 
 ## Stay connected
 

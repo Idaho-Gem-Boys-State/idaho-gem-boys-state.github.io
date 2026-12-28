@@ -25,9 +25,9 @@ These appear highlighted in yellow on the page listed.
 ### /boys-nation/  (src/pages/boys-nation.md)
 
 - Video: Idaho's Boys Nation senators. Once a video is approved, put its YouTube ID in this page's file.
-- second 2018 senator
+- second 2019 senator
 - Add Idaho’s Boys Nation senators for the other years, two per year, from official records.
-- Add notable Boys State alumni, from Idaho and nationally, each confirmed by an official source.
+- Add more notable Boys State alumni, from Idaho and nationally, each confirmed by an official source.
 - Add the official Instagram address in site-details.yaml.
 
 ### /contact/  (src/pages/contact.md)
