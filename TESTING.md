@@ -104,11 +104,28 @@ If something doesn't match, write down what you saw and when. Then open the scri
 - [ ] The Twin Falls student gets the only Post in that county.
 - [ ] The Ada student's **Assigned Post** stays blank, with a note on the cell that lists both Ada Posts.
 
+## Part 10. Birth certificates
+
+Do this after `SETUP.md`, step 10. **Never use a real birth certificate.** Use a blank image. Sign in to the Google account that owns the Sheet to check results, and use a different Google account to upload.
+
+**Get ready:** you need a test applicant whose Status is **Approved**. In the script tab, run **bcDaily** to add them to the **Birth Certificates** tab now instead of tomorrow morning.
+
+- [ ] **The email:** clear the test applicant's **Approval email** cell and click **Boys State → Email approved applicants**. The email has the form link and the Applicant ID, and says the certificate is permanently deleted after we check it.
+- [ ] **A wrong last name:** upload the blank image with the right Applicant ID and the wrong last name. A new row says "ID and name don't match", and the student's own row doesn't change. Type your initials and choose **Good**: it's refused. Choose **Needs new copy**: the file is deleted.
+- [ ] **A good upload:** upload the blank image with the right ID and last name. The student's row says "Ready to check" and has a link that opens the file. The form's **Responses** tab is empty.
+- [ ] **No initials:** choose **Good** without typing initials. The choice disappears, a message says to type them, and the file is still there.
+- [ ] **Needs new copy:** type your initials and choose **Needs new copy**. The link disappears, and **File deleted** has today's date.
+- [ ] **A new copy:** upload again. The row says "Ready to check", and your old initials are gone. Type them and choose **Good**. The row says "Verified".
+- [ ] **A second upload after Verified:** upload once more. The row still says "Verified", no link appears, and the new file isn't in Drive.
+- [ ] **Really gone:** open the form's folder in Drive, then the **Trash**. None of the test files are in either one.
+- [ ] **Set up or repair:** click **Boys State → Set up or repair this Sheet**. The Birth Certificates tab hasn't changed.
+- [ ] **Dashboard:** set the test applicant's Status to **Confirmed**. "Confirmed, birth certificate not verified" doesn't count them. Clear their **Result** on the Birth Certificates tab, and it goes up by one.
+
 ---
 
 ## Deleting test applications
 
-1. In the Sheet, right-click the number at the left edge of each test row and choose **Delete row**. Do this on every tab you used: **Applications**, **Sponsorships**, **Match suggestions**, **Sponsor inquiries**, and **Posts**.
+1. In the Sheet, right-click the number at the left edge of each test row and choose **Delete row**. Do this on every tab you used: **Applications**, **Sponsorships**, **Match suggestions**, **Sponsor inquiries**, **Posts**, and **Birth Certificates**.
 2. Delete the test emails from the inboxes you used.
 3. Refund any real payment you made in Zeffy.
 4. **Start Applicant IDs at 0001 again.** The script remembers the last number it used, so that no two students ever share an ID. To reset it, click **Extensions → Apps Script**, then the **gear icon** (Project Settings). Under **Script Properties**, click **Edit script properties**, remove `last_id_GBS27-`, and save. **Only do this before real applications come in.**

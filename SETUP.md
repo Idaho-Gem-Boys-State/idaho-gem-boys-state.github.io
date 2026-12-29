@@ -5,6 +5,7 @@ The website's **Apply** and **Sponsor** pages save their forms into a private Go
 - **Steps 1 to 5** create the Sheet, add the script, and connect the website. Do these in one sitting.
 - **Step 6** tests everything, then opens the application.
 - **Steps 7 to 9** add online payments and the list of Posts. They can wait until you're ready.
+- **Step 10** sets up birth certificate checks. Finish it before you email approved applicants.
 
 **You'll need:**
 - **The Google account that will own the Sheet.** A regular Gmail account works. Families will see its address as the sender of their emails. You can [move to another account](#moving-to-another-google-account) later.
@@ -41,7 +42,7 @@ This builds the tabs, dropdowns, and colors.
 2. Google asks for permission:
    - Click **Review permissions** and choose your account.
    - If you see **"Google hasn't verified this app"**, click **Advanced**, then **Go to Gem Boys State forms (unsafe)**. Google shows this for any script it hasn't reviewed. This one is yours, and it runs in your own account.
-   - **Allow every permission on the list.** If there are checkboxes, tick them all. The script needs them to fill in the Sheet, send emails, read the questions from gemboysstate.org, and open its reading window. It only ever opens this one Sheet.
+   - **Allow every permission on the list.** If there are checkboxes, tick them all. The script needs them to fill in the Sheet, send emails, read the questions from gemboysstate.org, and open its reading window. At this point, it only ever opens this one Sheet.
 3. Go to the Sheet's browser tab. When you see **"All the tabs are ready"**, click **OK**. The script tab may say "Running" until you do.
 4. Reload the Sheet. After a few seconds, a **Boys State** menu appears to the right of Help. There are six tabs: Dashboard, Applications, Sponsorships, Match suggestions, Sponsor inquiries, and Posts.
 5. Click **Boys State → Check the website connection**. It should say "Connected to https://gemboysstate.org".
@@ -111,28 +112,76 @@ This is a **separate** Zeffy page from the one for sponsors, because a fee isn't
 
 When you have the list, fill in the **Posts** tab of the Sheet: one row for each American Legion Post, with its number, town, county, and contact person. **Boys State → Suggest Posts by county** then works. The list stays in the private Sheet and never appears on the website.
 
-## Step 10. Collect birth certificates privately
+## Step 10. Check birth certificates
 
-Approved families upload a copy through a separate Google Form. Do this from the account that will own the files for the whole season. If you're about to set up Google Workspace, wait and use that account.
+We look at each certificate once, then permanently delete it. Approved families upload a copy through a private Google Form. You open it from the **Birth Certificates** tab and choose **Good** or **Needs new copy**. The script then deletes the file for good, and only the result stays.
 
-1. **Secure the account first.** Turn on 2-Step Verification, and make sure only the people who check certificates can sign in to it.
-2. At **forms.google.com**, create a form named "Gem Boys State birth certificate". Say at the top: "Only for approved delegates. A parent or guardian can upload this from their own Google account."
-3. Add three required questions: **Applicant ID** (short answer), **Delegate's full name** (short answer), and **Birth certificate** (file upload). For the upload, allow only **PDF** and **Image**, **1** file, up to **10 MB**.
-4. Google saves the uploads in a Drive folder named after the form. Open that folder, click **Share**, and add only the one or two people who check them. Leave **General access** on **Restricted**.
-5. Don't connect this form to the applications Sheet, and don't add editors to the form. Editors can see the uploads.
-6. Publish the form so that **anyone with the link** can respond, then copy its link. If it's a Workspace account, make sure people outside your organization can respond. People who respond can't see anyone's uploads.
-7. In `site-details.yaml`, **section 14**, paste the link into `birth_certificate_url` and commit. Approval emails include it from then on.
-8. Test it from a different Google account. Then check that someone who isn't on the list can't open the folder.
+**Do every part signed in to the Google account that owns the application Sheet.** The Form has to belong to that same account, or the script can't delete the files.
 
-**Google requires people to sign in to upload a file,** and many school accounts block it. If a family can't upload, look at the certificate in person or have them mail a copy, and keep paper copies locked up.
+**Keep the form's link and ID private.** Never put them in `site-details.yaml`, a script file, or anything else on GitHub. Anyone can read those.
+
+**A. Secure the account**
+
+1. Turn on 2-Step Verification.
+2. Look at who can edit the application Sheet (**Share**). To delete files for good, the script needs permission to use this account's whole Google Drive, and anyone who can edit the Sheet can also change the script. Remove anyone who doesn't need to be there.
+
+**B. Make the form**
+
+1. At **forms.google.com**, create a form in **My Drive** (not a shared drive) named "Gem Boys State birth certificate". Say at the top: "Only for approved delegates. We check the certificate, then permanently delete it."
+2. Add three **required** questions, with exactly these titles:
+   - **Applicant ID** (short answer)
+   - **Student's last name** (short answer)
+   - **Birth certificate** (file upload: only **PDF** and **Image**, **1** file, up to **10 MB**)
+3. Don't link the form to a responses Sheet. That would keep its own copy of every response.
+4. In the form's **Settings**, turn off "Limit to 1 response", so a family can send a new copy.
+5. Publish the form so that **anyone with the link** can respond.
+6. Google saves the uploads in a Drive folder named after the form. If someone else will check certificates, share that folder with them as a **Viewer**. Leave **General access** on **Restricted**, and don't add editors to the form.
+
+**C. Add the script**
+
+1. In the Sheet, click **Extensions → Apps Script**.
+2. If you pasted in `Code.gs` before December 29, 2026, replace it with the newest one from GitHub. You'll publish it in part E.
+3. Beside **Files**, click **+ → Script** and name it `BirthCertificates`. Delete what's in it, and paste in **apps-script/BirthCertificates.gs** from GitHub. Save.
+4. Beside **Services**, click **+**, choose **Google Drive API** (or **Drive API**), check that the version is **v3** and the name is **Drive**, and click **Add**.
+
+**D. Save the form's ID and link**
+
+1. In the script tab, click the **gear icon** (Project Settings).
+2. Under **Script Properties**, click **Edit script properties**, then add these two and save. Leave anything already there alone.
+
+   | Property | Value |
+   |---|---|
+   | `BC_FORM_ID` | the form's ID: the long code between `/d/` and `/edit` in the address bar while you're editing the form |
+   | `BC_FORM_LINK` | the link families use, from the form's **Publish** or **Share** button. It starts with `https://forms.gle/` or `https://docs.google.com/forms/` |
+
+**E. Turn it on**
+
+1. Back in the code editor, open `BirthCertificates.gs`, choose **bcSetup** in the menu of function names, and click **Run**. Approve the permissions, as in step 3.
+2. The Sheet now has a **Birth Certificates** tab that lists every approved student.
+3. In the script, open `Code.gs` and run **setup**, which updates the Dashboard.
+4. Click **Deploy → Manage deployments**, then the **pencil icon**. Under **Version**, choose **New version**, and click **Deploy**.
+5. Click **Boys State → Check the website connection**. It should say the birth certificate form is set up.
+6. Work through part 10 of `TESTING.md`. Use a blank image, never a real birth certificate.
+
+From then on, approval emails include the link. Families who were emailed before you set this up didn't get it, so write to them yourself.
+
+**Emailing parents the result** is off. To turn it on after testing, change `SEND_EMAILS: false` to `true` near the top of `BirthCertificates.gs` in the script tab, and save.
+
+**Things to know**
+
+- **Don't move or rename the columns on the Birth Certificates tab.** The script stops, and deletes nothing, until they're back in order.
+- **Files left waiting:** you get an email after 3 days. After 14 days the file is deleted, and the row says "Expired, ask again".
+- **"ID and name don't match":** the family mistyped something, or someone else used the form. Type your initials and choose **Needs new copy** to delete the file, then ask the family to upload it again.
+- **"DELETE FAILED, try again":** the file is still in Drive. Choose your decision again. If it keeps failing, check that this account owns the form.
+- **Google requires people to sign in to upload a file,** and many school accounts block it. If a family can't upload, look at the certificate in person or on a video call. Type a note such as "Seen in person" in **Note to parent**, and set **Result** to `Verified` by hand.
 
 ---
 
 ## After changing the script
 
-You won't need this often. Changing a question, a deadline, or the wording of an email **doesn't** involve the script (see `README.md`, section 10). But if `Code.gs` on GitHub changes, the copy in the Sheet has to be updated by hand:
+You won't need this often. Changing a question, a deadline, or the wording of an email **doesn't** involve the script (see `README.md`, section 10). But if `Code.gs` or `BirthCertificates.gs` on GitHub changes, the copy in the Sheet has to be updated by hand:
 
-1. In the Sheet, click **Extensions → Apps Script**. Replace everything in `Code.gs` with the new version (step 2 above), and save.
+1. In the Sheet, click **Extensions → Apps Script**. Replace everything in the file that changed with the new version (step 2 above), and save. In `BirthCertificates.gs`, set `SEND_EMAILS` back to `true` if you had turned it on.
 2. Click **Deploy → Manage deployments**, then the **pencil icon** (Edit).
 3. Under **Version**, choose **New version**, then click **Deploy**.
 4. Run **setup** again (step 3), in case the new version adds columns or menu items.
@@ -158,7 +207,8 @@ You can start with one account and move to an official one later. How depends on
 2. Signed in to the new account, do steps 3, 4, and 5 above.
 3. Send a test application (`TESTING.md`, part 1), then set `open: true` again.
 4. Signed in to the old account, open the old script, click **Deploy → Manage deployments**, and archive the old deployment. If you made a copy, delete the old Sheet once you're sure everything is in the new one.
-5. If the program's email address is changing too, update it in `site-details.yaml`: `email` in section 7, and `staff_email` in section 14.
+5. Set up birth certificate checks again. Check every certificate that's waiting first. Then, in the old script, click **Triggers** (the clock icon) and delete the three that start with `bc`. Signed in to the new account, do step 10 with a new form, because Script Properties and triggers don't move with a copy.
+6. If the program's email address is changing too, update it in `site-details.yaml`: `email` in section 7, and `staff_email` in section 14.
 
 ## Deleting information after the session
 
@@ -167,13 +217,13 @@ The Privacy page promises that within one month after the session ends, you'll d
 1. Create a new, private Google Sheet, named for example "Gem Boys State 2027 contacts".
 2. From the **Applications** tab, copy only the names, phone numbers, email addresses, and mailing addresses of the delegates who attended, and of their parents or guardians. Paste them with **Edit → Paste special → Values only**.
 3. Delete the rows from **Applications** and **Match suggestions**, and any copies or downloads of the Sheet.
-4. Delete every uploaded birth certificate: delete the responses in the form, delete the files in its Drive folder, and empty the Drive trash. Shred any paper copies.
+4. Birth certificates are deleted as you check them. Make sure none are left: the form's Drive folder, its **Responses** tab, and the Drive trash should be empty. Then delete the rows on the **Birth Certificates** tab, and shred any paper copies.
 5. **Deleted rows can still be found under File → Version history.** To erase them for good, delete the whole Sheet, empty the Drive trash, and set up a new Sheet for next year (steps 1 to 5 at the top of this guide). Save anything you need from **Sponsorships** and **Posts** first.
 
 ## Starting a new year
 
 1. Finish "Deleting information after the session" above. If you set up a new Sheet there, skip to step 3.
-2. In the original, delete last year's rows from **Applications**, **Sponsorships**, **Match suggestions**, and **Sponsor inquiries**. Keep the Posts.
+2. In the original, delete last year's rows from **Applications**, **Sponsorships**, **Match suggestions**, **Sponsor inquiries**, and **Birth Certificates**. Keep the Posts.
 3. Change the year in `site-details.yaml` (`README.md`, section 3) and wait two minutes. Then click **Boys State → Set up or repair this Sheet**.
 
 Applicant IDs start again at 0001 with the new year in them, like GBS28-0001.

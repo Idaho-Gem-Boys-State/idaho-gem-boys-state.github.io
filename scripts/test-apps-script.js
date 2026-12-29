@@ -1,4 +1,4 @@
-// Tests the Google Apps Script code (apps-script/Code.gs) on this computer.
+// Tests the Google Apps Script code (the files in apps-script/) on this computer.
 // Run with: npm test
 //
 // Apps Script only runs on Google's servers, so these tests load the script
@@ -7,6 +7,8 @@
 // covered by TESTING.md.
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
 import { loadSiteDetails } from "../lib/site-details.js";
 import { colLetter, isDate, makeServices, loadScript } from "./lib/apps-script-sandbox.js";
 
@@ -110,7 +112,6 @@ test("a complete application is saved, with a new Applicant ID each time", () =>
 	assert.equal(others.length, 1);
 	assert.equal(row.status, "New");
 	assert.equal(row.fee, "Pending");
-	assert.equal(row.birth_certificate_received, "No");
 	assert.equal(row.flags, "");
 	assert.ok(isDate(row.submitted), "every row has a timestamp");
 	assert.equal(row.phone, "208-555-0123");
@@ -131,7 +132,7 @@ test("columns are in order: Status first, then the questions, then staff columns
 	assert.deepEqual(Array.from(titles(services.ss.getSheetByName("Applications"))), [
 		"Status", "Applicant ID", "Submitted", "Flags", "Fee",
 		...config.application.questions.map((q) => q.column),
-		"Reviewer", "Notes", "Assigned Post", "Interview date", "Approval email", "Sponsorship ID", "Sponsor name", "Birth certificate received",
+		"Reviewer", "Notes", "Assigned Post", "Interview date", "Approval email", "Sponsorship ID", "Sponsor name",
 	]);
 });
 
@@ -453,7 +454,7 @@ test("setup builds every tab in order, with labeled columns and Dashboard formul
 	const apps = services.ss.getSheetByName("Applications");
 	const map = { ...g.columnMap_(apps) };
 	assert.equal(map.status, 1);
-	assert.equal(Object.keys(map).length, config.application.questions.length + 13);
+	assert.equal(Object.keys(map).length, config.application.questions.length + 12);
 	assert.equal(apps.formats.get(map.zip), "@", "ZIP codes are plain text");
 	assert.ok([...apps.validations.values()].every((rule) => !rule.strict), "dropdowns never refuse an application");
 	assert.deepEqual(apps.validations.get(map.status).list,
@@ -583,7 +584,8 @@ test("each approved applicant gets the email that fits how they're paying, once"
 	assert.doesNotMatch(byName.help.body, /zeffy/);
 	assert.ok(byName.self.body.includes(PAY_LINK));
 	assert.match(byName.paid.body, /You're confirmed!/);
-	services.sent.forEach((m) => assert.match(m.body, /copy of your birth certificate/));
+	services.sent.forEach((m) => assert.doesNotMatch(m.body, /birth certificate|\n{3}/, "nothing about birth certificates until the form's link is set"));
+	assert.match(services.alerts.at(-2), /birth certificate form isn't set up yet/);
 	assert.equal(byName.self.cc, "self.parent@example.com");
 	services.sent.forEach((m) => assert.doesNotMatch(m.body + m.subject, /\{\w+\}/));
 	assert.ok(isDate(apps.get(2, map.approval_email)));
@@ -710,6 +712,246 @@ test("Post suggestions use the preferred Post, or the only Post in the county", 
 	assert.equal(apps.get(4, am.assigned_post), "7");
 	assert.match(apps.getRange(5, am.assigned_post).getNote(), /No Posts are listed for Jefferson County/);
 	assert.equal(apps.getRange(7, am.assigned_post).getNote(), "", "families paying the fee don't need a Post");
+});
+
+// ---------------------------------------------------------------------------
+// Birth certificates (BirthCertificates.gs)
+// ---------------------------------------------------------------------------
+
+const FORM_LINK = "https://forms.gle/test-link";
+const BC_COLUMNS = ["id", "student", "dob", "result", "received", "file", "initials", "decision", "checked", "deleted", "note"];
+
+/** Three applicants (two approved), with the birth certificate check set up. */
+function certificateSheet() {
+	const ctx = approvedSheet();
+	const { g, services, config } = ctx;
+	services.properties.set("BC_FORM_ID", services.form.id);
+	services.properties.set("BC_FORM_LINK", FORM_LINK);
+	g.bcSetup();
+	const tab = services.ss.getSheetByName("Birth Certificates");
+	const id = (n) => `${config.application.id_prefix}000${n}`;
+	const row = (n) => Object.fromEntries(BC_COLUMNS.map((name, i) => [name, tab.get(n, i + 1)]));
+	const set = (n, name, value) => tab.set(n, BC_COLUMNS.indexOf(name) + 1, value);
+	let count = 0;
+	const upload = (applicantId, lastName) => {
+		const file = `file-${++count}`;
+		services.drive.files.set(file, "blank.png");
+		services.form.responses.add(`response-${count}`);
+		const answers = [["Applicant ID", applicantId], ["Student's last name", lastName], ["Birth certificate", [file]]];
+		g.bcOnForm({ response: { getId: () => `response-${count}`, getItemResponses: () => answers.map(([title, value]) => ({ getItem: () => ({ getTitle: () => title }), getResponse: () => value })) } });
+		return file;
+	};
+	const decide = (n, value) => {
+		set(n, "decision", value);
+		g.bcOnEdit({ range: tab.getRange(n, BC_COLUMNS.indexOf("decision") + 1) });
+	};
+	const daysAgo = (n) => vm.runInContext(`new Date(Date.now() - ${n} * 864e5)`, g);
+	return { ...ctx, tab, id, row, set, upload, decide, daysAgo, rows: () => tab.getLastRow() - 1 };
+}
+
+test("the two script files never share a name", () => {
+	const names = (file) => [...fs.readFileSync(new URL(`../apps-script/${file}`, import.meta.url), "utf8")
+		.matchAll(/^(?:function|const|let|var) (\w+)|^const .*, (\w+) =/gm)].flatMap((m) => [m[1], m[2]]).filter(Boolean);
+	const code = names("Code.gs");
+	const certificates = names("BirthCertificates.gs");
+	assert.ok(code.length > 50 && certificates.length > 15);
+	assert.deepEqual(certificates.filter((name) => code.includes(name)), []);
+	assert.deepEqual(certificates.filter((name) => !/^(bc|BC)/.test(name)), []);
+});
+
+test("bcSetup lists approved students, and running it again adds nothing and keeps other triggers", () => {
+	const { g, services, row, rows, id } = certificateSheet();
+	assert.equal(rows(), 3);
+	assert.deepEqual([row(2).id, row(2).student, row(2).dob, row(2).result], [id(1), "Help Lee", "2009-04-15", "Not received"]);
+	services.triggers.push({ getHandlerFunction: () => "somethingElse" });
+	g.bcSetup();
+	assert.equal(rows(), 3);
+	assert.deepEqual(services.triggers.map((t) => t.getHandlerFunction()).sort(), ["bcDaily", "bcOnEdit", "bcOnForm", "somethingElse"]);
+});
+
+test("bcSetup stops with a clear message if something is missing", () => {
+	const { g, services } = approvedSheet();
+	assert.throws(() => g.bcSetup(), /BC_FORM_ID/);
+	services.properties.set("BC_FORM_ID", `https://docs.google.com/forms/d/${services.form.id}/edit`);
+	assert.throws(() => g.bcSetup(), /BC_FORM_LINK/);
+	services.properties.set("BC_FORM_LINK", FORM_LINK);
+	services.form.titles = ["Applicant ID", "Birth certificate"];
+	assert.throws(() => g.bcSetup(), /no question with "last name"/);
+	assert.equal(services.triggers.length, 0);
+	services.form.titles.push("Student's last name");
+	g.bcSetup();
+	assert.equal(services.triggers.length, 3, "the form's whole edit address works as its ID");
+	g.Drive = undefined;
+	assert.throws(() => g.bcSetup(), /Drive API/);
+});
+
+test("setting up or repairing the Sheet leaves the Birth Certificates tab alone", () => {
+	const { g, services, tab, upload, id, set } = certificateSheet();
+	upload(id(1), "Lee");
+	set(3, "note", "A note");
+	const before = JSON.stringify([...tab.cells]);
+	g.setup();
+	g.setup();
+	assert.equal(services.ss.getSheetByName("Birth Certificates"), tab);
+	assert.equal(JSON.stringify([...tab.cells]), before);
+	assert.equal(services.ss.getSheets().at(-1), tab);
+	assert.deepEqual(tab.validations.get(8).list, ["Good", "Needs new copy"]);
+	assert.match(services.ss.getSheetByName("Dashboard").get(9, 2), /Birth Certificates'!D2:D"\),"Verified"/);
+});
+
+test("a good upload is checked, then deleted for good, and only the result is kept", () => {
+	const { services, row, set, upload, decide, id, rows } = certificateSheet();
+	const file = upload(id(1).toLowerCase(), " lee ");
+	assert.equal(rows(), 3, "it uses the student's own row");
+	assert.equal(row(2).result, "Ready to check");
+	assert.ok(row(2).file.includes(file));
+	assert.equal(services.form.responses.size, 0, "the form response is cleared");
+	set(2, "initials", "DF");
+	decide(2, "Good");
+	assert.equal(row(2).result, "Verified");
+	assert.equal(row(2).file, "");
+	assert.ok(isDate(row(2).deleted));
+	assert.equal(services.drive.files.size + services.drive.trash.size, 0);
+	assert.equal(services.sent.length, 0, "SEND_EMAILS is off");
+});
+
+test("a wrong last name or ID goes on its own row, and can't be marked Good", () => {
+	const { services, row, set, upload, decide, id, rows } = certificateSheet();
+	upload(id(1), "Smith");
+	upload("=HYPERLINK(1)", "=1+1");
+	assert.equal(rows(), 5);
+	assert.equal(row(2).result, "Not received", "the real student's row is untouched");
+	assert.deepEqual([row(5).id, row(5).student, row(5).result], [`NO MATCH: ${id(1)}`, "Smith", "ID and name don't match"]);
+	assert.equal(row(6).student, "'=1+1", "typed text can't run as a formula");
+	set(5, "initials", "DF");
+	decide(5, "Good");
+	assert.equal(row(5).decision, "");
+	assert.equal(services.drive.files.size, 2);
+	decide(5, "Needs new copy");
+	assert.equal(services.drive.files.size, 1);
+});
+
+test("names with no English letters are never treated as a match", () => {
+	const { apps, map, row, upload, id } = certificateSheet();
+	apps.set(2, map.last_name, "李");
+	upload(id(1), "王");
+	assert.equal(row(2).result, "Not received");
+	assert.equal(row(5).result, "ID and name don't match");
+});
+
+test("a decision needs initials and a file, and a new upload needs new initials", () => {
+	const { services, row, set, upload, decide, id } = certificateSheet();
+	set(2, "initials", "DF");
+	decide(2, "Good");
+	assert.match(services.ss.toasts.at(-1), /no file waiting/);
+	set(2, "initials", "");
+	upload(id(1), "Lee");
+	decide(2, "Good");
+	assert.match(services.ss.toasts.at(-1), /initials/);
+	assert.deepEqual([row(2).decision, row(2).result, services.drive.files.size], ["", "Ready to check", 1]);
+	set(2, "initials", "DF");
+	decide(2, "Needs new copy");
+	assert.equal(row(2).result, "Needs new copy");
+	upload(id(1), "Lee");
+	assert.deepEqual([row(2).result, row(2).initials, row(2).decision], ["Ready to check", "", ""]);
+});
+
+test("a second upload replaces one that's waiting, and is thrown away after Verified", () => {
+	const { services, row, set, upload, decide, id } = certificateSheet();
+	upload(id(1), "Lee");
+	const second = upload(id(1), "Lee");
+	assert.deepEqual([...services.drive.files.keys()], [second]);
+	set(2, "initials", "DF");
+	decide(2, "Good");
+	upload(id(1), "Lee");
+	assert.equal(services.drive.files.size, 0);
+	assert.equal(services.form.responses.size, 0);
+	assert.deepEqual([row(2).result, row(2).initials, row(2).file], ["Verified", "DF", ""]);
+});
+
+test("a file that won't delete is never forgotten, even if the alert can't be sent", () => {
+	const { g, services, row, set, upload, decide, id } = certificateSheet();
+	const first = upload(id(1), "Lee");
+	services.drive.stuck.add(first);
+	set(2, "initials", "DF");
+	decide(2, "Good");
+	assert.deepEqual([row(2).result, row(2).decision], ["DELETE FAILED, try again", ""]);
+	assert.doesNotMatch(services.sent.at(-1).body, new RegExp(`${first}|drive\\.google`), "alerts never link to the file");
+	services.mail.broken = true;
+	const second = upload(id(1), "Lee");
+	assert.equal(row(2).result, "Ready to check");
+	assert.ok(row(2).file.includes(first) && row(2).file.includes(second));
+	services.drive.stuck.clear();
+	g.bcDaily();
+	assert.deepEqual([...services.drive.files.keys()], [second]);
+	assert.ok(!row(2).file.includes(first) && row(2).file.includes(second));
+	set(2, "initials", "DF");
+	decide(2, "Good");
+	const extra = `file-3`;
+	services.drive.stuck.add(extra);
+	upload(id(1), "Lee");
+	assert.equal(row(2).result, "Verified");
+	assert.ok(row(2).file.includes(extra));
+	services.drive.stuck.clear();
+	g.bcDaily();
+	assert.deepEqual([row(2).result, row(2).file, services.drive.files.size], ["Verified", "", 0]);
+});
+
+test("the morning check adds new approvals, reminds, and deletes files left too long", () => {
+	const { g, services, apps, map, row, rows, set, upload, id, daysAgo } = certificateSheet();
+	apps.set(5, map.status, "Confirmed");
+	upload(id(1), "Lee");
+	upload(id(2), "Lee");
+	set(2, "received", daysAgo(4));
+	set(3, "received", daysAgo(15));
+	g.bcDaily();
+	assert.equal(rows(), 4);
+	assert.equal(row(5).student, "Later Lee");
+	assert.equal(row(2).result, "Ready to check");
+	assert.deepEqual([row(3).result, row(3).file], ["Expired, ask again", ""]);
+	assert.deepEqual([...services.drive.files.keys()], ["file-1"]);
+	assert.deepEqual(services.sent.map((m) => [m.to, m.body]), [["owner@example.com", "1 birth certificate(s) have been waiting 3+ days."]]);
+});
+
+test("with SEND_EMAILS on, the parent hears the result", () => {
+	const { g, services, set, upload, decide, id } = certificateSheet();
+	vm.runInContext("BC.SEND_EMAILS = true", g);
+	upload(id(1), "Lee");
+	set(2, "initials", "DF");
+	set(2, "note", "the photo is blurry");
+	decide(2, "Needs new copy");
+	assert.equal(services.sent[0].to, "help.parent@example.com");
+	assert.match(services.sent[0].body, /the photo is blurry[^]*forms\.gle\/test-link/);
+	upload(id(1), "Lee");
+	set(2, "initials", "DF");
+	decide(2, "Good");
+	assert.match(services.sent[1].body, /permanently deleted/);
+});
+
+test("if someone moves the tab's columns, nothing is deleted", () => {
+	const { services, set, tab, upload, decide, id } = certificateSheet();
+	upload(id(1), "Lee");
+	set(2, "initials", "DF");
+	tab.set(1, 1, "Something else");
+	assert.throws(() => decide(2, "Good"), /moved or renamed/);
+	assert.equal(services.drive.files.size, 1);
+});
+
+test("approval emails include the private form link once it's set", () => {
+	const { g, services, config, id } = certificateSheet();
+	g.emailApprovedApplicants();
+	assert.equal(services.sent.length, 3);
+	services.sent.forEach((m, i) => {
+		assert.ok(m.body.includes(FORM_LINK) && m.body.includes(id(i + 1)));
+		assert.match(m.body, /permanently delete it[^]*Google account[^]*personal one[^]*another way/);
+		assert.doesNotMatch(m.body, /\{\w+\}|\n{3}/);
+	});
+	assert.doesNotMatch(services.alerts.at(-2), /birth certificate/);
+	assert.doesNotMatch(JSON.stringify(config), /forms\.gle|docs\.google\.com\/forms/, "the link isn't in the website's settings");
+	const wrong = approvedSheet();
+	wrong.services.properties.set("BC_FORM_LINK", "PASTE_FORM_LINK");
+	wrong.g.emailApprovedApplicants();
+	wrong.services.sent.forEach((m) => assert.doesNotMatch(m.body, /birth certificate|PASTE/));
 });
 
 // ---------------------------------------------------------------------------

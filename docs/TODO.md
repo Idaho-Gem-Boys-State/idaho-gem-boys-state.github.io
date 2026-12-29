@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-27 by `npm run todo`. 18 items.
+Generated 2026-12-29 by `npm run todo`. 17 items.
 
 ## Notes in site-details.yaml
 
@@ -16,7 +16,6 @@ These don't appear on the website, but the information is still missing.
 - **Line 181:** Add the official Instagram address.
 - **Line 278:** Add the sponsor giving form's address once Zeffy is set up.
 - **Line 283:** Add the fee payment page's address once Zeffy is set up.
-- **Line 288:** Add the birth certificate form's address once it is set up.
 
 ## Placeholders shown on the website
 

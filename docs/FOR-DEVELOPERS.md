@@ -18,7 +18,7 @@ Technical notes for anyone maintaining the code. Volunteers updating content sho
 | `npm run build` | Check, then build to `_site/` |
 | `npm run check` | Only run the checks |
 | `npm run todo` | List every missing item. Add `-- --write` to save it to `docs/TODO.md` |
-| `npm test` | Run the Apps Script code (`apps-script/Code.gs`) against stand-ins for Google's services |
+| `npm test` | Run the Apps Script code (`apps-script/`) against stand-ins for Google's services |
 | `npm run try-forms` | Try the application at http://localhost:8090/apply/ with a pretend Sheet and pretend email |
 
 ## Layout
@@ -28,7 +28,10 @@ site-details.yaml        ← ALL yearly facts (dates, venue, cost, contacts, doc
 README.md                ← volunteer guide ("How to update the site for a new year")
 SETUP.md / TESTING.md    ← one-time setup of the Sheet, Apps Script, and Zeffy; test plan
 eleventy.config.js       ← Eleventy setup
-apps-script/Code.gs      ← Google Apps Script (runs in the Sheet; pasted in and deployed by hand, see SETUP.md)
+apps-script/
+  Code.gs                ← Google Apps Script (runs in the Sheet; pasted in and deployed by hand, see SETUP.md)
+  BirthCertificates.gs   ← birth certificate checks, in the same script project
+  appsscript.json        ← the script project's settings, for reference
 lib/
   site-details.js        ← loads + validates site-details.yaml; computes dates, status, etc.
   forms-config.js        ← validates sections 14–16; builds the form settings and /forms/config.json
@@ -122,7 +125,16 @@ Apps Script ──reads──▶ https://gemboysstate.org/forms/config.json (bui
 - **Columns are found by label, not position.** Each one carries developer metadata (`gbs_column` = key), so staff can move, rename, or add columns. In a copied Sheet without that metadata, they're recognized by title.
 - **Email problems never lose an application.** The row is saved first. Each email that fails, the student's or the parent's, adds its own flag, and **Send missing confirmations** retries only those.
 - **The parent's signature is checked, not proven.** The parent gets their own email asking whether they gave permission, and the signature is compared with the parent's name (`parentFlags_`). Anything odd is a flag for staff, never a refusal, because real families share email addresses.
-- **Privacy.** Only Applicant IDs appear in logs. There are no file uploads, and no medical, insurance, Social Security, or financial questions.
+- **Privacy.** Only Applicant IDs appear in logs. The website takes no file uploads, and asks no insurance, Social Security, or financial questions.
+
+### Birth certificates
+
+`BirthCertificates.gs` handles uploads from a separate private Google Form, using three installable triggers that `bcSetup` creates (`bcOnForm`, `bcOnEdit`, `bcDaily`). It shares one namespace and one lock with `Code.gs`, so all its names start with `bc` or `BC`.
+
+- **Nothing about the form is public.** `BC_FORM_ID` and `BC_FORM_LINK` are Script Properties. The build refuses a `birth_certificate_url` in `site-details.yaml`, because that file and `/forms/config.json` are public. The wording is public (`birth_certificate_section`), and `approvalEmail_` adds the link, or drops the whole section if there isn't one.
+- **`Drive.Files.remove` skips the trash.** That needs the full Drive scope and the file's owner.
+- **A file that won't delete keeps its link** on its row, marked as an old copy, and `bcDaily` tries again.
+- **The Dashboard** counts from columns A and D of that tab with `INDIRECT`, so it works before the tab exists. If you change `BC.HEAD`, update `buildDashboard_`.
 
 ### Paying the fee
 
@@ -132,12 +144,12 @@ The `payment` question type is special: its answer (`help` or `self`) picks the 
 
 ### Testing the forms
 
-- `npm test` loads `Code.gs` into a Node `vm` with an in-memory Sheet (`scripts/lib/apps-script-sandbox.js`). The answers it sends are built from the real questions, so most tests keep working when the questions change.
+- `npm test` loads both script files into a Node `vm` with an in-memory Sheet (`scripts/lib/apps-script-sandbox.js`). The answers it sends are built from the real questions, so most tests keep working when the questions change.
 - `npm run try-forms` serves a copy of the site with the application open, at http://localhost:8090/apply/. The form sends to the real `Code.gs`, behind a local server that copies Google's redirect.
   - See the saved rows and the emails at `/practice-sheet`, and the staff reading window at `/reader`.
   - A first name of `Netfail`, `Servererror`, or `Noemail` causes that problem on purpose.
   - It rebuilds the site only when it starts. While editing the form itself, restart it to see changes.
-- The parts only Google can run (the real Sheet, real email, and the deployment) are in `TESTING.md`.
+- The parts only Google can run (the real Sheet, Form, Drive, and email, and the deployment) are in `TESTING.md`.
 
 ## Guardrails
 

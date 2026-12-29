@@ -22,7 +22,7 @@ Looking for the program for young women? Visit [Idaho Syringa Girls State]({{ si
 1. **Apply online.** Fill out the [application](/apply/). A parent or guardian signs it at the end.
 2. **We review your application.** If you're approved, we'll put you in touch with your local American Legion Post.
 3. **Get your fee covered.** See [what it costs](#what-it-costs).
-4. **Send us a copy of your birth certificate.** If you're approved, we'll email you a private link to upload it.
+4. **Show us your birth certificate.** If you're approved, we'll email you a private link to upload a copy. We check it, then permanently delete it. Please don't email or text it to us.
 5. **You're confirmed.** Then [Getting Ready](/getting-ready/) covers what to bring, what to wear, and the bill every delegate writes before arriving.
 {% endsteps %}
 

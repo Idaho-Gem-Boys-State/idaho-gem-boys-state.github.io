@@ -283,10 +283,8 @@ online:
   # TODO: Add the fee payment page's address once Zeffy is set up.
   zeffy_fee_url: ""
 
-  # BIRTH CERTIFICATES: the address of the private Google Form where approved
-  # families upload a copy. It goes in the approval emails. (SETUP.md, step 10.)
-  # TODO: Add the birth certificate form's address once it is set up.
-  birth_certificate_url: ""
+  # BIRTH CERTIFICATES: don't put that form's link here. Anyone can read this
+  # file, and the link is private. It's saved in the script. (SETUP.md, step 10.)
 
   # Where the website sends its alerts: new applications and new sponsor
   # inquiries. (Families' replies go to the contact email in section 7.)
@@ -349,8 +347,9 @@ application:
   # ----- Emails -----
   # These fill in by themselves: {first_name}, {last_name}, {applicant_id},
   # {parent_name}, {parent_signature}, {payment_link}, and {next_steps} (the
-  # steps above that match how they're paying). {birth_certificate_how} says
-  # where to upload the birth certificate (section 14).
+  # steps above that match how they're paying). In the approval
+  # emails, {birth_certificate_section} becomes the text just below them. It's
+  # left out until the birth certificate form is set up. (SETUP.md, step 10.)
   emails:
     # To the student, as soon as they apply:
     confirmation_subject: "We received your Gem Boys State application ({applicant_id})"
@@ -400,7 +399,7 @@ application:
 
       Next, your local American Legion Post will interview you. We'll put you in touch with them to set a time. Your Post covers the {fee} fee, at no cost to your family. If they can't, we'll look for a sponsor for you, and you won't need the interview.
 
-      We also need a copy of your birth certificate. {birth_certificate_how} Please don't email it.
+      {birth_certificate_section}
 
       Once your fee is covered, you're confirmed.
 
@@ -419,7 +418,7 @@ application:
 
       Please enter your Applicant ID, {applicant_id}, so we can match the payment to your application. You don't need an interview.
 
-      We also need a copy of your birth certificate. {birth_certificate_how} Please don't email it.
+      {birth_certificate_section}
 
       Once your payment is in, you're confirmed.
 
@@ -434,7 +433,7 @@ application:
 
       Good news: your application to Gem Boys State {year} is approved, and we have your payment. You're confirmed!
 
-      We also need a copy of your birth certificate. {birth_certificate_how} Please don't email it.
+      {birth_certificate_section}
 
       To get ready, see https://gemboysstate.org/getting-ready/
 
@@ -442,6 +441,16 @@ application:
 
       Gem Boys State
       https://gemboysstate.org
+
+    # Part of all three approval emails above. {birth_certificate_link} is the
+    # private form's link, which the script fills in.
+    birth_certificate_section: |
+      We also need to check your birth certificate. Please upload a copy here:
+      {birth_certificate_link}
+
+      Enter your Applicant ID, {applicant_id}, and your last name. We check the certificate, then permanently delete it. We only keep a note of the result.
+
+      Uploading needs a Google account. A personal one works best, because many school accounts block uploads. If you'd rather show us your birth certificate another way, reply to this email and ask. Please don't email or text a copy of it.
 
   # THE QUESTIONS, grouped into sections. A section has a title and, if you
   # like, an intro: a line of instructions at the top. For each question:
@@ -780,11 +789,11 @@ application:
             question: payment_choice
             is: help
         - id: birth_certificate_agreed
-          label: "I understand that if I'm approved, I'll need to give Gem Boys State a copy of my birth certificate."
+          label: "I understand that if I'm approved, I'll need to show Gem Boys State my birth certificate."
           column: "Agreed to send birth certificate"
           type: checkbox
           required: true
-          help: "If you're approved, we'll send you a private link to upload it. Please don't email it."
+          help: "If you're approved, we'll email you a private link to upload a copy. We check it, then permanently delete it. Please don't email or text it to us."
 
     - title: "Parent or guardian's permission"
       intro: "Students: stop here and hand this to your parent or guardian. They read and sign this part themselves."

@@ -1,6 +1,6 @@
 // Stand-ins for the Google services the Apps Script uses (Sheets, email,
-// cache, locks, and web fetches), so apps-script/Code.gs can run on this
-// computer. Used by scripts/test-apps-script.js and scripts/try-forms.js.
+// cache, locks, web fetches, Forms, and Drive), so the files in apps-script/
+// can run on this computer. Used by scripts/test-apps-script.js and scripts/try-forms.js.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -19,6 +19,9 @@ class FakeRange {
 		assert.ok(row >= 1 && col >= 1 && rows >= 1 && cols >= 1, `no such range: row ${row}, column ${col}, ${rows} x ${cols}`);
 		Object.assign(this, { sheet, row, col, rows, cols, wholeColumn });
 	}
+	getSheet() { return this.sheet; }
+	getNumRows() { return this.rows; }
+	getNumColumns() { return this.cols; }
 	getRow() { return this.row; }
 	getColumn() { return this.col; }
 	getLastRow() { return this.row + this.rows - 1; }
@@ -84,11 +87,14 @@ class FakeSheet {
 		if (typeof a === "string") {
 			const whole = /^([A-Z]+):\1$/.exec(a);
 			if (whole) return new FakeRange(this, 1, colNumber(whole[1]), this.maxRows, 1, true);
+			const below = /^([A-Z]+)(\d+):\1$/.exec(a);
+			if (below) return new FakeRange(this, Number(below[2]), colNumber(below[1]), this.maxRows - Number(below[2]) + 1);
 			const cell = /^([A-Z]+)(\d+)$/.exec(a);
 			return new FakeRange(this, Number(cell[2]), colNumber(cell[1]));
 		}
 		return new FakeRange(this, a, b, rows ?? 1, cols ?? 1);
 	}
+	getDataRange() { return new FakeRange(this, 1, 1, Math.max(1, this.getLastRow()), Math.max(1, this.getLastColumn())); }
 	appendRow(values) {
 		const r = this.getLastRow() + 1;
 		this.maxRows = Math.max(this.maxRows, r);
@@ -122,7 +128,7 @@ for (const name of ["setFrozenRows", "setFrozenColumns", "setColumnWidth", "setR
 }
 
 class FakeSpreadsheet {
-	constructor() { this.sheets = [new FakeSheet(this, "Sheet1")]; this.active = this.sheets[0]; }
+	constructor() { this.sheets = [new FakeSheet(this, "Sheet1")]; this.active = this.sheets[0]; this.toasts = []; }
 	getSheetByName(name) { return this.sheets.find((s) => s.name === name) || null; }
 	insertSheet(name, index) { const s = new FakeSheet(this, name); if (index === undefined) this.sheets.push(s); else this.sheets.splice(index, 0, s); return s; }
 	getSheets() { return this.sheets; }
@@ -133,7 +139,7 @@ class FakeSpreadsheet {
 	getId() { return "test-sheet-id"; }
 	getUrl() { return "https://docs.google.com/spreadsheets/d/test-sheet-id/edit"; }
 	setSpreadsheetTimeZone() {}
-	toast() {}
+	toast(message) { this.toasts.push(message); }
 }
 
 // Dropdown rules. Like Google's, they refuse unlisted values unless told not to.
@@ -157,12 +163,26 @@ const conditionalFormatBuilder = () => new Proxy({}, { get: (t, prop) => (prop =
  *   answer      what the person clicks in a yes/no box ("YES" or "NO")
  *   sheetOpen   false = nobody has the Sheet open (the website is calling)
  *   allowedAll  false = a permission was skipped on Google's permission screen
+ *   drive       the files in Drive (id → name), the trash, and "stuck" files
+ *               that Google refuses to delete
+ *   form        the Google Form's question titles and its saved responses
  */
 export function makeServices(siteConfig) {
 	const services = {
 		ss: new FakeSpreadsheet(), siteConfig,
 		sent: [], alerts: [], errors: [], dialogs: [], cache: new Map(), properties: new Map(),
 		mail: { quota: 100, broken: false }, answer: "YES", sheetOpen: true, allowedAll: true, siteDown: false,
+		triggers: [], drive: { files: new Map(), trash: new Map(), stuck: new Set() },
+		form: { id: "test-form-id", titles: ["Applicant ID", "Student's last name", "Birth certificate"], responses: new Set() },
+	};
+	const newTrigger = (handler) => {
+		const trigger = { handler, getHandlerFunction: () => handler };
+		const builder = new Proxy({}, { get: (t, prop) => (...args) => {
+			if (prop === "create") { services.triggers.push(trigger); return trigger; }
+			trigger[prop] = args[0] ?? true;
+			return builder;
+		} });
+		return builder;
 	};
 	const ui = {
 		ButtonSet: { OK: "OK", YES_NO: "YES_NO" },
@@ -177,11 +197,12 @@ export function makeServices(siteConfig) {
 		},
 	};
 	const page = (html) => ({ html, setWidth() { return this; }, setHeight() { return this; } });
-	const lock = { tryLock: () => true, releaseLock() {} };
+	const lock = { tryLock: () => true, waitLock() {}, releaseLock() {} };
 	services.context = {
 		console: { log() {}, warn() {}, error: (message) => { services.errors.push(String(message)); } },
 		SpreadsheetApp: {
 			getActiveSpreadsheet: () => services.ss,
+			getActive: () => services.ss,
 			openById: () => services.ss,
 			flush() {},
 			getUi() {
@@ -209,7 +230,8 @@ export function makeServices(siteConfig) {
 		LockService: { getScriptLock: () => lock, getDocumentLock: () => lock },
 		MailApp: {
 			getRemainingDailyQuota: () => services.mail.quota,
-			sendEmail(message) {
+			sendEmail(message, subject, body) {
+				if (typeof message === "string") message = { to: message, subject, body };
 				const people = message.cc ? 2 : 1;
 				if (services.mail.broken) throw new Error("Mail service is down");
 				if (services.mail.quota < people) throw new Error("Service invoked too many times for one day: email.");
@@ -219,8 +241,24 @@ export function makeServices(siteConfig) {
 		},
 		ScriptApp: {
 			AuthMode: { FULL: "FULL" },
+			getProjectTriggers: () => [...services.triggers],
+			deleteTrigger: (trigger) => { services.triggers = services.triggers.filter((t) => t !== trigger); },
+			newTrigger,
 			requireAllScopes() { if (!services.allowedAll) throw new Error("Authorization is required to perform that action."); },
 		},
+		Session: { getEffectiveUser: () => ({ getEmail: () => "owner@example.com" }) },
+		// The real Drive.Files.remove deletes for good, without using the trash.
+		Drive: { Files: { remove(id) {
+			if (services.drive.stuck.has(id)) throw new Error(`The user does not have sufficient permissions for file ${id}.`);
+			if (!services.drive.files.delete(id)) throw new Error(`File not found: ${id}.`);
+		} } },
+		FormApp: { openById(id) {
+			assert.equal(id, services.form.id, "that form doesn't exist");
+			return {
+				getItems: () => services.form.titles.map((title) => ({ getTitle: () => title })),
+				deleteResponse: (responseId) => { assert.ok(services.form.responses.delete(responseId), "that response doesn't exist"); },
+			};
+		} },
 		UrlFetchApp: {
 			fetch: () => ({ getResponseCode: () => (services.siteDown ? 503 : 200), getContentText: () => JSON.stringify(siteConfig.current) }),
 		},
@@ -234,9 +272,11 @@ export function makeServices(siteConfig) {
 	return services;
 }
 
-/** Runs Code.gs with the pretend services, and returns its functions. */
+/** Runs both script files with the pretend services, sharing one set of names like Google does. */
 export function loadScript(services) {
 	const context = vm.createContext({ ...services.context });
-	vm.runInContext(fs.readFileSync(path.join(ROOT, "apps-script", "Code.gs"), "utf8"), context, { filename: "Code.gs" });
+	for (const file of ["Code.gs", "BirthCertificates.gs"]) {
+		vm.runInContext(fs.readFileSync(path.join(ROOT, "apps-script", file), "utf8"), context, { filename: file });
+	}
 	return context;
 }

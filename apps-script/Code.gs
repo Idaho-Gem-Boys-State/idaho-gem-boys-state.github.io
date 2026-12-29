@@ -54,9 +54,6 @@ const STATUS = {
   // "Needs sponsor" means their Post can't or won't pay. Only these applicants
   // are matched with a sponsor, so sponsor money never replaces a Post's.
   fee: ['Pending', 'Needs sponsor', 'Paid by family', 'Paid by Post', 'Paid by sponsor'],
-  // Staff check the uploaded copy and choose Yes. The copy itself stays in a
-  // private Drive folder and is never saved in this Sheet.
-  birth_certificate: ['No', 'Yes'],
   sponsorship: ['Unassigned', 'Assigned'],
   designation: ['County', 'High school', 'Anywhere'],
   inquiry: ['New', 'Contacted', 'Committed', 'Not interested'],
@@ -78,8 +75,6 @@ const STATUS_COLORS = {
   'Withdrawn': '#d9d9d9',
   'Pending': '#fff2cc',
   'Needs sponsor': '#fce5cd',
-  'No': '#fff2cc',
-  'Yes': '#d9ead3',
   'Paid by family': '#d9ead3',
   'Paid by Post': '#d9ead3',
   'Paid by sponsor': '#d9ead3',
@@ -201,7 +196,7 @@ function handleApplication_(data, config) {
     const twin = applicantWithEmail_(sheet, map, values.email);
     if (twin) flags.push('Same email as ' + twin);
     id = nextApplicantId_(columnValues_(sheet, map.applicant_id), app.id_prefix);
-    const record = { status: 'New', applicant_id: id, submitted: now, flags: flags.join('; '), fee: 'Pending', birth_certificate_received: 'No' };
+    const record = { status: 'New', applicant_id: id, submitted: now, flags: flags.join('; '), fee: 'Pending' };
     app.questions.forEach(function (q) { record[q.id] = toSheetValue_(q, values[q.id]); });
     appendRecord_(sheet, map, record);
     SpreadsheetApp.flush();
@@ -777,7 +772,6 @@ function applicationColumns_(config, postNumbers) {
     { key: 'approval_email', header: 'Approval email', width: 120, format: 'yyyy-mm-dd' },
     { key: 'sponsorship_id', header: 'Sponsorship ID', width: 120 },
     { key: 'sponsor_name', header: 'Sponsor name', width: 180 },
-    { key: 'birth_certificate_received', header: 'Birth certificate received', width: 150, list: STATUS.birth_certificate, colors: true, staff: true },
   ]);
 }
 
@@ -926,7 +920,9 @@ function buildDashboard_(ss, appMap, sponsorMap, inquiryMap, config) {
     ['Applications with a flag', '=COUNTIF(' + app('flags') + ',"?*")'],
     ['Approved, not emailed yet', '=COUNTIFS(' + app('status') + ',"Approved",' + app('approval_email') + ',"")'],
     ['Interviewed, fee still pending', '=COUNTIFS(' + app('status') + ',"Interviewed",' + app('fee') + ',"Pending")'],
-    ['Confirmed, no birth certificate yet', '=COUNTIFS(' + app('status') + ',"Confirmed",' + app('birth_certificate_received') + ',"<>Yes")'],
+    // Counts from the tab BirthCertificates.gs keeps, which may not exist yet.
+    ['Confirmed, birth certificate not verified', '=IFERROR(SUMPRODUCT((' + app('status') + '="Confirmed")*(COUNTIFS(' +
+      'INDIRECT("\'Birth Certificates\'!A2:A"),' + app('applicant_id') + ',INDIRECT("\'Birth Certificates\'!D2:D"),"Verified")=0)),"Not set up")'],
   ]);
   section(10, 1, 'Applications by status');
   rowsAt(11, 1, STATUS.application.map(function (s, i) {
@@ -1297,6 +1293,7 @@ function emailApprovedApplicants() {
   let question = today.slice(0, 15).map(describe).join('\n');
   if (today.length > 15) question += '\n…and ' + (today.length - 15) + ' more';
   if (today.length < ready.length) question += '\n\nGoogle only allows this many more emails today. Run this again tomorrow for the other ' + (ready.length - today.length) + '.';
+  if (!certificateLink_()) question += '\n\nThe birth certificate form isn\'t set up yet, so these emails won\'t ask for a birth certificate (SETUP.md, step 10).';
   question += '\n\nThese come from the Google account you\'re signed in to now. Replies go to ' + config.program_email + '.';
   const title = 'Email ' + (today.length === 1 ? 'this approved applicant and their parent?' : 'these ' + today.length + ' approved applicants and their parents?');
   if (ui.alert(title, question + blockedText, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
@@ -1342,8 +1339,27 @@ function approvalEmail_(record, config) {
     to: to,
     cc: EMAIL_PATTERN.test(String(record.parent_email || '').trim()) ? String(record.parent_email).trim() : '',
     subject: fillTemplate_(templates.approval_subject, tokens),
-    body: fillTemplate_(body, tokens),
+    body: fillTemplate_(addCertificateSection_(body, templates, tokens), tokens),
   };
+}
+
+/**
+ * The private birth certificate form's address, or '' if it isn't set. It's
+ * kept in Script Properties, never on the website or GitHub, which are public.
+ */
+function certificateLink_() {
+  const link = String(PropertiesService.getScriptProperties().getProperty('BC_FORM_LINK') || '').trim();
+  return /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\/\S+$/.test(link) ? link : '';
+}
+
+/** Fills in {birth_certificate_section}, or takes it out if there's no link to send. */
+function addCertificateSection_(body, templates, tokens) {
+  const link = certificateLink_();
+  let section = '';
+  if (link && templates.birth_certificate_section) {
+    section = fillTemplate_(templates.birth_certificate_section, Object.assign({ birth_certificate_link: link }, tokens)) + '\n\n';
+  }
+  return String(body).replace(/\{birth_certificate_section\}\s*/, function () { return section; });
 }
 
 // ----- Send missing confirmations -----
@@ -1697,6 +1713,7 @@ function checkWebsiteConnection() {
       'Alerts about new applications go to ' + (config.staff_email || config.program_email) + '.\n' +
       'When families reply to an email, it goes to ' + config.program_email + '.\n' +
       'The link for families to pay the fee is ' + (config.payment_url ? 'set up' : 'not set up yet') + '.\n' +
+      'The link to the birth certificate form is ' + (certificateLink_() ? 'set up' : 'not set up yet') + '.\n' +
       'Emails go out from this Google account. It can email ' + MailApp.getRemainingDailyQuota() + ' more people today.');
   } catch (err) {
     notify_('Couldn\'t reach the website.\n\n' + err.message);
