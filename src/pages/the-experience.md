@@ -53,6 +53,10 @@ Part of what makes the week memorable is not knowing what's coming next, so we d
 - **An understanding of how government works,** because you ran it.
 - **A shot at Boys Nation.** At the end of the week, two delegates are chosen to represent Idaho at [American Legion Boys Nation](/boys-nation/) in Washington, D.C.
 
+Hear from a past delegate: Ryan Genteman, elected Governor at Gem Boys State 2022.
+
+{% video "tQZwQnPwqCA", "Ryan Genteman, 2022 Gem Boys State Governor" %}
+
 ## Where
 
 Gem Boys State {{ site.session.year }} will be held at **{{ site.venue.name }}** in {{ site.venue.city }}. {{ site.venue.note }}
