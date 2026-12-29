@@ -827,7 +827,7 @@ mark.todo {
 	font-size: 1.15rem;
 	color: var(--navy-900);
 }
-.prose a[href^="http"]:not(.btn)::after,
+.prose a[href^="http"]:not(.btn, .video__start)::after,
 .footer-col a[href^="http"]::after {
 	content: "\2009\2197";
 	content: "\2009\2197" / "";
