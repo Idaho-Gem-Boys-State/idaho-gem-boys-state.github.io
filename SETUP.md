@@ -84,14 +84,14 @@ The **Apply** buttons across the website switch on by themselves.
 
 ## Step 7. Let sponsors give online (Zeffy)
 
-Zeffy is free for nonprofits. It takes the payment, asks where the gift should go, and emails the tax receipt.
+Zeffy is free for nonprofits. It takes the payment, asks what the gift is for, and emails the tax receipt.
 
 1. Create an account for Gem Boys State at **zeffy.com**. You'll need the nonprofit's legal name, EIN, and address, plus a bank account for payouts. That's usually a job for the treasurer.
 2. Create a **donation form**, for example "Sponsor Gem Boys State", with:
    - **Amounts:** $500 (sponsors one delegate), $1,000 (Jasper), $2,000 (Opal), and $5,000 (Star Garnet).
    - A required **multiple-choice question**, "What would you like to sponsor?": **Sponsor a delegate**, **Star Garnet**, **Opal**, **Jasper**.
-   - A **multiple-choice question**, "Where should your delegate sponsorship go?": **Wherever it's needed most**, **A specific county**, **A specific high school**.
-   - An optional **short-answer question**, "Which county or high school?"
+
+   Don't add In-Kind Partner. Those are donated goods and services, so they aren't paid online.
 3. Turn on tax receipts for this form.
 4. Find the form's **Share** or **Embed** option and copy the embed code. You only need the address inside `src="…"`, which starts with `https://www.zeffy.com/`.
 5. In `site-details.yaml`, **section 14**, paste it into `zeffy_url` and commit. The form appears on the Sponsor page.

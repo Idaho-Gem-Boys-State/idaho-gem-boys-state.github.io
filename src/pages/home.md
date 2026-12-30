@@ -79,7 +79,7 @@ paths:
     url: "/how-to-attend/#for-school-counselors-and-teachers"
   - who: "Sponsors & hosts"
     title: "Partner with us"
-    text: "Sponsor a delegate from your community, or talk with us about hosting."
+    text: "Sponsor a delegate, or talk with us about hosting."
     url: "/sponsor/"
 
 # ----- Quotes -----

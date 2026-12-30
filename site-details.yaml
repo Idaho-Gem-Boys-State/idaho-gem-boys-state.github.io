@@ -875,9 +875,18 @@ sponsors:
   # Sponsorship IDs in the Google Sheet look like SP27-001.
   sponsorship_id_prefix: "SP"
 
+  # When program sponsors should send their logo, so it can go on shirts and
+  # banners. Shown above the inquiry form. Leave it blank ("") to hide it.
+  logo_deadline: 2027-04-30
+
   # Program sponsor levels. For each level:
-  #   spots:    how many are available. 0 means unlimited.
-  #   sold_out: change to true to show "Sold out" on the Sponsor page.
+  #   amount:     the price in dollars. Digits only, no $ sign.
+  #   price_text: (optional) words to show instead of the price, like
+  #               "$500+ in goods or services". Keep an amount too: it isn't
+  #               shown, but every level needs one.
+  #   spots:      how many are available. 0 means unlimited.
+  #   sold_out:   change to true to show "Sold out" on the Sponsor page.
+  # TODO: Add the host sponsor level here once its agreement is signed. Until then, don't name the host in this file, because anyone can read it.
   levels:
     - id: star_garnet
       name: "Star Garnet (Presenting Sponsor)"
@@ -885,7 +894,7 @@ sponsors:
       spots: 1
       sold_out: false
       benefits:
-        - "Your logo on the shirt every delegate wears"
+        - "One of only two logos on the shirt every delegate wears"
         - "Your banner at every General Assembly"
         - "Two minutes on stage at graduation"
         - "Top placement on this website"
@@ -908,6 +917,15 @@ sponsors:
         - "Naming rights for one city or one smaller event"
         - "Your name in the graduation program and on the thank-you slide"
         - "Your logo on this website"
+    - id: in_kind
+      name: "In-Kind Partner"
+      amount: 500
+      price_text: "$500+ in goods or services"
+      spots: 0
+      sold_out: false
+      benefits:
+        - "Your name in the graduation program"
+        - "Your name on this website"
 
   # Sponsors thanked on the Sponsor page. Only add a name with the sponsor's
   # permission, and never say which student they sponsored. "level" is one of

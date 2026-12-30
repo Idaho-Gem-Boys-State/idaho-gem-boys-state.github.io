@@ -82,7 +82,7 @@ Then check the other sections:
 - [ ] **Section 7 (Contacts):** still the right people and phone numbers?
 - [ ] **Section 9 (Documents):** upload the new Post Commander letter (see [Uploading documents](#4-uploading-documents)) and update the list.
 - [ ] **Section 15 (Application):** check the questions and the closed message. When applications should open, set `open: true`.
-- [ ] **Section 16 (Sponsors):** set every level's `sold_out` back to `false`, and update the `thank_you` list.
+- [ ] **Section 16 (Sponsors):** set every level's `sold_out` back to `false`, and update `logo_deadline` and the `thank_you` list.
 
 ### During the application season
 
@@ -324,11 +324,11 @@ Each person turns this on for themselves. Google doesn't notify people about the
 
 ### Matching sponsors to delegates
 
-1. **Record the gift.** Add a row to the **Sponsorships** tab for each gift that sponsors a delegate, whether it came by check or through Zeffy (look for **Export** there). Fill in the dark red columns. Leave the others blank.
+1. **Record the gift.** Add a row to the **Sponsorships** tab for each gift that sponsors a delegate, whether it came by check or through Zeffy (look for **Export** there). Fill in the dark red columns. Leave the others blank. For **Designation type**, choose "Anywhere", unless the sponsor told you they want to help a certain county or high school. The giving form doesn't ask.
 2. **Boys State → Suggest sponsor matches** fills in the blanks and looks for approved delegates whose **Fee** is **Needs sponsor**. Set that yourself once you know their Post can't or won't pay, so sponsor money never replaces a Post's. It tries the same high school first, then the same county, then "wherever it's needed most". It only suggests.
 3. **To accept a suggestion,** click its row on the **Match suggestions** tab, then **Boys State → Assign selected match**. The sponsor's name goes beside the delegate, and the delegate's name goes beside the sponsor.
 
-Gifts at the program sponsor levels don't pay for individual delegates, so they don't go on this tab.
+Gifts at the program sponsor levels, including donated goods and services, don't pay for individual delegates, so they don't go on this tab.
 
 **To thank sponsors on the website,** add them to `thank_you` in section 16 of `site-details.yaml`, with their permission. It can say how many delegates they sponsored. Never say which students.
 

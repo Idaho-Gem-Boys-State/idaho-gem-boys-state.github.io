@@ -1367,7 +1367,7 @@ mark.todo {
 /* ---------- Sponsor page ---------- */
 .levels { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; gap: 1rem; }
 @media (min-width: 48rem) {
-	.levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .level {
 	display: flex;
@@ -1387,6 +1387,7 @@ mark.todo {
 	text-transform: uppercase;
 }
 .level__amount { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--garnet-600); }
+.level__amount--words { font-size: 1.7rem; line-height: 1.15; }
 .level__spots { margin: 0 0 1rem; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
 .level__benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .level__benefits li { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; }
