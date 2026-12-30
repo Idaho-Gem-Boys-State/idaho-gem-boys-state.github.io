@@ -73,7 +73,7 @@ Tell us a little about your organization and we'll be in touch. There's nothing 
 Yes, to the extent allowed by law. American Legion Gem Boys State Inc is a 501(c)(3) nonprofit (EIN: {{ site.sponsors.ein_text }}), and every gift receives a written receipt. If you donate goods or services, you'll get a written acknowledgment that describes the gift and doesn't state a value.
 {% endfaq %}
 
-{% faq "Where is the {{ site.session.year }} session?" %}
+{% faq "Where is the " ~ site.session.year ~ " session?" %}
 At {{ site.venue.name }} in {{ site.venue.city }}. {% if site.session.announced %}It runs {{ site.session.dates_text }}, ending with two days at the Capitol.{% else %}{{ site.session.coming_soon_message }}{% endif %}
 {% endfaq %}
 

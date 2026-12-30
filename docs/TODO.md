@@ -11,9 +11,9 @@ These don't appear on the website, but the information is still missing.
 - **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
 - **Line 141:** Switch to the official address once Google Workspace is set up.
 - **Line 181:** Add the official Instagram address.
-- **Line 278:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 283:** Add the fee payment page's address once Zeffy is set up.
-- **Line 891:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
+- **Line 273:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 278:** Add the fee payment page's address once Zeffy is set up.
+- **Line 886:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
 
 ## Placeholders shown on the website
 

@@ -169,7 +169,7 @@ links:
   find_a_post: "https://mylegion.org/PersonifyEbusiness/Find-a-Post"
 
   # The national American Legion Boys State and Boys Nation website.
-  national_program: "https://www.boysandgirlsstate.org/"
+  national_program: "https://www.legion.org/get-involved/youth-programs/boys-state-boys-nation"
 
   # Idaho's program for young women.
   girls_state: "https://www.idgirlsstate.org/"
@@ -204,11 +204,6 @@ documents:
     for: posts
     link: "documents/2027-commander-letter.pdf"
     note: "What's new for 2027, how selection works now, and key dates."
-
-  - title: "2026 Letter to Post Commanders"
-    for: posts
-    link: "https://idaho.legion.org/sites/legion.org/files/legion/site-documents/2026%20Boys%20State%20Commander%20Info%20Letter.pdf"
-    note: "Last year's letter, for reference only."
 
   - title: "How to Write a Boys State Bill"
     for: delegates
