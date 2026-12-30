@@ -14,6 +14,7 @@
   {%- endif %}
   {%- else %}
   <div class="session-card__status" data-state="open"{% if s.status != "open" %} hidden{% endif %}>
+    {%- if s.iso_deadline %}
     <p class="session-card__sub">Applications due in</p>
     <div class="countdown" aria-hidden="true">
       <span class="countdown__unit"><span class="countdown__num" data-unit="days">&ndash;</span><span class="countdown__label" data-label="days">days</span></span>
@@ -21,6 +22,9 @@
       <span class="countdown__unit"><span class="countdown__num" data-unit="minutes">&ndash;</span><span class="countdown__label" data-label="minutes">min</span></span>
     </div>
     <p class="session-card__deadline">Deadline: <strong>{{ s.deadline_text }}</strong></p>
+    {%- else %}
+    <p class="session-card__message">{{ s.deadline_sentence }}</p>
+    {%- endif %}
   </div>
   <p class="session-card__message" data-state="full"{% if s.status != "full" %} hidden{% endif %}>{{ site.messages.capacity_reached }}</p>
   <p class="session-card__message" data-state="closed"{% if s.status != "closed" %} hidden{% endif %}>{{ site.messages.deadline_passed }}</p>

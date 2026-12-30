@@ -73,7 +73,7 @@ In `site-details.yaml`, **section 3 (The next session)**:
 - [ ] `start_date`, `end_date`, `application_deadline`, `refund_deadline`
 - [ ] `capacity`: the most delegates who can attend
 - [ ] `capacity_reached`: set back to `false`
-- [ ] `dates_announced`: change to `true`. This turns on the countdown on the home page.
+- [ ] `dates_announced`: change to `true`. The countdown on the home page starts once `application_deadline` is filled in too.
 
 Then check the other sections:
 

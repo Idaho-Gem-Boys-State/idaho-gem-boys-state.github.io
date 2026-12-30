@@ -48,7 +48,7 @@
 				: now > deadline ? "closed"
 				: "open";
 			card.querySelectorAll("[data-state]").forEach((el) => { el.hidden = el.dataset.state !== state; });
-			if (state === "open") {
+			if (state === "open" && !Number.isNaN(deadline)) { // no countdown until there's a deadline
 				let minutes = Math.max(0, Math.floor((deadline - now) / 60000));
 				const days = Math.floor(minutes / 1440);
 				minutes -= days * 1440;

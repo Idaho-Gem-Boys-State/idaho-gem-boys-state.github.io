@@ -85,8 +85,8 @@ After {{ site.session.capacity }} delegates are confirmed, a stand-by list is us
 Yes. Visit [Idaho Syringa Girls State]({{ site.links.girls_state }}).
 {% endfaq %}
 
-{% faq "When will the session dates be announced?" %}
-{% if site.session.announced %}They're set: **{{ site.session.dates_text }}**.{% else %}{{ site.session.coming_soon_message }}{% endif %}
+{% faq "When is the session?" %}
+{% if site.session.announced %}**{{ site.session.dates_text }}**, at {{ site.venue.name }}.{% else %}{{ site.session.coming_soon_message }}{% endif %}
 {% endfaq %}
 
 ## Ready?

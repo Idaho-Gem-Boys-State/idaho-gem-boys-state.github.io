@@ -1,22 +1,21 @@
 # TODO list
 
-Generated 2026-12-29 by `npm run todo`. 18 items.
+Generated 2026-12-29 by `npm run todo`. 17 items.
 
 ## Notes in site-details.yaml
 
 These don't appear on the website, but the information is still missing.
 
-- **Line 63:** These 2027 dates are the current target (the BSU option), not final. Once they are final, add the refund deadline and set dates_announced: true.
-- **Line 72:** Set the application deadline once the session dates are final.
-- **Line 89:** Put the host site's name here once it is confirmed.
-- **Line 95:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
-- **Line 97:** Add the check-in address once the host site is confirmed.
+- **Line 64:** Add the 2027 refund deadline.
+- **Line 72:** Set the 2027 application deadline.
+- **Line 94:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
+- **Line 96:** Add the check-in address once it's set.
 - **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
 - **Line 141:** Switch to the official address once Google Workspace is set up.
 - **Line 181:** Add the official Instagram address.
 - **Line 278:** Add the sponsor giving form's address once Zeffy is set up.
 - **Line 283:** Add the fee payment page's address once Zeffy is set up.
-- **Line 889:** Add the host sponsor level here once its agreement is signed. Until then, don't name the host in this file, because anyone can read it.
+- **Line 889:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
 
 ## Placeholders shown on the website
 

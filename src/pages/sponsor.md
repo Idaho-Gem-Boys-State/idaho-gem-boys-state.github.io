@@ -24,7 +24,7 @@ Give online below. Zeffy, our free nonprofit giving platform, emails your tax re
 
 ## Program sponsors
 
-Program sponsors help pay for the whole week, from housing and meals to supplies. For {{ site.session.year }}, we're working toward moving to a college campus, with college credit for delegates. Your gift supports Gem Boys State wherever the session is held.
+Program sponsors help pay for the whole week, from housing and meals to supplies. For {{ site.session.year }}, we're moving to a college campus, and we're working toward college credit for delegates.
 
 Our levels are named for Idaho gems. The star garnet is Idaho's state gem.
 
@@ -74,7 +74,7 @@ Yes, to the extent allowed by law. American Legion Gem Boys State Inc is a 501(c
 {% endfaq %}
 
 {% faq "Where is the {{ site.session.year }} session?" %}
-In {{ site.venue.city }}, ending with two days at the Idaho State Capitol. We'll confirm the host site and dates as soon as they're final.
+At {{ site.venue.name }} in {{ site.venue.city }}. {% if site.session.announced %}It runs {{ site.session.dates_text }}, ending with two days at the Capitol.{% else %}{{ site.session.coming_soon_message }}{% endif %}
 {% endfaq %}
 
 {% faq "Do sponsors receive delegates' contact information?" %}
