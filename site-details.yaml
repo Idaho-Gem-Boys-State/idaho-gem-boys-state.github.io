@@ -202,8 +202,8 @@ links:
 documents:
   - title: "2027 Letter to Post Commanders"
     for: posts
-    link: ""
-    note: "Will be posted here when it's ready."
+    link: "documents/2027-commander-letter.pdf"
+    note: "What's new for 2027, how selection works now, and key dates."
 
   - title: "2026 Letter to Post Commanders"
     for: posts
@@ -302,7 +302,7 @@ application:
 
   # What the Apply page says before the application opens. (After the
   # deadline it shows "deadline_passed" from section 10 instead.)
-  closed_message: "The online application for the {year} session isn't open yet. Check back in early {year}."
+  closed_message: "The online application for the {year} session isn't open yet. We plan to open it on Tuesday, January 5, {year}."
 
   # Shown above the form, as a bulleted list.
   before_you_start:
