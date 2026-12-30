@@ -289,11 +289,16 @@ Everything happens in the Google Sheet, using the **Status** column and the **Bo
 | You read it | Click its row, then **Boys State → Read applications**. You can keep using the Sheet behind the window. | Reviewing |
 | You decide | Choose a Status | Approved, Waitlist, or Not selected |
 | You tell approved families | **Boys State → Email approved applicants**. It shows you the list and asks before sending. | Approved |
-| The Post interviews them | Fill in **Assigned Post**, and put the student and the Post in touch | Sent to Post, then Interviewed |
+| You match them with a Post | **Boys State → Suggest Posts**, then check **Assigned Post** | Approved |
+| You tell the Post | **Boys State → Email Posts about their students**. It shows you the list and asks before sending. | Changes to Sent to Post by itself |
+| The Post interviews them | Choose a Status when the Post tells you | Interviewed |
 | The Post can't or won't pay | Set **Fee** to "Needs sponsor", then see "Matching sponsors to delegates" below. They don't need an interview. | Leave it as it is |
 | The fee is paid | Set **Fee** to who paid it | Confirmed |
 
 - **Families paying the fee themselves** skip the interview. Their approval email has the payment link. When the payment shows up in Zeffy, set **Fee** to "Paid by family" and Status to "Confirmed".
+- **Matching students with Posts:** this is only for approved students who asked for help with the fee. **Suggest Posts** tries the Post they named, then their school's nearest Post, then the only Post in their town or county. If it can't tell, or the Post has no email address, it leaves **Assigned Post** blank with a note. It never changes a Post you chose.
+- **What a Post is told:** the student's name, Applicant ID, school, phone, and email, and their parent's name, phone, and email. Never health answers, birth dates, or essays. Email the family first: the script won't email a Post until **Approval email** has a date.
+- **A Post that hasn't answered:** the Dashboard counts students sent to a Post 10 or more days ago with no interview yet. Phone the Post. To try a different one, change **Assigned Post**, clear **Post emailed**, set Status back to "Approved", and email Posts again.
 - **Birth certificates:** we check them, but never keep them. Approved families upload a copy through a private form (`SETUP.md`, step 10). On the **Birth Certificates** tab, open the file, compare the name and date of birth, type your initials, and choose **Good** or **Needs new copy**. The file is then permanently deleted. Don't download or print it. The Dashboard counts confirmed delegates whose certificate isn't verified. If someone emails or texts you one, ask them to use the link, then delete the message and empty the trash. Never post the form's link or put it on GitHub.
 - **Waitlist and Not selected:** the script doesn't email these families. Please write to them yourself.
 - **Emails from the menu** come from the Google account of whoever clicks, so it's best if the same account always does it.

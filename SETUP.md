@@ -44,7 +44,7 @@ This builds the tabs, dropdowns, and colors.
    - If you see **"Google hasn't verified this app"**, click **Advanced**, then **Go to Gem Boys State forms (unsafe)**. Google shows this for any script it hasn't reviewed. This one is yours, and it runs in your own account.
    - **Allow every permission on the list.** If there are checkboxes, tick them all. The script needs them to fill in the Sheet, send emails, read the questions from gemboysstate.org, and open its reading window. At this point, it only ever opens this one Sheet.
 3. Go to the Sheet's browser tab. When you see **"All the tabs are ready"**, click **OK**. The script tab may say "Running" until you do.
-4. Reload the Sheet. After a few seconds, a **Boys State** menu appears to the right of Help. There are six tabs: Dashboard, Applications, Sponsorships, Match suggestions, Sponsor inquiries, and Posts.
+4. Reload the Sheet. After a few seconds, a **Boys State** menu appears to the right of Help. There are seven tabs: Dashboard, Applications, Sponsorships, Match suggestions, Sponsor inquiries, Posts, and Schools.
 5. Click **Boys State → Check the website connection**. It should say "Connected to https://gemboysstate.org".
 
 ## Step 4. Publish the script as a web app
@@ -108,9 +108,17 @@ This is a **separate** Zeffy page from the one for sponsors, because a fee isn't
 
 **When do families pay?** As the site is set up now, you approve the student first, and then the family gets the payment link by email. Nobody has to be refunded. To show the link as soon as a student applies, change `self_pay_when` in section 15 to `right_away`. You'd then need to refund any family whose student isn't selected.
 
-## Step 9. Add the list of Posts
+## Step 9. Connect the list of Posts
 
-When you have the list, fill in the **Posts** tab of the Sheet: one row for each American Legion Post, with its number, town, county, and contact person. **Boys State → Suggest Posts by county** then works. The list stays in the private Sheet and never appears on the website.
+The list of American Legion Posts and schools lives in a separate Google Sheet, the outreach tracker. The script copies what it needs from there, and never writes anything to it.
+
+1. In the tracker, click **Share**. Set General access to **Restricted**, because it has Post officers' phone numbers and email addresses. Add the Google account that owns the application Sheet as a **Viewer**.
+2. Make sure the script in the application Sheet is the newest one ("After changing the script", below), and run **setup**. You should have a **Schools** tab.
+3. In the application Sheet, click **Boys State → Update Posts from the tracker**. The first time, it asks for the tracker's web address. Paste it in and click OK. The address is saved privately in Script Properties. Don't put it on GitHub.
+
+Run step 3 again whenever the tracker changes. It replaces the details on the **Posts** tab, but never the **Notes** column there. Posts marked "No" under **Use for referrals** are never suggested or emailed.
+
+The script finds the tracker's columns by their titles, on the tabs **Legion Posts** and **Schools**, so don't rename those.
 
 ## Step 10. Check birth certificates
 
@@ -207,7 +215,7 @@ You can start with one account and move to an official one later. How depends on
 2. Signed in to the new account, do steps 3, 4, and 5 above.
 3. Send a test application (`TESTING.md`, part 1), then set `open: true` again.
 4. Signed in to the old account, open the old script, click **Deploy → Manage deployments**, and archive the old deployment. If you made a copy, delete the old Sheet once you're sure everything is in the new one.
-5. Set up birth certificate checks again. Check every certificate that's waiting first. Then, in the old script, click **Triggers** (the clock icon) and delete the three that start with `bc`. Signed in to the new account, do step 10 with a new form, because Script Properties and triggers don't move with a copy.
+5. Set up birth certificate checks again. Check every certificate that's waiting first. Then, in the old script, click **Triggers** (the clock icon) and delete the three that start with `bc`. Signed in to the new account, do step 10 with a new form, because Script Properties and triggers don't move with a copy. For the same reason, do step 9 again too.
 6. If the program's email address is changing too, update it in `site-details.yaml`: `email` in section 7, and `staff_email` in section 14.
 
 ## Deleting information after the session

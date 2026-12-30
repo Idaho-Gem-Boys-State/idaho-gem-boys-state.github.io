@@ -3,7 +3,8 @@
 `Code.gs` runs inside the program's Google Sheet, not on the website. It:
 - checks each application and sponsor message, and saves it as a row,
 - sends the confirmation, approval, and staff emails,
-- builds the Sheet's tabs, and
+- builds the Sheet's tabs,
+- copies the list of Posts from the outreach tracker, suggests a Post for each approved student, and emails Posts about them, and
 - adds the **Boys State** menu.
 
 `BirthCertificates.gs` runs beside it. It lists approved students on a **Birth Certificates** tab, shows you each uploaded file, and permanently deletes the file once you've checked it. The form's link and ID are private, so they're saved in Script Properties and never on GitHub.

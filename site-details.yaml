@@ -452,6 +452,35 @@ application:
 
       Uploading needs a Google account. A personal one works best, because many school accounts block uploads. If you'd rather show us your birth certificate another way, reply to this email and ask. Please don't email or text a copy of it.
 
+    # To an American Legion Post, about the approved students assigned to it
+    # (Boys State → Email Posts about their students). {post_name} is like
+    # "Post 2 (Boise)". {students} is each student's name, Applicant ID,
+    # school, phone, and email, and their parent's name, phone, and email.
+    post_subject: "Gem Boys State {year}: students for {post_name}"
+    post_body: |
+      Hello {post_name},
+
+      These students are approved for Gem Boys State {year} and asked for help with the {fee} fee. We've matched them with your Post, and their families know you may be in touch.
+
+      {students}
+
+      What we're asking your Post to do:
+
+      1. Reply to this email to tell us whether you can cover the {fee} fee for each student. If you can't cover someone, please let us know as soon as you can, so we can look for a sponsor. You don't need to interview that student.
+      2. Contact each student you're covering, and their parent or guardian, to set up an interview.
+      3. After the interview, reply to tell us how it went, and mail a check for {fee} per student.
+
+      Make checks payable to: {check_payable_to}
+      Write each student's name on the check, and mail it to:
+      {post_mailing_address}
+
+      Please keep this information private, and use it only for Gem Boys State.
+
+      Thank you for supporting these students!
+
+      Gem Boys State
+      https://gemboysstate.org/for-posts/
+
   # THE QUESTIONS, grouped into sections. A section has a title and, if you
   # like, an intro: a line of instructions at the top. For each question:
   #   id:        a short name in lowercase_with_underscores. It connects the
@@ -809,7 +838,7 @@ application:
           type: checkbox
           required: true
         - id: parent_post_ok
-          label: "Gem Boys State may share my student's contact information with the American Legion Post that will interview them."
+          label: "Gem Boys State may share my student's name, school, and contact information, and my own contact information, with the American Legion Post that will interview them."
           column: "OK to share with Post"
           type: checkbox
           required: true

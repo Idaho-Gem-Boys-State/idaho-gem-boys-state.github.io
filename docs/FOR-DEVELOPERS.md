@@ -140,7 +140,12 @@ Apps Script ──reads──▶ https://gemboysstate.org/forms/config.json (bui
 
 The `payment` question type is special: its answer (`help` or `self`) picks the next steps and emails. `self_pay_when` decides whether families who pay themselves get the Zeffy link on approval (the default) or as soon as they apply. The site never handles a payment. Staff set the **Fee** column by hand when Zeffy shows one.
 
-**Not built yet:** introducing a student to their Post by email. The pieces are ready (the **Posts** tab with a contact for each Post, and **Suggest Posts by county**, which fills in **Assigned Post**), but it needs an accurate list of Posts first.
+### Sending students to Posts
+
+- **The tracker is read-only to the script.** `updatePostsFromTracker` copies its "Legion Posts" and "Schools" tabs, finding columns by title. Its ID is the Script Property `TRACKER_ID`, because this repo is public.
+- **`choosePost_`** picks a Post, or returns a note for staff. It reads the tracker's wording for ties ("also") and for Posts with no contacts ("nearest Post with contacts:"), so keep that wording in the tracker.
+- **`studentForPost_` decides what a Post is told.** A test fails if it reads any other column. The parent's consent is `parent_post_ok`, and nobody is sent without it.
+- **The wording** is `post_subject` and `post_body` in `site-details.yaml`. The website has to be published before the script can use it.
 
 ### Testing the forms
 

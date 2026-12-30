@@ -98,11 +98,15 @@ If something doesn't match, write down what you saw and when. Then open the scri
 
 ## Part 9. Posts
 
-1. On the **Posts** tab, add two made-up Posts in Ada County and one in Twin Falls County.
-2. Click **Boys State → Suggest Posts by county**.
+Do this after `SETUP.md`, step 9. **Never send a test email to a real Post.** You need a test applicant who wants help with the fee, with Status **Approved** and a date in **Approval email**.
 
-- [ ] The Twin Falls student gets the only Post in that county.
-- [ ] The Ada student's **Assigned Post** stays blank, with a note on the cell that lists both Ada Posts.
+- [ ] **Update:** click **Boys State → Update Posts from the tracker**. The Posts and Schools tabs fill in, and a message says how many were copied.
+- [ ] **Suggest:** give the test applicant the school "Meridian High School", clear their **Preferred Post** and **Assigned Post**, and click **Boys State → Suggest Posts**. Assigned Post becomes 113.
+- [ ] **A tie:** change the school to "Borah High School", clear Assigned Post, and suggest again. It stays blank, with a note listing two Boise Posts.
+- [ ] **The email:** on the **Posts** tab, add a made-up Post at the bottom: number 9999, any town, and your own email address. Set the test applicant's Assigned Post to 9999. Click **Boys State → Email Posts about their students**. **Check that the list shows only Post 9999,** then click Yes. The email has contact details only, Status becomes "Sent to Post", and **Post emailed** has today's date.
+- [ ] **Only once:** click it again. There's nobody to email.
+
+Delete Post 9999 afterward.
 
 ## Part 10. Birth certificates
 

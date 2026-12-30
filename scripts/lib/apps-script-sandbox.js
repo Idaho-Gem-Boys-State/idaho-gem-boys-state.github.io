@@ -165,11 +165,13 @@ const conditionalFormatBuilder = () => new Proxy({}, { get: (t, prop) => (prop =
  *   allowedAll  false = a permission was skipped on Google's permission screen
  *   drive       the files in Drive (id → name), the trash, and "stuck" files
  *               that Google refuses to delete
+ *   tracker     the separate Sheet that lists Posts and schools
+ *   reply       what the person types in a question box ("CANCEL" = Cancel)
  *   form        the Google Form's question titles and its saved responses
  */
 export function makeServices(siteConfig) {
 	const services = {
-		ss: new FakeSpreadsheet(), siteConfig,
+		ss: new FakeSpreadsheet(), tracker: new FakeSpreadsheet(), reply: "CANCEL", siteConfig,
 		sent: [], alerts: [], errors: [], dialogs: [], cache: new Map(), properties: new Map(),
 		mail: { quota: 100, broken: false }, answer: "YES", sheetOpen: true, allowedAll: true, siteDown: false,
 		triggers: [], drive: { files: new Map(), trash: new Map(), stuck: new Set() },
@@ -185,8 +187,9 @@ export function makeServices(siteConfig) {
 		return builder;
 	};
 	const ui = {
-		ButtonSet: { OK: "OK", YES_NO: "YES_NO" },
-		Button: { YES: "YES", NO: "NO" },
+		ButtonSet: { OK: "OK", YES_NO: "YES_NO", OK_CANCEL: "OK_CANCEL" },
+		Button: { YES: "YES", NO: "NO", OK: "OK", CANCEL: "CANCEL" },
+		prompt: () => ({ getSelectedButton: () => (services.reply === "CANCEL" ? "CANCEL" : "OK"), getResponseText: () => services.reply }),
 		alert: (...args) => { services.alerts.push(args.join(" | ")); return args[2] === "YES_NO" ? services.answer : "OK"; },
 		showModelessDialog: (page, title) => { services.dialogs.push({ html: page.html, title }); },
 		createMenu: (name) => { services.menu = { name, items: [] }; return ui.menu; },
@@ -203,7 +206,11 @@ export function makeServices(siteConfig) {
 		SpreadsheetApp: {
 			getActiveSpreadsheet: () => services.ss,
 			getActive: () => services.ss,
-			openById: () => services.ss,
+			openById(id) {
+				if (id === "test-tracker-id") return services.tracker;
+				assert.equal(id, services.ss.getId(), "that Sheet isn't shared with this account");
+				return services.ss;
+			},
 			flush() {},
 			getUi() {
 				if (!services.sheetOpen) throw new Error("Cannot call SpreadsheetApp.getUi() from this context.");
@@ -232,7 +239,7 @@ export function makeServices(siteConfig) {
 			getRemainingDailyQuota: () => services.mail.quota,
 			sendEmail(message, subject, body) {
 				if (typeof message === "string") message = { to: message, subject, body };
-				const people = message.cc ? 2 : 1;
+				const people = [message.to, message.cc].filter(Boolean).join(",").split(",").length;
 				if (services.mail.broken) throw new Error("Mail service is down");
 				if (services.mail.quota < people) throw new Error("Service invoked too many times for one day: email.");
 				services.mail.quota -= people;

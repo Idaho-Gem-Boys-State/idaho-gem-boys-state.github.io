@@ -46,6 +46,7 @@ const TAB = {
   matches: 'Match suggestions',
   inquiries: 'Sponsor inquiries',
   posts: 'Posts',
+  schools: 'Schools',
 };
 
 /** Dropdown choices in the staff columns. */
@@ -719,6 +720,8 @@ function setup() {
   const config = getSiteConfig_(true);
 
   const posts = prepareTab_(ss, TAB.posts, postColumns_(config));
+  prepareTab_(ss, TAB.schools, schoolColumns_()).sheet.getRange(1, 1)
+    .setNote('A copy from the tracker. Boys State → Update Posts from the tracker replaces it, so make changes there.');
   const postNumbers = posts.sheet.getRange(2, posts.map.post_number, posts.sheet.getMaxRows() - 1, 1);
   const applications = prepareTab_(ss, TAB.applications, applicationColumns_(config, postNumbers), { freezeColumns: 2 });
   const sponsorships = prepareTab_(ss, TAB.sponsorships, sponsorshipColumns_(), { freezeColumns: 1 });
@@ -728,7 +731,7 @@ function setup() {
   buildDashboard_(ss, applications.map, sponsorships.map, inquiries.map, config);
 
   // Put the tabs in a sensible order and remove the empty starter tab.
-  [TAB.dashboard, TAB.applications, TAB.sponsorships, TAB.matches, TAB.inquiries, TAB.posts].forEach(function (name, i) {
+  [TAB.dashboard, TAB.applications, TAB.sponsorships, TAB.matches, TAB.inquiries, TAB.posts, TAB.schools].forEach(function (name, i) {
     ss.setActiveSheet(ss.getSheetByName(name));
     ss.moveActiveSheet(i + 1);
   });
@@ -772,6 +775,7 @@ function applicationColumns_(config, postNumbers) {
     { key: 'approval_email', header: 'Approval email', width: 120, format: 'yyyy-mm-dd' },
     { key: 'sponsorship_id', header: 'Sponsorship ID', width: 120 },
     { key: 'sponsor_name', header: 'Sponsor name', width: 180 },
+    { key: 'post_emailed', header: 'Post emailed', width: 120, format: 'yyyy-mm-dd' },
   ]);
 }
 
@@ -818,6 +822,16 @@ function postColumns_(config) {
     { key: 'email', header: 'Email', width: 220, staff: true },
     { key: 'phone', header: 'Phone', width: 140, format: '@', staff: true },
     { key: 'notes', header: 'Notes', width: 240, wrap: true, staff: true },
+    { key: 'referrals', header: 'Use for referrals', width: 110, list: ['Yes', 'No'], staff: true },
+  ];
+}
+
+function schoolColumns_() {
+  return [
+    { key: 'school', header: 'School', width: 260 },
+    { key: 'city', header: 'City', width: 150 },
+    { key: 'county', header: 'County', width: 140 },
+    { key: 'nearest_post', header: 'Nearest Post', width: 480 },
   ];
 }
 
@@ -915,20 +929,26 @@ function buildDashboard_(ss, appMap, sponsorMap, inquiryMap, config) {
 
   // What needs doing, then applications by status (columns A–B)
   section(4, 1, 'To do');
-  rowsAt(5, 1, [
+  const toDo = [
     ['New applications to read', '=COUNTIF(' + app('status') + ',"New")'],
     ['Applications with a flag', '=COUNTIF(' + app('flags') + ',"?*")'],
     ['Approved, not emailed yet', '=COUNTIFS(' + app('status') + ',"Approved",' + app('approval_email') + ',"")'],
     ['Interviewed, fee still pending', '=COUNTIFS(' + app('status') + ',"Interviewed",' + app('fee') + ',"Pending")'],
+    ['Approved, needs an Assigned Post', '=COUNTIFS(' + app('status') + ',"Approved",' + app('payment_choice') + ',"' + PAYING.help + '",' +
+      app('fee') + ',"Pending",' + app('assigned_post') + ',"")'],
+    ['Sent to Post 10+ days ago, no interview yet', '=COUNTIFS(' + app('status') + ',"Sent to Post",' + app('fee') + ',"Pending",' +
+      app('post_emailed') + ',"<="&(TODAY()-10))'],
     // Counts from the tab BirthCertificates.gs keeps, which may not exist yet.
     ['Confirmed, birth certificate not verified', '=IFERROR(SUMPRODUCT((' + app('status') + '="Confirmed")*(COUNTIFS(' +
       'INDIRECT("\'Birth Certificates\'!A2:A"),' + app('applicant_id') + ',INDIRECT("\'Birth Certificates\'!D2:D"),"Verified")=0)),"Not set up")'],
-  ]);
-  section(10, 1, 'Applications by status');
-  rowsAt(11, 1, STATUS.application.map(function (s, i) {
-    return [s, '=COUNTIF(' + app('status') + ',A' + (11 + i) + ')'];
+  ];
+  rowsAt(5, 1, toDo);
+  const statusRow = 5 + toDo.length + 1;
+  section(statusRow - 1, 1, 'Applications by status');
+  rowsAt(statusRow, 1, STATUS.application.map(function (s, i) {
+    return [s, '=COUNTIF(' + app('status') + ',A' + (statusRow + i) + ')'];
   }));
-  const totalRow = 11 + STATUS.application.length;
+  const totalRow = statusRow + STATUS.application.length;
   rowsAt(totalRow, 1, [['All applications', '=COUNTA(' + app('applicant_id') + ')']]);
   sheet.getRange(totalRow, 1, 1, 2).setFontWeight('bold');
 
@@ -960,7 +980,7 @@ function buildDashboard_(ss, appMap, sponsorMap, inquiryMap, config) {
     return [s, '=COUNTIF(' + inquiryStatus + ',G' + (19 + i) + ')'];
   }));
 
-  [220, 80, 30, 150, 80, 30, 250, 100].forEach(function (width, i) { sheet.setColumnWidth(i + 1, width); });
+  [270, 80, 30, 150, 80, 30, 250, 100].forEach(function (width, i) { sheet.setColumnWidth(i + 1, width); });
 }
 
 // ----- Finding columns and reading or writing rows -----
@@ -983,6 +1003,11 @@ function requireTab_(name) {
   const sheet = getSpreadsheet_().getSheetByName(name);
   if (!sheet) throw new Error('There\'s no "' + name + '" tab. Run Boys State → Set up or repair this Sheet.');
   return sheet;
+}
+
+/** Stops with a clear message if a newer column hasn't been added yet. */
+function requireColumn_(map, key) {
+  if (!map[key]) throw new Error('A column is missing. Run Boys State → Set up or repair this Sheet, then try again.');
 }
 
 /** { key: column number } for every column the script manages on this tab. */
@@ -1102,7 +1127,10 @@ function onOpen() {
     .addItem('Email approved applicants', 'emailApprovedApplicants')
     .addItem('Send missing confirmations', 'sendMissingConfirmations')
     .addSeparator()
-    .addItem('Suggest Posts by county', 'suggestPostsByCounty')
+    .addItem('Update Posts from the tracker', 'updatePostsFromTracker')
+    .addItem('Suggest Posts', 'suggestPosts')
+    .addItem('Email Posts about their students', 'emailPostsAboutStudents')
+    .addSeparator()
     .addItem('Suggest sponsor matches', 'suggestSponsorMatches')
     .addItem('Assign selected match', 'assignSelectedMatch')
     .addSeparator()
@@ -1392,65 +1420,375 @@ function sendMissingConfirmations() {
       (left ? '\n\n' + left + ' couldn\'t be sent. If Google\'s daily email limit has been reached, try again tomorrow. Otherwise, check the email address.' : ''));
 }
 
-// ----- Suggest Posts by county -----
-// Works as soon as the Posts tab is filled in.
+// ----- Posts: copy the list from the tracker -----
+// Staff keep the list of Posts and schools in a separate tracker Sheet. Its
+// address is private, so it's saved in Script Properties, never in this file.
+// Nothing about a student is ever written to the tracker.
+
+const TRACKER = { property: 'TRACKER_ID', posts: 'Legion Posts', schools: 'Schools' };
 
 /**
- * Fills in "Assigned Post" where it's blank, for applicants who asked for help
- * with the fee: their preferred Post if it's listed, otherwise the only Post
- * in their county. When a county has several, it leaves a note listing them.
+ * Copies every Post, and each school's nearest Post, from the tracker. Posts
+ * are matched by number: the tracker's details replace what's here, new Posts
+ * are added, and the Notes column and any other Posts are left alone.
  */
-function suggestPostsByCounty() {
-  const posts = readRecords_(requireTab_(TAB.posts)).records.filter(function (p) { return String(p.post_number).trim() !== ''; });
-  if (!posts.length) {
-    notify_('The Posts tab is empty. Add each Post\'s number, town, and county first.');
+function updatePostsFromTracker() {
+  const postSheet = requireTab_(TAB.posts);
+  const schoolSheet = requireTab_(TAB.schools);
+  const tracker = openTracker_();
+  if (!tracker) return;
+  let posts;
+  let schools;
+  try {
+    posts = readTracker_(tracker, TRACKER.posts, {
+      name: 'post', town: 'town', county: 'county', commander: 'commander', other: 'other contact',
+      phone: 'phone', email: 'email', referrals: 'use for referrals',
+    });
+    schools = readTracker_(tracker, TRACKER.schools, {
+      school: 'school', city: 'city', county: 'county', nearest_post: 'nearest legion post',
+    });
+  } catch (err) {
+    notify_('Nothing was changed.\n\n' + err.message);
     return;
   }
+  const numbered = posts.filter(function (p) { return /\d+\s*$/.test(p.name); }).map(function (p) {
+    const commander = p.commander && p.commander.indexOf('(') === -1 ? p.commander + ' (Commander)' : p.commander;
+    return {
+      post_number: String(Number(p.name.match(/(\d+)\s*$/)[1])),
+      town: p.town, county: p.county, phone: p.phone, email: p.email, referrals: p.referrals,
+      contact_name: [commander, p.other].filter(Boolean).join('; '),
+    };
+  });
+  if (!numbered.length || !schools.length) {
+    notify_('Nothing was changed. The tracker\'s "' + (numbered.length ? TRACKER.schools : TRACKER.posts) + '" tab looks empty.');
+    return;
+  }
+
+  const current = readRecords_(postSheet);
+  requireColumn_(current.map, 'referrals');
+  const rowOf = {};
+  let lastRow = 1;
+  current.records.forEach(function (p) {
+    const number = postNumber_(p.post_number);
+    if (number && !rowOf[number]) rowOf[number] = p._row;
+    lastRow = Math.max(lastRow, p._row);
+  });
+  const inTracker = {};
+  let added = 0;
+  numbered.forEach(function (p) {
+    inTracker[p.post_number] = true;
+    if (rowOf[p.post_number]) return;
+    lastRow += 1;
+    rowOf[p.post_number] = lastRow;
+    added += 1;
+  });
+  Object.keys(numbered[0]).forEach(function (key) {
+    const range = postSheet.getRange(2, current.map[key], lastRow - 1, 1);
+    const values = range.getValues();
+    numbered.forEach(function (p) { values[rowOf[p.post_number] - 2][0] = escapeForSheet_(p[key]); });
+    range.setValues(values);
+  });
+
+  // The Schools tab is only a copy, so it's replaced each time.
+  const schoolMap = columnMap_(schoolSheet);
+  const oldRows = schoolSheet.getLastRow() - 1;
+  Object.keys(schools[0]).forEach(function (key) {
+    requireColumn_(schoolMap, key);
+    if (oldRows > 0) schoolSheet.getRange(2, schoolMap[key], oldRows, 1).clearContent();
+    schoolSheet.getRange(2, schoolMap[key], schools.length, 1).setValues(schools.map(function (s) { return [escapeForSheet_(s[key])]; }));
+  });
+
+  const useful = numbered.filter(takesReferrals_);
+  const noEmail = useful.filter(function (p) { return !postEmails_(p).length; });
+  const extra = Object.keys(rowOf).filter(function (number) { return !inTracker[number]; });
+  notify_(numbered.length + ' Posts (' + added + ' new) and ' + schools.length + ' schools copied from the tracker.\n\n' +
+    useful.length + ' Posts take referrals. ' + noEmail.length + ' of those have no email address' +
+    (noEmail.length ? ': ' + noEmail.map(describePost_).join(', ') : '') + '.' +
+    (extra.length ? '\n\nOn the Posts tab but not in the tracker, and left alone: Post ' + extra.join(', Post ') + '.' : '') +
+    '\n\nTo change a Post\'s details, edit the tracker and run this again.');
+}
+
+/** Opens the tracker, asking for its address the first time or if it won't open. */
+function openTracker_() {
+  const properties = PropertiesService.getScriptProperties();
+  const open = function (id) {
+    try { return id ? SpreadsheetApp.openById(id) : null; } catch (err) { return null; }
+  };
+  const saved = properties.getProperty(TRACKER.property);
+  const tracker = open(saved);
+  if (tracker) return tracker;
+
+  const ui = SpreadsheetApp.getUi();
+  const answer = ui.prompt('Connect the tracker of Posts and schools',
+    (saved ? 'The saved tracker won\'t open. ' : '') + 'Paste the tracker Sheet\'s web address. It has to be shared with the Google account you\'re using now.',
+    ui.ButtonSet.OK_CANCEL);
+  if (answer.getSelectedButton() !== ui.Button.OK) return null;
+  const match = String(answer.getResponseText()).match(/\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]+)/);
+  const found = match ? open(match[1]) : null;
+  if (!found) {
+    notify_('That tracker didn\'t open. Check that you pasted the whole address, and that the tracker is shared with this Google account as a Viewer.');
+    return null;
+  }
+  properties.setProperty(TRACKER.property, match[1]);
+  return found;
+}
+
+/** Rows of a tracker tab, with its columns found by how their titles begin. */
+function readTracker_(tracker, tabName, columns) {
+  const sheet = tracker.getSheetByName(tabName);
+  if (!sheet) throw new Error('The tracker has no "' + tabName + '" tab.');
+  const rows = sheet.getDataRange().getDisplayValues();
+  const titles = rows[0].map(function (t) { return t.trim().toLowerCase(); });
+  const at = {};
+  Object.keys(columns).forEach(function (key) {
+    at[key] = titles.indexOf(columns[key]);
+    if (at[key] === -1) at[key] = titles.findIndex(function (t) { return t.indexOf(columns[key]) === 0; });
+    if (at[key] === -1) throw new Error('The tracker\'s "' + tabName + '" tab has no "' + columns[key] + '" column.');
+  });
+  const first = Object.keys(columns)[0];
+  return rows.slice(1).map(function (row) {
+    const record = {};
+    Object.keys(at).forEach(function (key) { record[key] = row[at[key]].trim(); });
+    return record;
+  }).filter(function (record) { return record[first]; });
+}
+
+// ----- Posts: suggest one for each approved student -----
+
+/**
+ * Fills in "Assigned Post" where it's blank, for approved applicants who asked
+ * for help with the fee. When it can't tell which Post is right, it leaves the
+ * cell blank with a note listing the choices.
+ */
+function suggestPosts() {
+  const posts = readRecords_(requireTab_(TAB.posts)).records.filter(function (p) { return postNumber_(p.post_number); });
+  if (!posts.length) {
+    notify_('The Posts tab is empty. Choose Boys State → Update Posts from the tracker first.');
+    return;
+  }
+  const schools = readRecords_(requireTab_(TAB.schools)).records;
   const sheet = requireTab_(TAB.applications);
   const apps = readRecords_(sheet);
   let filled = 0;
   let needChoice = 0;
-  let noPost = 0;
-  apps.records.forEach(function (a) {
-    const skip = String(a.payment_choice).trim() === PAYING.self || ['Not selected', 'Withdrawn'].indexOf(String(a.status).trim()) !== -1;
-    if (!a.applicant_id || skip || String(a.assigned_post || '').trim()) return;
-    const choice = choosePost_(a, posts);
+  apps.records.filter(needsPost_).forEach(function (a) {
+    if (postNumber_(a.assigned_post)) return;
+    const choice = choosePost_(a, posts, schools);
     const cell = sheet.getRange(a._row, apps.map.assigned_post);
     if (choice.post) {
-      cell.setValue(String(choice.post.post_number)).setNote('');
+      cell.setValue(postNumber_(choice.post.post_number)).setNote('Suggested: ' + choice.why);
       filled += 1;
-    } else if (choice.options.length) {
-      cell.setNote('Posts in ' + a.county + ' County: ' + choice.options.map(describePost_).join('; ') + '. Pick one.');
-      needChoice += 1;
     } else {
-      cell.setNote('No Posts are listed for ' + (a.county ? a.county + ' County' : 'this address') + ' on the Posts tab.');
-      noPost += 1;
+      cell.setNote(choice.why);
+      needChoice += 1;
     }
   });
-  notify_(filled + ' filled in.\n' +
-    needChoice + ' need a choice: their county has several Posts (see the note on the cell).\n' +
-    noPost + ' have no Post listed for their county.');
+  notify_(filled || needChoice
+    ? filled + ' filled in. Check them, and change any that aren\'t right.\n' +
+      needChoice + ' need you to choose. The note on each blank Assigned Post cell says why.'
+    : 'Nobody needs a Post right now. This looks for applicants whose Status is "Approved", who asked for help with the fee, whose Fee is "Pending", and whose Assigned Post is blank.');
 }
 
-/** Which Post fits this applicant? */
-function choosePost_(applicant, posts) {
+/** Approved, asked for help, and still counting on a Post to pay. */
+function needsPost_(a) {
+  return Boolean(a.applicant_id) && String(a.status).trim() === 'Approved' &&
+    String(a.payment_choice).trim() === PAYING.help && ['', 'Pending'].indexOf(String(a.fee).trim()) !== -1;
+}
+
+/**
+ * Which Post fits this applicant? Tries the Post they named, then their
+ * school's nearest Post, then the only Post in their town, then the only one
+ * in their county. Returns { post, why }, with no post if staff should choose.
+ */
+function choosePost_(applicant, allPosts, schools) {
+  const posts = allPosts.filter(takesReferrals_);
+  const reachable = function (p) { return postEmails_(p).length > 0; };
+  const list = function (options) {
+    return options.map(function (p) { return describePost_(p) + (reachable(p) ? '' : ', no email'); }).join('; ');
+  };
+  // A Post without an email address is left for staff, who may want to phone it.
+  const settle = function (post, why) {
+    return reachable(post) ? { post: post, why: why } : { post: null, why: why + ' It has no email address, so phone them or pick another Post.' };
+  };
+
   const wanted = String(applicant.preferred_post || '').trim();
   if (wanted) {
     const number = postNumber_(wanted);
-    if (number) {
-      const byNumber = posts.filter(function (p) { return postNumber_(p.post_number) === number; });
-      if (byNumber.length === 1) return { post: byNumber[0], options: byNumber };
-    }
-    const wantedText = normalizeTown_(wanted);
-    const byTown = posts.filter(function (p) {
+    const wantedText = ' ' + normalizeTown_(wanted) + ' ';
+    const named = posts.filter(function (p) {
       const town = normalizeTown_(p.town);
-      return town && (' ' + wantedText + ' ').indexOf(' ' + town + ' ') >= 0;
+      return number ? postNumber_(p.post_number) === number : town && wantedText.indexOf(' ' + town + ' ') !== -1;
     });
-    if (byTown.length === 1) return { post: byTown[0], options: byTown };
+    if (named.length === 1) return settle(named[0], 'they asked for ' + describePost_(named[0]) + '.');
   }
+
+  const school = findSchool_(applicant, schools);
+  if (school) {
+    // Like "Boise Post 136 (~4 mi); also Boise Post 2 (same distance)", or
+    // "... No contacts on file for it; nearest Post with contacts: ..."
+    const parts = String(school.nearest_post).split(/nearest Post with contacts:/i);
+    const find = function (text) {
+      return (String(text || '').match(/\bPost \d+/g) || []).map(function (name) {
+        return posts.filter(function (p) { return postNumber_(p.post_number) === postNumber_(name); })[0];
+      }).filter(Boolean);
+    };
+    const nearest = find(parts[0]);
+    const withEmail = nearest.filter(reachable);
+    if (withEmail.length === 1) return { post: withEmail[0], why: describePost_(withEmail[0]) + ' is the nearest Post to ' + school.school + '.' };
+    const options = withEmail.length ? withEmail : nearest.concat(find(parts[1]));
+    if (options.length) {
+      return { post: null, why: (withEmail.length ? 'These Posts are equally near ' + school.school : 'The nearest Post to ' + school.school + ' has no email address. Choices') + ': ' + list(options) + '. Pick one.' };
+    }
+  }
+
+  const town = normalizeTown_(applicant.city);
+  const inTown = town ? posts.filter(function (p) { return normalizeTown_(p.town) === town; }) : [];
+  if (inTown.length === 1) return settle(inTown[0], describePost_(inTown[0]) + ' is the only Post in ' + applicant.city + '.');
   const county = normalizeCounty_(applicant.county);
   const inCounty = county ? posts.filter(function (p) { return normalizeCounty_(p.county) === county; }) : [];
-  return { post: inCounty.length === 1 ? inCounty[0] : null, options: inCounty };
+  if (inCounty.length === 1) return settle(inCounty[0], describePost_(inCounty[0]) + ' is the only Post in ' + applicant.county + ' County.');
+  const options = inTown.length ? inTown : inCounty;
+  const unknown = school ? '' : 'Their school isn\'t in the tracker. ';
+  return { post: null, why: unknown + (options.length
+    ? 'Posts in ' + (inTown.length ? applicant.city : applicant.county + ' County') + ': ' + list(options) + '. Pick one.'
+    : 'No Posts are listed for ' + (county ? applicant.county + ' County' : 'this address') + '. Pick the nearest one.') };
+}
+
+/**
+ * The applicant's school on the Schools tab. Some names there end with a town,
+ * like "Timberline High School (Boise)". If two schools share a name, the
+ * applicant's county decides, and if that doesn't settle it, neither is used.
+ */
+function findSchool_(applicant, schools) {
+  const simple = function (name) { return normalizeSchool_(name).replace(/\b(jr|junior)\b/g, ' ').replace(/\s+/g, ' ').trim(); };
+  const wanted = simple(applicant.high_school);
+  if (!wanted) return null;
+  const same = schools.filter(function (s) {
+    return simple(s.school) === wanted || simple(String(s.school).replace(/\(.*$/, '')) === wanted;
+  });
+  if (same.length < 2) return same[0] || null;
+  const near = same.filter(function (s) { return normalizeCounty_(s.county) === normalizeCounty_(applicant.county); });
+  return near.length === 1 ? near[0] : null;
+}
+
+function takesReferrals_(post) {
+  return String(post.referrals || '').trim().toLowerCase() !== 'no';
+}
+
+/** Every address in a Post's Email cell, like "a@x.com; b@y.com (Post)". */
+function postEmails_(post) {
+  const seen = {};
+  return String(post.email || '').split(/[\s;,]+/).filter(function (address) {
+    const key = address.toLowerCase();
+    if (!EMAIL_PATTERN.test(address) || seen[key]) return false;
+    seen[key] = true;
+    return true;
+  });
+}
+
+// ----- Posts: email them about their students -----
+
+/**
+ * Emails each Post about the approved students assigned to it, all in one
+ * message. Asks first. Then each student's Status becomes "Sent to Post" and
+ * "Post emailed" gets the date, so nobody is sent twice. The email has contact
+ * details only: never health answers, birth dates, or essays.
+ */
+function emailPostsAboutStudents() {
+  const ui = SpreadsheetApp.getUi();
+  const config = getSiteConfig_(true);
+  const templates = config.application.emails;
+  if (!templates.post_subject || !templates.post_body) {
+    notify_('The website doesn\'t have the wording for this email yet. Publish the newest version of the website, then try again.');
+    return;
+  }
+  const sheet = requireTab_(TAB.applications);
+  const data = readRecords_(sheet);
+  requireColumn_(data.map, 'post_emailed');
+  const posts = {};
+  readRecords_(requireTab_(TAB.posts)).records.forEach(function (p) {
+    const number = postNumber_(p.post_number);
+    if (number && !posts[number]) posts[number] = p;
+  });
+
+  const blocked = [];
+  const groups = {};
+  data.records.filter(function (a) { return needsPost_(a) && !a.post_emailed; }).forEach(function (a) {
+    const number = postNumber_(a.assigned_post);
+    const post = posts[number];
+    let problem = '';
+    if (String(a.parent_post_ok).trim() !== 'Yes') problem = 'their parent hasn\'t agreed to share their information with a Post';
+    else if (!number) problem = 'no Assigned Post yet';
+    else if (!post) problem = 'Post ' + number + ' isn\'t on the Posts tab';
+    else if (!takesReferrals_(post)) problem = describePost_(post) + ' doesn\'t take referrals';
+    else if (!postEmails_(post).length) problem = describePost_(post) + ' has no email address';
+    else if (!a.approval_email) problem = 'email the family first (Email approved applicants)';
+    if (problem) {
+      blocked.push('• ' + a.applicant_id + ' ' + applicantName_(a) + ': ' + problem);
+      return;
+    }
+    if (!groups[number]) groups[number] = { post: post, to: postEmails_(post), students: [] };
+    groups[number].students.push(a);
+  });
+  const more = function (lines) { return lines.slice(0, 15).join('\n') + (lines.length > 15 ? '\n…and ' + (lines.length - 15) + ' more' : ''); };
+  const blockedText = blocked.length ? '\n\nCan\'t be sent yet:\n' + more(blocked) : '';
+
+  // Google counts every address toward the daily limit.
+  const ready = Object.keys(groups).map(function (number) { return groups[number]; });
+  let room = MailApp.getRemainingDailyQuota();
+  const today = ready.filter(function (g) {
+    if (g.to.length > room) return false;
+    room -= g.to.length;
+    return true;
+  });
+  if (!today.length) {
+    ui.alert('Gem Boys State', (ready.length
+      ? 'Google\'s daily email limit has been reached. Please try again tomorrow.'
+      : 'There are no Posts to email. This looks for approved students with an Assigned Post who asked for help with the fee.') + blockedText, ui.ButtonSet.OK);
+    return;
+  }
+  let question = more(today.map(function (g) { return '• ' + describePost_(g.post) + ', ' + g.to.join(', ') + ': ' + g.students.map(applicantName_).join(', '); }));
+  if (today.length < ready.length) question += '\n\nGoogle\'s daily email limit leaves out ' + (ready.length - today.length) + ' more. Run this again tomorrow.';
+  question += '\n\nEach email has the student\'s name, school, phone, and email, and their parent\'s. It comes from the Google account you\'re signed in to now. Replies go to ' + config.program_email + '.';
+  if (ui.alert(today.length === 1 ? 'Email this Post?' : 'Email these ' + today.length + ' Posts?', question + blockedText, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+
+  let sent = 0;
+  const failed = [];
+  today.forEach(function (g) {
+    try {
+      const tokens = { post_name: describePost_(g.post), students: g.students.map(studentForPost_).join('\n\n') };
+      MailApp.sendEmail({
+        to: g.to.join(','),
+        subject: fillTemplate_(templates.post_subject, tokens),
+        body: fillTemplate_(templates.post_body, tokens),
+        name: config.program_name || 'Gem Boys State',
+        replyTo: config.program_email,
+      });
+    } catch (err) {
+      failed.push('• ' + describePost_(g.post) + ': ' + err.message);
+      return;
+    }
+    sent += 1;
+    g.students.forEach(function (a) {
+      sheet.getRange(a._row, data.map.post_emailed).setValue(new Date());
+      sheet.getRange(a._row, data.map.status).setValue('Sent to Post');
+    });
+  });
+  ui.alert('Gem Boys State', sent + (sent === 1 ? ' Post' : ' Posts') + ' emailed.' +
+    (failed.length ? '\n\nNot sent:\n' + more(failed) : ''), ui.ButtonSet.OK);
+}
+
+/** What a Post is told about one student. Add nothing private here. */
+function studentForPost_(a) {
+  return [
+    applicantName_(a) + ' (' + a.applicant_id + ')',
+    '  School: ' + a.high_school,
+    '  Phone: ' + a.phone,
+    '  Email: ' + a.email,
+    '  Parent or guardian: ' + a.parent_name,
+    '  Their phone: ' + a.parent_phone,
+    '  Their email: ' + a.parent_email,
+  ].join('\n');
 }
 
 // ----- Suggest sponsor matches -----
@@ -1714,6 +2052,7 @@ function checkWebsiteConnection() {
       'When families reply to an email, it goes to ' + config.program_email + '.\n' +
       'The link for families to pay the fee is ' + (config.payment_url ? 'set up' : 'not set up yet') + '.\n' +
       'The link to the birth certificate form is ' + (certificateLink_() ? 'set up' : 'not set up yet') + '.\n' +
+      'The tracker of Posts and schools is ' + (PropertiesService.getScriptProperties().getProperty(TRACKER.property) ? 'connected' : 'not connected yet') + '.\n' +
       'Emails go out from this Google account. It can email ' + MailApp.getRemainingDailyQuota() + ' more people today.');
   } catch (err) {
     notify_('Couldn\'t reach the website.\n\n' + err.message);

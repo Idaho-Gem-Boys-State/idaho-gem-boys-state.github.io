@@ -132,7 +132,7 @@ test("columns are in order: Status first, then the questions, then staff columns
 	assert.deepEqual(Array.from(titles(services.ss.getSheetByName("Applications"))), [
 		"Status", "Applicant ID", "Submitted", "Flags", "Fee",
 		...config.application.questions.map((q) => q.column),
-		"Reviewer", "Notes", "Assigned Post", "Interview date", "Approval email", "Sponsorship ID", "Sponsor name",
+		"Reviewer", "Notes", "Assigned Post", "Interview date", "Approval email", "Sponsorship ID", "Sponsor name", "Post emailed",
 	]);
 });
 
@@ -450,11 +450,11 @@ test("setup builds every tab in order, with labeled columns and Dashboard formul
 	const { g, services, config } = freshScript();
 	g.setup();
 	assert.deepEqual(services.ss.getSheets().map((s) => s.name),
-		["Dashboard", "Applications", "Sponsorships", "Match suggestions", "Sponsor inquiries", "Posts"]);
+		["Dashboard", "Applications", "Sponsorships", "Match suggestions", "Sponsor inquiries", "Posts", "Schools"]);
 	const apps = services.ss.getSheetByName("Applications");
 	const map = { ...g.columnMap_(apps) };
 	assert.equal(map.status, 1);
-	assert.equal(Object.keys(map).length, config.application.questions.length + 12);
+	assert.equal(Object.keys(map).length, config.application.questions.length + 13);
 	assert.equal(apps.formats.get(map.zip), "@", "ZIP codes are plain text");
 	assert.ok([...apps.validations.values()].every((rule) => !rule.strict), "dropdowns never refuse an application");
 	assert.deepEqual(apps.validations.get(map.status).list,
@@ -462,7 +462,7 @@ test("setup builds every tab in order, with labeled columns and Dashboard formul
 
 	const dash = services.ss.getSheetByName("Dashboard");
 	const letter = colLetter(map.status);
-	assert.equal(dash.get(11, 2), `=COUNTIF('Applications'!${letter}2:${letter},A11)`);
+	assert.equal(dash.get(13, 2), `=COUNTIF('Applications'!${letter}2:${letter},A13)`);
 	assert.equal(dash.get(5, 4), "Ada");
 	assert.equal(dash.get(16, 7), "Sponsored spots still open");
 	assert.deepEqual([dash.get(14, 7), dash.get(15, 7)], ["Delegates these can cover", "Delegates matched to a sponsor"]);
@@ -614,7 +614,7 @@ test("no approval email goes out without a yes, a payment link, or room under th
 });
 
 // ---------------------------------------------------------------------------
-// Matching sponsors, assigning, and Post suggestions
+// Matching and assigning sponsors
 // ---------------------------------------------------------------------------
 
 function seededSheet() {
@@ -695,23 +695,172 @@ test("assigning a match shows the sponsor's name on the applicant, and the deleg
 	assert.match(g.applyAssignments_([{ applicant_id: id(5), sponsorship_id: sid(1) }], ...index())[0].reason, /Post may still pay/);
 });
 
-test("Post suggestions use the preferred Post, or the only Post in the county", () => {
-	const { g, services, apps, am } = seededSheet();
+// ---------------------------------------------------------------------------
+// Posts: the tracker, suggestions, and emails
+// ---------------------------------------------------------------------------
+
+const TRACKER_ADDRESS = "https://docs.google.com/spreadsheets/d/test-tracker-id/edit?gid=1#gid=1";
+const TRACKER_POSTS = [
+	["Boise Post 2", "Boise", "Ada", "Pat Commander", "Lee Helper (Adjutant)", "Cmdr 208-555-0101", "two@example.com; adj2@example.com; TWO@example.com (Post)", "Yes"],
+	["Boise Post 136", "Boise", "Ada", "", "", "", "p136@example.com", "Yes"],
+	["Meridian Post 113", "Meridian", "Ada", "", "", "", "p113@example.com", "Yes"],
+	["Twin Falls Post 7", "Twin Falls", "Twin Falls", "", "", "", "seven@example.com", "Yes"],
+	["Clark Fork Post 146", "Clark Fork", "Bonner", "", "", "", "", "Yes"],
+	["Sandpoint Post 15", "Sandpoint", "Bonner", "", "", "", "p15@example.com", "Yes"],
+	["Weiser Post 42", "Weiser", "Washington", "", "", "", "p42@example.com", "No"],
+	["Rigby Post 20", "Rigby", "Jefferson", "", "", "", "p20@example.com", "Yes"],
+];
+const TRACKER_SCHOOLS = [
+	["Boise High School", "Boise", "Ada", "Boise Post 136 (~4 mi); also Boise Post 2 (same distance)"],
+	["Meridian High School", "Meridian", "Ada", "Meridian Post 113 (in town)"],
+	["Clark Fork Jr/Sr High School", "Clark Fork", "Bonner", "Clark Fork Post 146 (in town). No contacts on file for it; nearest Post with contacts: Sandpoint Post 15 (~20 mi)"],
+	["Timberline High School (Boise)", "Boise", "Ada", "Boise Post 2 (~3 mi)"],
+	["Timberline High School (Weippe)", "Weippe", "Clearwater", "Twin Falls Post 7 (~99 mi)"],
+];
+
+/** Eight approved students who asked for help, with the tracker connected. */
+function postSheet() {
+	const ctx = freshScript();
+	const { g, services, config } = ctx;
+	g.setup();
+	const tab = (name, rows) => {
+		const sheet = services.tracker.insertSheet(name);
+		rows.forEach((row, r) => row.forEach((value, c) => sheet.set(r + 1, c + 1, value)));
+	};
+	tab("Legion Posts", [["Post", "Town", "County", "Commander", "Other contact", "Phone", "Email", "Use for referrals"], ...TRACKER_POSTS]);
+	tab("Schools", [["School", "City", "County", "Nearest Legion post (straight-line distance)"], ...TRACKER_SCHOOLS]);
+	const add = (extra) => { const saved = post(g, goodApplication(config, { preferred_post: "", ...extra, email: `s${submissions}@example.com`, parent_email: `parent${submissions}@example.com` })); assert.equal(saved.ok, true, JSON.stringify(saved)); };
+	add({ first_name: "Tie", high_school: "Boise High" });
+	add({ first_name: "Near", high_school: "Meridian HS" });
+	add({ first_name: "Noemail", high_school: "Clark Fork High School", city: "Clark Fork", county: "Bonner" });
+	add({ first_name: "Twin", high_school: "Timberline High School", city: "Boise", county: "Ada" });
+	add({ first_name: "Named", high_school: "Meridian HS", preferred_post: "Post 7, Twin Falls" });
+	add({ first_name: "County", high_school: "Homeschool", city: "Ririe", county: "Jefferson" });
+	add({ first_name: "Closed", high_school: "Weiser High", city: "Weiser", county: "Washington", preferred_post: "42" });
+	add({ first_name: "Self", high_school: "Meridian HS", payment_choice: "self" });
+	const apps = services.ss.getSheetByName("Applications");
+	const map = g.columnMap_(apps);
+	for (let row = 2; row <= 9; row++) { apps.set(row, map.status, "Approved"); apps.set(row, map.approval_email, new Date()); }
+	const byName = () => Object.fromEntries(applications(g).map((a) => [a.first_name, a]));
+	services.sent.length = 0;
+	services.reply = TRACKER_ADDRESS;
+	return { ...ctx, apps, map, byName };
+}
+
+test("Posts and schools are copied from the tracker, keeping staff notes and never writing to it", () => {
+	const { g, services } = postSheet();
+	const before = JSON.stringify(services.tracker.sheets.map((s) => [...s.cells]));
+	g.updatePostsFromTracker();
+	assert.match(services.alerts.at(-1), /8 Posts \(8 new\) and 5 schools copied[^]*7 Posts take referrals\. 1 of those have no email address: Post 146/);
+	assert.equal(services.properties.get("TRACKER_ID"), "test-tracker-id");
 	const posts = services.ss.getSheetByName("Posts");
-	g.suggestPostsByCounty();
+	const map = g.columnMap_(posts);
+	assert.equal(posts.get(2, map.contact_name), "Pat Commander (Commander); Lee Helper (Adjutant)");
+	posts.set(2, map.notes, "Call after 5");
+	posts.set(10, map.post_number, 999);
+	posts.set(10, map.town, "Handmade");
+	services.tracker.getSheetByName("Legion Posts").set(2, 7, "new@example.com");
+	services.tracker.getSheetByName("Legion Posts").appendRow(["Kuna Post 142", "Kuna", "Ada", "", "", "", "k@example.com", "Yes"]);
+	services.tracker.getSheetByName("Schools").deleteRow(6);
+	services.reply = "";
+	g.updatePostsFromTracker(); // the address isn't asked for again
+	assert.match(services.alerts.at(-1), /9 Posts \(1 new\) and 4 schools[^]*left alone: Post 999/);
+	assert.equal(posts.get(2, map.email), "new@example.com");
+	assert.equal(posts.get(2, map.notes), "Call after 5");
+	assert.equal(posts.get(10, map.town), "Handmade");
+	assert.equal(posts.get(11, map.post_number), "142");
+	assert.equal(rowsOf(g, "Schools").length, 4);
+	assert.doesNotMatch(JSON.stringify(services.tracker.sheets.map((s) => [...s.cells])) + before, /Lee"|GBS\d/);
+});
+
+test("a tracker that's missing, unshared, or changed leaves the Posts tab as it was", () => {
+	const { g, services } = postSheet();
+	services.reply = "CANCEL";
+	g.updatePostsFromTracker();
+	services.reply = "https://docs.google.com/spreadsheets/d/someone-elses/edit";
+	g.updatePostsFromTracker();
+	assert.match(services.alerts.at(-1), /didn't open/);
+	assert.equal(services.properties.has("TRACKER_ID"), false);
+	services.reply = TRACKER_ADDRESS;
+	services.tracker.getSheetByName("Legion Posts").set(1, 7, "Contact");
+	g.updatePostsFromTracker();
+	assert.match(services.alerts.at(-1), /Nothing was changed\.\n\n.*no "email" column/);
+	assert.equal(rowsOf(g, "Posts").length, 0);
+});
+
+test("each approved student gets the right Post, or a note saying why staff should choose", () => {
+	const { g, services, apps, map, byName } = postSheet();
+	g.suggestPosts();
 	assert.match(services.alerts.at(-1), /Posts tab is empty/);
-	const pm = g.columnMap_(posts);
-	[["2", "Boise", "Ada"], ["21", "Meridian", "Ada"], ["7", "Twin Falls", "Twin Falls"]].forEach(([n, town, county], i) => {
-		posts.set(i + 2, pm.post_number, n); posts.set(i + 2, pm.town, town); posts.set(i + 2, pm.county, county);
-	});
-	apps.set(3, am.preferred_post, "Post 21 Meridian");
-	g.suggestPostsByCounty();
-	assert.equal(apps.get(2, am.assigned_post), "", "Ada has two Posts and no preference: left for staff");
-	assert.match(apps.getRange(2, am.assigned_post).getNote(), /Post 2 \(Boise\); Post 21 \(Meridian\)/);
-	assert.equal(apps.get(3, am.assigned_post), "21");
-	assert.equal(apps.get(4, am.assigned_post), "7");
-	assert.match(apps.getRange(5, am.assigned_post).getNote(), /No Posts are listed for Jefferson County/);
-	assert.equal(apps.getRange(7, am.assigned_post).getNote(), "", "families paying the fee don't need a Post");
+	g.updatePostsFromTracker();
+	apps.set(3, map.status, "New");
+	g.suggestPosts();
+	assert.equal(byName().Near.assigned_post, "", "only approved students");
+	apps.set(3, map.status, "Approved");
+	g.suggestPosts();
+	const got = byName();
+	const note = (row) => apps.getRange(row, map.assigned_post).getNote();
+	assert.deepEqual(Object.values(got).map((a) => a.assigned_post), ["", "113", "", "2", "7", "20", "", ""]);
+	assert.match(note(2), /equally near Boise High School: Post 136 \(Boise\); Post 2 \(Boise\)/);
+	assert.match(note(4), /no email address\. Choices: Post 146 \(Clark Fork\), no email; Post 15 \(Sandpoint\)/);
+	assert.match(note(7), /only Post in Jefferson County/);
+	assert.match(note(8), /No Posts are listed for Washington County/, "a Post that doesn't take referrals is never suggested");
+	assert.equal(note(9), "", "families paying the fee don't need a Post");
+	apps.set(3, map.assigned_post, "136");
+	g.suggestPosts();
+	assert.equal(byName().Near.assigned_post, "136", "a Post staff chose is never changed");
+});
+
+test("each Post is emailed once about its students, with contact details only", () => {
+	const { g, services, config, apps, map, byName } = postSheet();
+	g.updatePostsFromTracker();
+	g.suggestPosts();
+	apps.set(2, map.assigned_post, "2");
+	services.answer = "NO";
+	g.emailPostsAboutStudents();
+	assert.equal(services.sent.length, 0, "nothing goes out without a yes");
+	services.answer = "YES";
+	g.emailPostsAboutStudents();
+	assert.match(services.alerts.at(-2), /Email these 4 Posts\?[^]*Noemail Lee: no Assigned Post yet/);
+	assert.equal(services.sent.length, 4);
+	const boise = services.sent.find((m) => m.to.startsWith("two@"));
+	assert.equal(boise.to, "two@example.com,adj2@example.com", "every address on file, once each");
+	assert.equal(boise.replyTo, config.program_email);
+	assert.match(boise.body, /Tie Lee[^]*Twin Lee[^]*Jordan Lee[^]*parent\d+@example\.com/);
+	assert.match(boise.body, /payable to: American Legion Gem Boys State Inc[^]*901 W Warren/);
+	assert.doesNotMatch(boise.body, /Near Lee|Named Lee/, "a Post only hears about its own students");
+	const allowed = ["first_name", "last_name", "applicant_id", "high_school", "phone", "email", "parent_name", "parent_phone", "parent_email"];
+	assert.deepEqual([...new Set(g.studentForPost_.toString().match(/a\.(\w+)/g).map((m) => m.slice(2)))].filter((key) => !allowed.includes(key)), []);
+	services.sent.forEach((m) => assert.doesNotMatch(m.body + m.subject, /\{\w+\}|word\d|2009|birth|undefined/i));
+	assert.equal(byName().Tie.status, "Sent to Post");
+	assert.ok(isDate(byName().Tie.post_emailed));
+	assert.equal(byName().Self.status, "Approved");
+	g.emailPostsAboutStudents();
+	assert.equal(services.sent.length, 4, "nobody is sent twice");
+});
+
+test("a student isn't sent to a Post without consent, an approval email, or a Post that can be emailed", () => {
+	const { g, services, apps, map, byName } = postSheet();
+	g.updatePostsFromTracker();
+	for (let row = 2; row <= 8; row++) apps.set(row, map.assigned_post, "7");
+	apps.set(2, map.parent_post_ok, "");
+	apps.set(3, map.approval_email, "");
+	apps.set(4, map.assigned_post, "146");
+	apps.set(5, map.assigned_post, "42");
+	apps.set(6, map.assigned_post, "500");
+	apps.set(7, map.fee, "Needs sponsor");
+	services.mail.broken = true;
+	g.emailPostsAboutStudents();
+	const asked = services.alerts.at(-2);
+	for (const why of [/Tie Lee: their parent hasn't agreed/, /Near Lee: email the family first/, /Noemail Lee: .*no email address/, /Twin Lee: .*doesn't take referrals/, /Named Lee: Post 500 isn't on/]) assert.match(asked, why);
+	assert.doesNotMatch(asked, /County Lee/, "already looking for a sponsor");
+	assert.match(services.alerts.at(-1), /0 Posts emailed[^]*Post 7/);
+	assert.equal(byName().Closed.status, "Approved", "a failed email changes nothing");
+	services.mail.broken = false;
+	services.mail.quota = 0;
+	g.emailPostsAboutStudents();
+	assert.match(services.alerts.at(-1), /daily email limit/);
+	assert.equal(services.sent.length, 0);
 });
 
 // ---------------------------------------------------------------------------
@@ -796,7 +945,7 @@ test("setting up or repairing the Sheet leaves the Birth Certificates tab alone"
 	assert.equal(JSON.stringify([...tab.cells]), before);
 	assert.equal(services.ss.getSheets().at(-1), tab);
 	assert.deepEqual(tab.validations.get(8).list, ["Good", "Needs new copy"]);
-	assert.match(services.ss.getSheetByName("Dashboard").get(9, 2), /Birth Certificates'!D2:D"\),"Verified"/);
+	assert.match(services.ss.getSheetByName("Dashboard").get(11, 2), /Birth Certificates'!D2:D"\),"Verified"/);
 });
 
 test("a good upload is checked, then deleted for good, and only the result is kept", () => {
