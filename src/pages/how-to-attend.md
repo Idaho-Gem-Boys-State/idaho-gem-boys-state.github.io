@@ -43,6 +43,8 @@ Families may choose to pay the fee themselves, so that money can go to another s
 {% endcard %}
 {% endcards %}
 
+{% if site.session.fee_due_text %}Either way, the fee is due by **{{ site.session.fee_due_text }}**. {% endif %}{{ site.session.refund_sentence }}
+
 Uniform shirts and three meals a day are provided. Delegates bring money for lunch on the two days at the Idaho State Capitol.
 
 ## For parents

@@ -70,7 +70,7 @@ In `site-details.yaml`, **section 3 (The next session)**:
 
 - [ ] `year`: the session's year, for example `2028`
 - [ ] `number`: which session it is (2026 was the 82nd, so 2028 is the 84th)
-- [ ] `start_date`, `end_date`, `application_deadline`, `refund_deadline`
+- [ ] `start_date`, `end_date`, `application_deadline`, `interview_deadline`, `fee_deadline`, `refund_deadline`
 - [ ] `capacity`: the most delegates who can attend
 - [ ] `capacity_reached`: set back to `false`
 - [ ] `dates_announced`: change to `true`. The countdown on the home page starts once `application_deadline` is filled in too.

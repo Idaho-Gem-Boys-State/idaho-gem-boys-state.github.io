@@ -13,8 +13,8 @@ cta: false
 {% steps %}
 1. **Students apply online.** Share our [Apply page](/apply/) with juniors, families, and school counselors in your area.
 2. **We refer approved applicants to you.** Gem Boys State staff review every application and refer approved applicants to their local Post.
-3. **Your Post interviews each applicant it's covering.**
-4. **Your Post pays the fee by check.** Mail a check for {{ site.cost.text }} per delegate (address below). If your Post can't cover a delegate, let us know as soon as you can, so we can look for a sponsor. That delegate won't need an interview.
+3. **Your Post interviews each applicant it's covering.**{% if site.session.interview_text %} Please finish interviews and tell us who you're covering by **{{ site.session.interview_text }}**.{% endif %}
+4. **Your Post pays the fee by check.** Mail a check for {{ site.cost.text }} per delegate (address below){% if site.session.fee_due_text %}, so it reaches us by **{{ site.session.fee_due_text }}**{% endif %}. If your Post can't cover a delegate, let us know as soon as you can, so we can look for a sponsor. That delegate won't need an interview.
 5. **The delegate is confirmed.**
 {% endsteps %}
 
