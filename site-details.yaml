@@ -265,7 +265,7 @@ online:
   # The Google Apps Script web app address that saves the forms to the
   # Google Sheet. It starts with https://script.google.com/macros/s/
   # and ends with /exec. (SETUP.md, step 4.)
-  apps_script_url: "https://script.google.com/macros/s/AKfycbxy1UiUAWdAEEmgEzMfzbhgrPr9_Rtz92kDeHypi7C_zykNbk4hZXLu8yTMxLmuFf_c/exec"
+  apps_script_url: "https://script.google.com/macros/s/AKfycbz9Sf633NWS15Ejdlxfb_rnFNYpwcbCwsKdd1wcsJBFWO0AlAgqrSEUoc01hFjIawvUqg/exec"
 
   # SPONSORS: the Zeffy giving form's embed address, from Zeffy's
   # "Share → Embed" option. (SETUP.md, step 7.)
