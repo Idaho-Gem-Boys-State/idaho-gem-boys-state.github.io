@@ -296,6 +296,7 @@ Everything happens in the Google Sheet, using the **Status** column and the **Bo
 | The fee is paid | Set **Fee** to who paid it | Confirmed |
 
 - **Families paying the fee themselves** skip the interview. Their approval email has the payment link. When the payment shows up in Zeffy, set **Fee** to "Paid by family" and Status to "Confirmed".
+- **Online payments** are off until `zeffy_live` is `true` in section 14 of `site-details.yaml` (`SETUP.md`, "Turning Zeffy on"). After that, Posts can pay online too. Nothing is marked paid by itself, so check Zeffy for new payments and update the Sheet by hand.
 - **Matching students with Posts:** this is only for approved students who asked for help with the fee. **Suggest Posts** tries the Post they named, then their school's nearest Post, then the only Post in their town or county. If it can't tell, or the Post has no email address, it leaves **Assigned Post** blank with a note. It never changes a Post you chose.
 - **What a Post is told:** the student's name, Applicant ID, school, phone, and email, and their parent's name, phone, and email. Never health answers, birth dates, or essays. Email the family first: the script won't email a Post until **Approval email** has a date.
 - **A Post that hasn't answered:** the Dashboard counts students sent to a Post 10 or more days ago with no interview yet. Phone the Post. To try a different one, change **Assigned Post**, clear **Post emailed**, set Status back to "Approved", and email Posts again.

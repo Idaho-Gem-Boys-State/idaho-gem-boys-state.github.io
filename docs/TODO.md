@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-30 by `npm run todo`. 14 items.
+Generated 2026-12-30 by `npm run todo`. 13 items.
 
 ## Notes in site-details.yaml
 
@@ -10,9 +10,8 @@ These don't appear on the website, but the information is still missing.
 - **Line 96:** Add the check-in address once it's set.
 - **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
 - **Line 180:** Add the official Instagram address.
-- **Line 272:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 277:** Add the fee payment page's address once Zeffy is set up.
-- **Line 885:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
+- **Line 277:** Change this to true once the bank account is connected in Zeffy. (SETUP.md, "Turning Zeffy on".)
+- **Line 918:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
 
 ## Placeholders shown on the website
 

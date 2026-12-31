@@ -14,7 +14,7 @@ cta: false
 1. **Students apply online.** Share our [Apply page](/apply/) with juniors, families, and school counselors in your area.
 2. **We refer approved applicants to you.** Gem Boys State staff review every application and refer approved applicants to their local Post.
 3. **Your Post interviews each applicant it's covering.**{% if site.session.interview_text %} Please finish interviews and tell us who you're covering by **{{ site.session.interview_text }}**.{% endif %}
-4. **Your Post pays the fee by check.** Mail a check for {{ site.cost.text }} per delegate (address below){% if site.session.fee_due_text %}, so it reaches us by **{{ site.session.fee_due_text }}**{% endif %}. If your Post can't cover a delegate, let us know as soon as you can, so we can look for a sponsor. That delegate won't need an interview.
+4. {% if site.online.zeffy_live %}**Your Post pays the fee by check or online.** Pay {{ site.cost.text }} per delegate ([see how](#how-to-pay)){% else %}**Your Post pays the fee by check.** Mail a check for {{ site.cost.text }} per delegate (address below){% endif %}{% if site.session.fee_due_text %}, so it reaches us by **{{ site.session.fee_due_text }}**{% endif %}. If your Post can't cover a delegate, let us know as soon as you can, so we can look for a sponsor. That delegate won't need an interview.
 5. **The delegate is confirmed.**
 {% endsteps %}
 
@@ -22,7 +22,17 @@ Some families choose to pay the fee themselves. Those applicants don't need a Po
 
 **No paperwork to mail.** Delegates submit their own information to us, so Posts don't need to send application pages or birth certificates.
 
-### Where to mail checks
+{% if site.online.zeffy_live %}## How to pay
+
+Your Post can pay online or by check, whichever is easier.
+
+### Pay online
+
+Pay only for students Gem Boys State has approved and your Post has agreed to cover. Choose one ticket per student, and have each student's full name and Applicant ID ready. To pay exactly {{ site.cost.text }} per student, set the optional Zeffy contribution to $0.
+
+{% payFeeButton %}
+
+{% endif %}### Where to mail checks
 
 {% mailingAddress %}
 

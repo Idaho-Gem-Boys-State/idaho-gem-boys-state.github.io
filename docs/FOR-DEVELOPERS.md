@@ -93,7 +93,8 @@ Markdown pages are pre-processed with Nunjucks (`markdownTemplateEngine: "njk"`)
 | `{% applicationThanks %}` | The thank-you page: the Applicant ID and the next steps for how the family is paying |
 | `{% applyButton %}` | "Apply now" while the application is open, otherwise the closed message and a preview link |
 | `{% sponsorLevels %}` | Program sponsor level cards, with "Sold out" badges |
-| `{% zeffyEmbed %}` | The embedded Zeffy form, or "Online giving is coming soon" |
+| `{% zeffyEmbed %}` | The embedded Zeffy form, or "Online giving is coming soon" while `zeffy_live` is false |
+| `{% payFeeButton %}` | The delegate fee page's button, or nothing while `zeffy_live` is false |
 | `{% sponsorInquiryForm %}` | The program sponsor inquiry form |
 | `{% sponsorCheckAddress %}` | Where to mail sponsor checks, and who they're payable to |
 | `{% sponsorThanks %}` | "Thank you to our sponsors", only when `sponsors.thank_you` has names |

@@ -65,9 +65,9 @@ If something doesn't match, write down what you saw and when. Then open the scri
 1. In the Sheet, set the Status of "Test Student" and "Test Family" to **Approved**.
 2. Click **Boys State → Email approved applicants**.
 
-- [ ] The box lists both students and what each one will be told. Until the Zeffy fee page is set up (`SETUP.md`, step 8), "Test Family" is under "Can't be emailed yet".
+- [ ] The box lists both students and what each one will be told. Until Zeffy is turned on (`SETUP.md`, "Turning Zeffy on"), "Test Family" is under "Can't be emailed yet".
 - [ ] Click **Yes**. "Test Student" gets an email about the interview, with the parent copied, and today's date appears in the **Approval email** column.
-- [ ] Once the Zeffy fee page is set up, "Test Family" gets an email with a link to pay.
+- [ ] Once Zeffy is turned on, "Test Family" gets an email with a link to pay, and emails to Posts offer a check or online payment.
 - [ ] Choose the menu item again. It doesn't email anyone twice.
 
 ## Part 6. Flags
@@ -94,7 +94,7 @@ If something doesn't match, write down what you saw and when. Then open the scri
   1. Click **Boys State → Suggest sponsor matches**. The Boise High student is paired with the school sponsor, and the Twin Falls student with the anywhere sponsor.
   2. On the **Match suggestions** tab, select both rows and click **Boys State → Assign selected match**, then **Yes**. On Applications, Fee changes to **Paid by sponsor** and the sponsor's name appears. On Sponsorships, the student's name appears.
 
-- [ ] **Online giving** (after `SETUP.md`, steps 7 and 8): the giving form shows on the Sponsor page, and the fee page asks for an Applicant ID. If Zeffy has no test mode, make a small real payment and refund it.
+- [ ] **Online giving** (after `SETUP.md`, "Turning Zeffy on"): the giving form shows on the Sponsor page, For Legion Posts has a **Pay online** button, and the fee page asks for a student's full name and Applicant ID. If Zeffy has no test mode, make a small real payment and refund it.
 
 ## Part 9. Posts
 

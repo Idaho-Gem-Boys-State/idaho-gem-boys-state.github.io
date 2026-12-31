@@ -1397,7 +1397,7 @@ mark.todo {
 
 .zeffy {
 	position: relative;
-	height: 1250px;
+	height: 1800px; /* room for the payment step, the tallest one */
 	margin: 1.5rem 0 0.5rem;
 	overflow: hidden;
 	background: var(--white);
@@ -1406,7 +1406,7 @@ mark.todo {
 }
 .zeffy__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (min-width: 48rem) {
-	.zeffy { height: 1100px; }
+	.zeffy { height: 1350px; }
 }
 .zeffy__fallback { font-size: 0.95rem; color: var(--ink-soft); }
 .sponsor-names { columns: 2 12rem; padding-left: 1.2rem; }

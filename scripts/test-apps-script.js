@@ -1123,6 +1123,65 @@ test("helper functions", () => {
 	assert.equal(g.remainingCapacity_({ delegates: 3, assigned_applicants: "A-0001, A-0002" }), 1);
 });
 
+// ---------------------------------------------------------------------------
+// The Zeffy on/off switch (site-details.yaml, section 14)
+// ---------------------------------------------------------------------------
+
+const ZEFFY = {
+	zeffy_url: "https://www.zeffy.com/embed/donation-form/test-giving",
+	zeffy_page_url: "https://www.zeffy.com/en-US/donation-form/test-giving",
+	zeffy_fee_url: PAY_LINK,
+};
+const withZeffy = (settings) => loadSiteDetails({ change: (raw) => Object.assign(raw.online, ZEFFY, settings) });
+
+/** The emails to a Post and to a family paying the fee, using the site's own settings. */
+function zeffyEmails(live) {
+	const { data, errors } = withZeffy({ zeffy_live: live });
+	assert.deepEqual(errors, []);
+	const { g, services, config, apps, map, byName } = postSheet();
+	config.payment_url = data.forms_config.payment_url;
+	config.application.emails = data.forms_config.application.emails;
+	g.updatePostsFromTracker();
+	apps.set(2, map.assigned_post, "2");
+	apps.set(9, map.approval_email, ""); // the family paying the fee hasn't been emailed yet
+	g.emailApprovedApplicants();
+	g.emailPostsAboutStudents();
+	const { Tie, Self } = byName();
+	const find = (address) => services.sent.find((m) => m.to.split(",")[0] === address);
+	return { data, id: Tie.applicant_id, selfId: Self.applicant_id, post: find("two@example.com"), self: find(Self.email), sent: services.sent };
+}
+
+test("with Zeffy off, no address or payment link gets out, even when they're all filled in", () => {
+	const { data, post: toPost, self, sent } = zeffyEmails(false);
+	assert.doesNotMatch(JSON.stringify([data.online, data.application, data.forms_config]), /zeffy\.com/);
+	assert.equal(self, undefined, "families can't be emailed a payment link yet");
+	assert.match(toPost.body, /4\. Mail a check for \$[\d,]+ per student/);
+	assert.doesNotMatch(toPost.body, /online|zeffy/i);
+	sent.forEach((m) => assert.doesNotMatch(m.body, /zeffy/i));
+});
+
+test("with Zeffy on, Posts can pay by check or online, and families get the payment link", () => {
+	const { data, id, selfId, post: toPost, self } = zeffyEmails(true);
+	assert.deepEqual([data.online.zeffy_url, data.online.zeffy_page_url, data.online.zeffy_fee_url], Object.values(ZEFFY));
+	for (const wanted of [id, PAY_LINK, "TO PAY BY CHECK", data.cost.check_payable_to_text, data.registration.mailing_address[1], "Choose one ticket per student", "Zeffy contribution to $0"]) {
+		assert.ok(toPost.body.includes(wanted), `the email to a Post should include: ${wanted}`);
+	}
+	for (const wanted of [selfId, PAY_LINK, "full name and Applicant ID", "Zeffy contribution to $0"]) {
+		assert.ok(self.body.includes(wanted), `the email to a family should include: ${wanted}`);
+	}
+	[toPost, self].forEach((m) => assert.doesNotMatch(m.body, /\{\w+\}/));
+});
+
+test("Zeffy can't be turned on with an address missing or mixed up", () => {
+	for (const key of Object.keys(ZEFFY)) {
+		assert.match(withZeffy({ zeffy_live: true, [key]: "" }).errors.join("\n"), new RegExp(`zeffy_live is true, but ${key} is empty`));
+		assert.deepEqual(withZeffy({ zeffy_live: false, [key]: "" }).errors, []);
+	}
+	assert.match(withZeffy({ zeffy_live: true, zeffy_url: ZEFFY.zeffy_page_url }).errors.join(), /zeffy_url should be the embed address/);
+	assert.match(withZeffy({ zeffy_live: true, zeffy_fee_url: ZEFFY.zeffy_url }).errors.join(), /not the embed address/);
+	assert.match(withZeffy({ zeffy_live: "yes" }).errors.join(), /zeffy_live must be true or false/);
+});
+
 console.log(`Apps Script tests: ${passed} passed, ${failures.length} failed.`);
 if (failures.length) {
 	console.log(`\n${failures.map((f) => `✗ ${f}`).join("\n\n")}`);

@@ -93,20 +93,42 @@ Zeffy is free for nonprofits. It takes the payment, asks what the gift is for, a
 
    Don't add In-Kind Partner. Those are donated goods and services, so they aren't paid online.
 3. Turn on tax receipts for this form.
-4. Find the form's **Share** or **Embed** option and copy the embed code. You only need the address inside `src="…"`, which starts with `https://www.zeffy.com/`.
-5. In `site-details.yaml`, **section 14**, paste it into `zeffy_url` and commit. The form appears on the Sponsor page.
+4. Find the form's **Share** or **Embed** option and copy the embed code. You only need the address inside `src="…"`, which starts with `https://www.zeffy.com/embed/`.
+5. In `site-details.yaml`, **section 14**, paste it into `zeffy_url`. Put the form's regular web address in `zeffy_page_url`, for anyone who has trouble with the form on our page. Commit.
 
-## Step 8. Let families pay the fee online (Zeffy)
+Nothing changes on the website until you [turn Zeffy on](#turning-zeffy-on).
+
+## Step 8. Let families and Posts pay the fee online (Zeffy)
 
 This is a **separate** Zeffy page from the one for sponsors, because a fee isn't a donation.
 
 1. In Zeffy, create an **event** campaign, for example "Gem Boys State delegate fee", with one ticket that costs the same as the delegate fee.
-2. Add a required question for the buyer: **Applicant ID**. That's how you'll know which student a payment is for.
+2. Add two required questions for **each ticket**: the **student's full name** and **Applicant ID**. That's how you'll know which student a payment is for. A Post buys one ticket per student, so it answers them once for each.
 3. Leave the tax receipt option **off** for this ticket. Ask the treasurer if you're unsure.
 4. Publish the page, and copy its web address.
 5. In `site-details.yaml`, **section 14**, paste it into `zeffy_fee_url` and commit.
 
+The fee page's address isn't on the Apply page. Families get it by email once they're approved. Posts see it on the For Legion Posts page and in the email about their students.
+
 **When do families pay?** As the site is set up now, you approve the student first, and then the family gets the payment link by email. Nobody has to be refunded. To show the link as soon as a student applies, change `self_pay_when` in section 15 to `right_away`. You'd then need to refund any family whose student isn't selected.
+
+### Turning Zeffy on
+
+Do this once the treasurer says the bank account is connected.
+
+1. Open both Zeffy pages yourself. Neither should say "this campaign is not ready to accept payments yet".
+2. In `site-details.yaml`, **section 14**, check that `zeffy_url`, `zeffy_page_url`, and `zeffy_fee_url` are filled in. If one is missing, the website won't update, and the message says which.
+3. Change `zeffy_live: false` to `zeffy_live: true` and commit. Wait about two minutes.
+4. Check the results:
+   - **Sponsor page:** the giving form shows.
+   - **For Legion Posts page:** there's a **Pay online** button beside the check instructions.
+   - **Emails:** approved families paying the fee themselves can be emailed (**Boys State → Email approved applicants**), and emails to Posts offer a check or online payment.
+
+The script doesn't need to be changed or published again. It reads the new wording from the website.
+
+**To turn it off again,** change it back to `false`. Everything goes back to checks only.
+
+**Nobody is marked paid automatically.** Look in Zeffy for new payments, match each one by Applicant ID, then set **Fee** and **Status** in the Sheet by hand.
 
 ## Step 9. Connect the list of Posts
 

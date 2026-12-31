@@ -259,23 +259,37 @@ analytics_token: ""
 # ---------------------------------------------------------------------
 # 14. ONLINE FORMS AND GIVING (fill these in by following SETUP.md)
 # ---------------------------------------------------------------------
-# Until these are filled in, the forms show a "not connected yet" notice
-# and the online giving box says giving is coming soon.
+# Until apps_script_url is filled in, the forms show a "not connected yet"
+# notice. Until zeffy_live is true, the online giving box says giving is
+# coming soon.
 online:
   # The Google Apps Script web app address that saves the forms to the
   # Google Sheet. It starts with https://script.google.com/macros/s/
   # and ends with /exec. (SETUP.md, step 4.)
   apps_script_url: "https://script.google.com/macros/s/AKfycbz9Sf633NWS15Ejdlxfb_rnFNYpwcbCwsKdd1wcsJBFWO0AlAgqrSEUoc01hFjIawvUqg/exec"
 
-  # SPONSORS: the Zeffy giving form's embed address, from Zeffy's
-  # "Share → Embed" option. (SETUP.md, step 7.)
-  # TODO: Add the sponsor giving form's address once Zeffy is set up.
-  zeffy_url: ""
+  # ZEFFY ON/OFF SWITCH: can people pay and give online yet?
+  #   false = no. The website and emails act as if the three Zeffy addresses
+  #           below were empty. No giving form or payment link shows anywhere.
+  #   true  = yes. The giving form shows on the Sponsor page, Posts can pay
+  #           online, and approved families are emailed the payment link. All
+  #           three addresses below have to be filled in.
+  # TODO: Change this to true once the bank account is connected in Zeffy. (SETUP.md, "Turning Zeffy on".)
+  zeffy_live: false
 
-  # FAMILIES PAYING THE FEE: the web address of the Zeffy page where they pay
-  # it. This is a separate Zeffy form from the one above. (SETUP.md, step 8.)
-  # TODO: Add the fee payment page's address once Zeffy is set up.
-  zeffy_fee_url: ""
+  # SPONSORS: the Zeffy giving form's embed address. It's the part inside
+  # src="…" in Zeffy's embed code, and it starts with
+  # https://www.zeffy.com/embed/ (SETUP.md, step 7.)
+  zeffy_url: "https://www.zeffy.com/embed/donation-form/sponsor-gem-boys-state--2027"
+
+  # The same giving form's regular web page, for anyone who has trouble with
+  # the one on the Sponsor page.
+  zeffy_page_url: "https://www.zeffy.com/en-US/donation-form/sponsor-gem-boys-state--2027"
+
+  # THE DELEGATE FEE: the web address of the Zeffy page where Posts, and
+  # families paying the fee themselves, pay it. This is a separate Zeffy form
+  # from the one above. (SETUP.md, step 8.)
+  zeffy_fee_url: "https://www.zeffy.com/en-US/ticketing/gem-boys-state-2027-delegate-fee"
 
   # BIRTH CERTIFICATES: don't put that form's link here. Anyone can read this
   # file, and the link is private. It's saved in the script. (SETUP.md, step 10.)
@@ -411,7 +425,7 @@ application:
 
       To finish, pay the {fee} fee online by {fee_deadline}: {payment_link}
 
-      Please enter your Applicant ID, {applicant_id}, so we can match the payment to your application. You don't need an interview.
+      When you pay, enter the student's full name and Applicant ID, {applicant_id}, so we can match the payment to your application. To pay exactly {fee}, set the optional Zeffy contribution to $0. You don't need an interview.
 
       {birth_certificate_section}
 
@@ -451,6 +465,7 @@ application:
     # (Boys State → Email Posts about their students). {post_name} is like
     # "Post 2 (Boise)". {students} is each student's name, Applicant ID,
     # school, phone, and email, and their parent's name, phone, and email.
+    # {post_payment} becomes one of the two blocks of text below this email.
     post_subject: "Gem Boys State {year}: students for {post_name}"
     post_body: |
       Hello {post_name},
@@ -464,11 +479,7 @@ application:
       1. Reply to this email to tell us whether you can cover the {fee} fee for each student. If you can't cover someone, please let us know as soon as you can, so we can look for a sponsor. You don't need to interview that student.
       2. Contact each student you're covering, and their parent or guardian, to set up an interview.
       3. Finish your interviews by {interview_deadline}, and reply to tell us how they went and who you're covering.
-      4. Mail a check for {fee} per student, so it reaches us by {fee_deadline}.
-
-      Make checks payable to: {check_payable_to}
-      Write each student's name on the check, and mail it to:
-      {post_mailing_address}
+      {post_payment}
 
       Please keep this information private, and use it only for Gem Boys State.
 
@@ -476,6 +487,28 @@ application:
 
       Gem Boys State
       https://gemboysstate.org/for-posts/
+
+    # How Posts pay, while zeffy_live (section 14) is false:
+    post_payment_check: |
+      4. Mail a check for {fee} per student, so it reaches us by {fee_deadline}.
+
+      Make checks payable to: {check_payable_to}
+      Write each student's name on the check, and mail it to:
+      {post_mailing_address}
+
+    # How Posts pay, once zeffy_live is true. {payment_link} is the delegate
+    # fee page's address.
+    post_payment_check_or_online: |
+      4. Pay the {fee} fee for each student you're covering, by check or online, so it reaches us by {fee_deadline}.
+
+      TO PAY BY CHECK
+      Make checks payable to: {check_payable_to}
+      Write each student's name on the check, and mail it to:
+      {post_mailing_address}
+
+      TO PAY ONLINE
+      {payment_link}
+      Pay only for students Gem Boys State has approved and your Post has agreed to cover. Choose one ticket per student, and have each student's full name and Applicant ID ready. They're in the list above. To pay exactly {fee} per student, set the optional Zeffy contribution to $0.
 
   # THE QUESTIONS, grouped into sections. A section has a title and, if you
   # like, an intro: a line of instructions at the top. For each question:
