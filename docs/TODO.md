@@ -1,6 +1,6 @@
 # TODO list
 
-Generated 2026-12-29 by `npm run todo`. 15 items.
+Generated 2026-12-30 by `npm run todo`. 14 items.
 
 ## Notes in site-details.yaml
 
@@ -9,11 +9,10 @@ These don't appear on the website, but the information is still missing.
 - **Line 94:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
 - **Line 96:** Add the check-in address once it's set.
 - **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
-- **Line 141:** Switch to the official address once Google Workspace is set up.
-- **Line 181:** Add the official Instagram address.
-- **Line 273:** Add the sponsor giving form's address once Zeffy is set up.
-- **Line 278:** Add the fee payment page's address once Zeffy is set up.
-- **Line 886:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
+- **Line 180:** Add the official Instagram address.
+- **Line 272:** Add the sponsor giving form's address once Zeffy is set up.
+- **Line 277:** Add the fee payment page's address once Zeffy is set up.
+- **Line 885:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
 
 ## Placeholders shown on the website
 

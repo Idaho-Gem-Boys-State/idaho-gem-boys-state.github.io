@@ -138,12 +138,11 @@ contact:
   # The program's email address. It's shown in the footer, on the Contact
   # page, and anywhere else a page says to email us. When a family replies to
   # an email about their application, the reply comes here too.
-  # TODO: Switch to the official address once Google Workspace is set up.
-  email: "gembsbills@gmail.com"
+  email: "info@gemboysstate.org"
 
   # Where delegates email the bill they must write before arriving.
   # Shown on the Getting Ready page.
-  bill_email: "gembsbills@gmail.com"
+  bill_email: "info@gemboysstate.org"
 
   # People listed on the Contact and For Legion Posts pages.
   # To add someone, copy the four lines that start with "- name" and paste
@@ -283,7 +282,7 @@ online:
 
   # Where the website sends its alerts: new applications and new sponsor
   # inquiries. (Families' replies go to the contact email in section 7.)
-  staff_email: "gembsbills@gmail.com"
+  staff_email: "info@gemboysstate.org"
 
 
 # ---------------------------------------------------------------------
