@@ -98,7 +98,7 @@ Never rename the organization or the repository. The web address is built from t
 Before telling anyone the site is official:
 
 - [ ] Department of Idaho approval of the site and its use of Legion branding
-- [ ] `prototype: false` in `site-details.yaml` (removes the banner; allows search engines)
+- [ ] `prototype: false` (no banner) and `hide_from_search: false` (allows search engines) in `site-details.yaml`
 - [x] `website_address` set to the final domain (`https://gemboysstate.org`)
 - [ ] Every item in `docs/TODO.md` resolved or deliberately left out
 - [x] Placeholder phone number replaced or removed

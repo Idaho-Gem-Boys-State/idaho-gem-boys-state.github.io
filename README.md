@@ -212,7 +212,7 @@ Edit **section 4** of `site-details.yaml`: `name`, `city`, `address`, and `note`
 
 ### The site officially launches
 
-1. In `site-details.yaml`, change `prototype: true` to `prototype: false`. That removes the "Prototype" banner and lets Google list the site.
+1. In `site-details.yaml`, check that `hide_from_search` is `false`, so Google can list the site, and that `prototype` is `false`, so there's no red "Prototype" banner.
 2. Once the web address (domain) is set up, put it in `website_address`. Setup steps are in `docs/DEPLOYMENT.md`.
 
 ### Changing the program's email address

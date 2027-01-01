@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
-  {%- if site.prototype or noindex %}
+  {%- if site.hide_from_search or noindex %}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
   {%- if site.website_address %}

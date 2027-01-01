@@ -20,13 +20,14 @@
 
 
 # ---------------------------------------------------------------------
-# 1. PROTOTYPE SWITCH
+# 1. BEFORE-LAUNCH SWITCHES
 # ---------------------------------------------------------------------
-# While this site is a draft waiting for approval, keep this set to true.
-# That shows a "Prototype" banner on every page and asks search engines
-# (Google, Bing, etc.) not to list the site.
-# Change it to false on the day the site officially launches.
-prototype: true
+# true = show a red "Prototype" banner on every page. false = no banner.
+prototype: false
+
+# true = ask search engines (Google, Bing, etc.) not to list the site.
+# false = they may list it.
+hide_from_search: false
 
 
 # ---------------------------------------------------------------------

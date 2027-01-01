@@ -19,6 +19,9 @@ Posts mail delegate fee checks to the Department office:
 
 Apply online. See [How to Attend](/how-to-attend/) for the steps.
 
+{# Shows up by itself once the Instagram address is in site-details.yaml. #}
+{% if site.links.instagram %}
 ## Follow us
 
 {% socialLinks %}
+{% endif %}

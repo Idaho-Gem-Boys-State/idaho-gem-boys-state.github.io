@@ -1,34 +1,18 @@
 # TODO list
 
-Generated 2026-12-30 by `npm run todo`. 13 items.
+Generated 2026-12-31 by `npm run todo`. 6 items.
 
 ## Notes in site-details.yaml
 
 These don't appear on the website, but the information is still missing.
 
-- **Line 94:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
-- **Line 96:** Add the check-in address once it's set.
-- **Line 116:** Confirm the 2027 cost. ($500 was the 2026 cost.)
-- **Line 180:** Add the official Instagram address.
-- **Line 277:** Change this to true once the bank account is connected in Zeffy. (SETUP.md, "Turning Zeffy on".)
-- **Line 918:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
+- **Line 95:** Once they are set, add the check-in time, pickup time and place, and bus details to src/pages/getting-ready.md ("Arrival and pickup").
+- **Line 97:** Add the check-in address once it's set.
+- **Line 117:** Confirm the 2027 cost. ($500 was the 2026 cost.)
+- **Line 181:** Add the official Instagram address.
+- **Line 278:** Change this to true once the bank account is connected in Zeffy. (SETUP.md, "Turning Zeffy on".)
+- **Line 919:** Add the host sponsor level here once its agreement is signed. Until then, don't list the host as a sponsor.
 
 ## Placeholders shown on the website
 
 These appear highlighted in yellow on the page listed.
-
-### /boys-nation/  (src/pages/boys-nation.md)
-
-- Video: Idaho's Boys Nation senators. Once a video is approved, put its YouTube ID in this page's file.
-- second 2019 senator
-- Add Idaho’s Boys Nation senators for the other years, two per year, from official records.
-- Add more notable Boys State alumni, from Idaho and nationally, each confirmed by an official source.
-- Add the official Instagram address in site-details.yaml.
-
-### /contact/  (src/pages/contact.md)
-
-- Add the official Instagram address in site-details.yaml.
-
-### /the-experience/  (src/pages/the-experience.md)
-
-- Photo: delegates during the week. Use only photos taken with consent that don't give away the week.

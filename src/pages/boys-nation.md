@@ -9,7 +9,9 @@ description: "Idaho's American Legion Boys Nation senators and Gem Boys State al
 
 At the end of the week, two delegates are chosen to represent Idaho at American Legion Boys Nation in Washington, D.C. Learn more about Boys Nation on the [national program's website]({{ site.links.national_program }}).
 
-{% video "", "Idaho's Boys Nation senators" %}
+{# To add a video here, once it's approved, put its YouTube ID between the
+   first quotation marks and take this line out of the comment:
+   {% video "", "Idaho's Boys Nation senators" %} #}
 
 ## Idaho's Boys Nation senators
 
@@ -21,9 +23,8 @@ At the end of the week, two delegates are chosen to represent Idaho at American 
 - **2026:** Noah Wigdahl and Aidan Marshall
 - **2022:** Jayden LaVecchia and Bridger Benson
 - **2021:** George Cecil and Nathan Badger
-- **2019:** Mason Moore, [TODO: second 2019 senator]
+- **2019:** Mason Moore
 - **2018:** Wyatt Platts and Braden Thomas
-- [TODO: Add Idaho's Boys Nation senators for the other years, two per year, from official records.]
 
 ## Notable alumni
 
@@ -33,8 +34,9 @@ At the end of the week, two delegates are chosen to represent Idaho at American 
 - **Mike Crapo,** U.S. Senator for Idaho
 - **Russ Fulcher,** U.S. Representative for Idaho, who went on to Boys Nation in 1979
 
-[TODO: Add more notable Boys State alumni, from Idaho and nationally, each confirmed by an official source.]
-
+{# Shows up by itself once the Instagram address is in site-details.yaml. #}
+{% if site.links.instagram %}
 ## Stay connected
 
 {% socialLinks %}
+{% endif %}
