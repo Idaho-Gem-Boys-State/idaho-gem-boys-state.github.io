@@ -98,6 +98,10 @@ testimonials:
     name: "Roman D."
   - quote: "Boys State is an awesome opportunity that I believe every young man should take advantage of. It's an incredible way to learn about our government, how it operates, and how to navigate it effectively. It has also given me a huge leg up in developing my leadership abilities, building confidence, and learning how to work with others toward a common goal. The experience has taught me skills that I can carry with me throughout my life, and I'm incredibly grateful I had the opportunity to participate."
     name: "Taylor V."
+  - quote: "Attending Boys State gave me a better insight into how all the different levels of government work. Boys State also introduced me to many different people from across the state and made some new friends. It also allowed me to get better at communicating with different people."
+    name: "Zachery B."
+  - quote: "Attending Gem Boys State 2025 was a life-changing experience that strengthened my leadership skills, confidence, and understanding of government while allowing me to earn the honor of serving as Speaker of the House of Representatives. Through hands-on participation in the legislative process at the Idaho State Capitol, I gained valuable firsthand experience in leadership, responsibility, citizenship, and the importance of serving others."
+    name: "Ethen B."
 ---
 
 ## One week. Real responsibility.
