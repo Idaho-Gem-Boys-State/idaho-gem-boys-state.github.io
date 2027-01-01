@@ -200,6 +200,11 @@ links:
 # To add a document, copy all four lines of one entry (starting at
 # "- title") and paste them at the end of the list, keeping the spaces.
 documents:
+  - title: "2027 Letter to Post Commanders"
+    for: posts
+    link: "documents/2027-commander-letter.pdf"
+    note: "What's new for 2027, how selection works now, and key dates."
+
   - title: "How to Write a Boys State Bill"
     for: delegates
     link: "documents/how-to-write-a-bill.docx"

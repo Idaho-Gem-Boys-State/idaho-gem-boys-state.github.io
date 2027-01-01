@@ -43,10 +43,7 @@ Part of what makes the week memorable is not knowing what's coming next, so we d
 
 **Parents:** we know a surprise is a lot to ask. [Getting Ready](/getting-ready/) covers everything you need to plan: what to bring, the dress code, and logistics.
 
-{# To add a photo here, put its file name between the first quotation marks
-   and take this line out of the comment. Use only photos taken with consent
-   that don't give away the week:
-   {% photo "", "delegates during the week" %} #}
+{% photo "images/capitol-steps.webp", "Gem Boys State delegates, staff, and American Legion members standing together on the steps of the Idaho State Capitol" %}
 
 ## What you'll take home
 
