@@ -242,7 +242,7 @@ You can start with one account and move to an official one later. How depends on
 
 ## Deleting information after the session
 
-The Privacy page promises that within one month after the session ends, you'll delete everything on the applications except delegates' contact information. For the 2027 session, if it ends June 25, that means by July 25.
+The Privacy page promises that within one month after the session ends, you'll delete everything on the applications except delegates' contact information. For the 2027 session, which ends June 11, that means by July 11.
 
 1. Create a new, private Google Sheet, named for example "Gem Boys State 2027 contacts".
 2. From the **Applications** tab, copy only the names, phone numbers, email addresses, and mailing addresses of the delegates who attended, and of their parents or guardians. Paste them with **Edit → Paste special → Values only**.

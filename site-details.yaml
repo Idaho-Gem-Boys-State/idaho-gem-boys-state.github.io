@@ -62,16 +62,16 @@ session:
 
   # Fill these in once the dates are set. Use YEAR-MONTH-DAY.
   # Leave them as "" until then.
-  start_date: 2027-06-20             # First day of the session (arrival day)
-  end_date: 2027-06-25              # Last day of the session
-  interview_deadline: 2027-04-23    # Posts finish interviews and tell us who they're covering
-  fee_deadline: 2027-04-30          # Fees due, from Posts and families
-  refund_deadline: 2027-04-30       # The LAST day a delegate can drop out and get a refund
+  start_date: 2027-06-06             # First day of the session (arrival day)
+  end_date: 2027-06-11              # Last day of the session
+  interview_deadline: 2027-04-30    # Posts finish interviews and tell us who they're covering
+  fee_deadline: 2027-05-14          # Fees due, from Posts and families
+  refund_deadline: 2027-05-14       # The LAST day a delegate can drop out and get a refund
 
   # The application closes by itself at the end of this day (Mountain Time).
   # Use YEAR-MONTH-DAY, like 2027-04-15. It works as soon as you fill it in,
   # even if the session dates aren't announced yet.
-  application_deadline: 2027-04-09
+  application_deadline: 2027-04-16
 
   # The most delegates who can attend. After this, a stand-by list is used.
   capacity: 100
@@ -200,11 +200,6 @@ links:
 # To add a document, copy all four lines of one entry (starting at
 # "- title") and paste them at the end of the list, keeping the spaces.
 documents:
-  - title: "2027 Letter to Post Commanders"
-    for: posts
-    link: "documents/2027-commander-letter.pdf"
-    note: "What's new for 2027, how selection works now, and key dates."
-
   - title: "How to Write a Boys State Bill"
     for: delegates
     link: "documents/how-to-write-a-bill.docx"
