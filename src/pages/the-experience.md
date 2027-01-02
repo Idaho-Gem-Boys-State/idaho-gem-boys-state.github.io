@@ -37,6 +37,8 @@ Spend the final two days at the Idaho State Capitol, where Idaho's laws are made
 {% endcard %}
 {% endcards %}
 
+{% photoPair "images/capitol-hearing-room.webp", "Gem Boys State delegates in matching navy polo shirts seated at the committee bench of a hearing room at the Idaho State Capitol, beneath the state seal", "images/starting-line.webp", "Delegates leaning forward at the starting line on a running track on a sunny day, as other delegates watch" %}
+
 ## Why we keep it a surprise
 
 Part of what makes the week memorable is not knowing what's coming next, so we describe it only in broad strokes. You'll find out the rest when you get there.

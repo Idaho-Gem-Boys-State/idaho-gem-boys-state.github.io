@@ -83,6 +83,7 @@ Markdown pages are pre-processed with Nunjucks (`markdownTemplateEngine: "njk"`)
 | `{% button "Label", "/url/", "garnet" %}` | Button link (`garnet`, `ghost-dark`; `gold` only for How to Attend and Apply) |
 | `{% socialLinks %}` | Instagram link, or a TODO if none is set |
 | `{% photo "images/x.jpg", "alt text", "caption" %}` | Photo, or a placeholder if the path is `""` |
+| `{% photoPair "images/a.webp", "alt", "images/b.webp", "alt" %}` | Two photos side by side at equal height, sized from the files themselves (JPEG, PNG, or WebP); stacks on phones |
 | `{% video "YouTubeID", "Title" %}` | Click-to-load YouTube (privacy-enhanced), or a placeholder |
 | `{% emblem %}` | Legion emblem, or the labeled placeholder until approved |
 | `{% callout "Title", "gold" %}…{% endcallout %}` | Highlighted box (`navy`, `garnet`) |

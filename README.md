@@ -197,6 +197,12 @@ To add one:
    {% photo "images/capitol-steps.jpg", "Describe what's in the photo, for people who can't see it" %}
    ```
 
+   A `{% photo %}` is shown wide and trimmed to fit. For a tall photo, or two photos side by side, use a pair instead. They're shown at the same height and never trimmed:
+
+   ```
+   {% photoPair "images/first.webp", "Describe the first photo", "images/second.webp", "Describe the second photo" %}
+   ```
+
 ---
 
 ## 7. Special situations

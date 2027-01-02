@@ -79,6 +79,30 @@
 		});
 	});
 
+	// ---- "In their words": arrows for the sideways row of quotes ----
+	const track = document.querySelector("[data-quotes]");
+	const nav = document.querySelector("[data-quotes-nav]");
+	if (track && nav) {
+		const prev = nav.querySelector("[data-quotes-prev]");
+		const next = nav.querySelector("[data-quotes-next]");
+		const step = () => {
+			const card = track.firstElementChild;
+			const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+			return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+		};
+		const update = () => {
+			const fits = track.scrollWidth <= track.clientWidth + 2;
+			nav.hidden = fits;
+			prev.disabled = track.scrollLeft <= 2;
+			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+		};
+		prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+		next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+		track.addEventListener("scroll", update, { passive: true });
+		window.addEventListener("resize", update);
+		update();
+	}
+
 	// ---- Print every FAQ answer, not just the open ones ----
 	const closed = [];
 	window.addEventListener("beforeprint", () => {

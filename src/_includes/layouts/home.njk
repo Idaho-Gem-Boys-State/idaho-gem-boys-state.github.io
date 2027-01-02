@@ -92,10 +92,16 @@ layout: layouts/base.njk
 
 <section class="section section--white" aria-labelledby="quotes-title">
   <div class="wrap">
-    <div class="section__head">
+    <div class="section__head quotes-head">
       <h2 id="quotes-title">In their words</h2>
+      {%- if testimonials.length > 1 %}
+      <div class="quotes-nav" data-quotes-nav hidden>
+        <button type="button" class="quotes-nav__btn quotes-nav__btn--prev" data-quotes-prev aria-controls="quotes-track">{% icon "arrow-right" %}<span class="visually-hidden">Previous quotes</span></button>
+        <button type="button" class="quotes-nav__btn" data-quotes-next aria-controls="quotes-track">{% icon "arrow-right" %}<span class="visually-hidden">More quotes</span></button>
+      </div>
+      {%- endif %}
     </div>
-    <div class="quotes">
+    <div class="quotes" id="quotes-track" data-quotes tabindex="0" role="region" aria-label="Quotes from past delegates. Scroll sideways for more.">
       {%- for item in testimonials %}
       <figure class="quote-card">
         <blockquote><p>{{ item.quote }}</p></blockquote>
